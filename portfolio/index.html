@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LTE CCTV 관제 플랫폼 | MyProject-JS 포트폴리오</title>
-<meta name="description" content="고정 IP 없이 연결되는 산업 현장용 LTE CCTV 플랫폼. 출고 도구, 관제 서버, 웹·안드로이드 앱을 만든 과정.">
+<meta name="description" content="고정 IP 없이 연결되는 산업 현장용 LTE CCTV 플랫폼. 출고 도구, 관제 서버, 웹·안드로이드 앱을 만들고 중국 제조사와 협업한 과정.">
 <meta property="og:title" content="LTE CCTV 관제 플랫폼 | MyProject-JS 포트폴리오">
 <meta property="og:description" content="카메라 출고부터 휴대폰 시청까지, 끊긴 구간을 하나로 이은 프로젝트.">
 <meta property="og:type" content="website">
@@ -76,7 +76,18 @@ figcaption{font-size:.88rem;margin-top:10px;color:#9eabad}
 .photo{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,64px);align-items:center;margin-top:36px}
 .photo figcaption{color:var(--soft)}
 
-.role{background:var(--white)}
+.global{background:var(--white)}
+.talk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px);margin-top:48px;align-items:start}
+.talk li+li{margin-top:28px}
+.talk li p{color:var(--soft);margin-top:6px}
+.words{width:100%;border-collapse:collapse}
+.words caption{text-align:left;font-weight:700;font-size:1.22rem;padding-bottom:14px}
+.words th,.words td{text-align:left;padding:16px 12px 16px 0;border-top:1px solid var(--line);vertical-align:baseline}
+.words thead th{font-size:.9rem;font-weight:600;color:var(--soft);border-top:2px solid var(--ink);padding-block:10px}
+.words tbody th{font-size:1.3rem;font-weight:700;font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+.words del{text-decoration:none;color:var(--soft)}
+.words tbody td:last-child{font-weight:700;color:var(--go)}
+.note{color:var(--soft);font-size:.95rem;margin-top:14px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;margin-top:40px}
 .cols li{padding-block:12px;border-top:1px solid var(--line)}
 .cols h3{margin-bottom:14px}
@@ -88,7 +99,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:28px 60px;flex-wrap:
 footer p{max-width:32em}
 footer a{font-weight:700}
 @media(max-width:760px){
- .before,.step,.step:nth-of-type(even),.case,.photo,.cols{grid-template-columns:1fr}
+ .talk,.before,.step,.step:nth-of-type(even),.case,.photo,.cols{grid-template-columns:1fr}
  .step:nth-of-type(even) .txt{order:0}
  .node{font-size:.86rem}
  .tech div{grid-template-columns:1fr;gap:0}
@@ -100,10 +111,10 @@ footer a{font-weight:700}
 <body>
 <header>
  <div class="wrap">
-  <nav aria-label="주 메뉴"><a href="https://github.com/MyProject-JS">MyProject-JS</a><div><a href="#flow">만든 것</a><a href="#cases">푼 문제</a><a href="#role">맡은 일</a></div></nav>
+  <nav aria-label="주 메뉴"><a href="https://github.com/MyProject-JS">MyProject-JS</a><div><a href="#flow">만든 것</a><a href="#cases">푼 문제</a><a href="#global">글로벌 협업</a><a href="#role">맡은 일</a></div></nav>
   <div class="hero">
    <h1>카메라가 먼저<br>서버를 찾아옵니다</h1>
-   <p>공사 현장처럼 인터넷 선이 없는 곳에서 쓰는 LTE CCTV 플랫폼입니다. 카메라를 출고하는 도구부터 관제 서버, 휴대폰으로 보는 화면까지 만들었습니다.</p>
+   <p>공사 현장처럼 인터넷 선이 없는 곳에서 쓰는 LTE CCTV 플랫폼입니다. 카메라를 출고하는 도구부터 관제 서버, 휴대폰으로 보는 화면까지 만들고, 중국 제조사와 직접 소통하며 제품을 다듬었습니다.</p>
    <div class="link" id="link" data-mode="out">
     <div class="switch" role="group" aria-label="연결 방식 비교">
      <button type="button" data-set="in" aria-pressed="false">서버가 카메라로 접속</button>
@@ -169,6 +180,32 @@ footer a{font-weight:700}
  </div>
 </section>
 
+<section class="global" id="global">
+ <div class="wrap">
+  <h2>중국 제조사와 직접 소통하며 제품을 고쳤습니다</h2>
+  <p class="lead">카메라는 중국에서 만들고, 제품은 한국 현장에서 씁니다. 그 사이의 기술 협의를 위챗에서 중국어로 이어 가며, 요청이 실제 수정으로 돌아오게 했습니다.</p>
+  <div class="talk">
+   <ul>
+    <li><h3>요구사항을 한국어와 중국어로 정리</h3><p>펌웨어, API 문서, 보안 기본값에 대한 요청을 두 언어로 나란히 적어 보냈습니다. 답변은 합의, 대기, 해결로 나눠 관리했습니다.</p></li>
+    <li><h3>말 대신 근거로 협의</h3><p>카메라 세 기종을 시험해 화면과 영상을 보내고, 의견이 다를 때는 점검 방법과 결과 목록을 공유했습니다. 수정된 펌웨어를 받으면 다시 검수했습니다.</p></li>
+    <li><h3>국내 협력사와 연동 시험</h3><p>안전관제 업체와는 메일로 소통했습니다. 영상 연결을 확인한 뒤, 카메라 제어에 필요한 수정 사항을 표준 규격에 맞춰 조율하고 있습니다.</p></li>
+   </ul>
+   <div>
+    <table class="words">
+     <caption>한국어를 몰라도 고칠 수 있는 번역표</caption>
+     <thead><tr><th scope="col">중국어</th><th scope="col">기존 한국어</th><th scope="col">수정</th></tr></thead>
+     <tbody>
+      <tr><th scope="row" lang="zh-CN">光圈</th><td><del>어퍼쳐</del></td><td>조리개</td></tr>
+      <tr><th scope="row" lang="zh-CN">巡航</th><td><del>순항</del></td><td>순찰</td></tr>
+      <tr><th scope="row" lang="zh-CN">主码流</th><td><del>메인 비트레이트</del></td><td>메인 스트림</td></tr>
+     </tbody>
+    </table>
+    <p class="note">제조사 개발자는 한국어를 읽지 못했습니다. 그래서 화면 문구 1,229개를 점검하고, 고칠 항목마다 코드 속 위치와 중국어 설명을 붙였습니다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="role" id="role">
  <div class="wrap">
   <h2>맡은 일과 확인한 범위</h2>
@@ -181,6 +218,7 @@ footer a{font-weight:700}
    <div><dt>서버</dt><dd>Node.js, SQLite, MediaMTX, Caddy, Docker, Google Cloud</dd></div>
    <div><dt>영상과 제어</dt><dd>GB28181, ONVIF, RTSP, WebRTC(WHEP)</dd></div>
    <div><dt>화면</dt><dd>PWA 웹 콘솔, Android</dd></div>
+   <div><dt>협업</dt><dd>위챗과 메일을 통한 해외 제조사·국내 협력사 기술 협의, 한중 병기 문서</dd></div>
    <div><dt>작업 방식</dt><dd>Claude와 Gemini를 함께 사용했습니다. 공유 작업 보드로 담당 영역과 수정 중인 파일을 나눠 충돌을 막았습니다.</dd></div>
   </dl>
  </div>
