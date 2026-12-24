@@ -3,234 +3,713 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LTE CCTV 관제 플랫폼 | MyProject-JS 포트폴리오</title>
-<meta name="description" content="고정 IP 없이 연결되는 산업 현장용 LTE CCTV 플랫폼. 출고 도구, 관제 서버, 웹·안드로이드 앱을 만들고 중국 제조사와 협업한 과정.">
-<meta property="og:title" content="LTE CCTV 관제 플랫폼 | MyProject-JS 포트폴리오">
-<meta property="og:description" content="카메라 출고부터 휴대폰 시청까지, 끊긴 구간을 하나로 이은 프로젝트.">
+<title>MyProject-JS | 엔지니어링 포트폴리오 (2022–2026)</title>
+<meta name="description" content="유니티·언리얼 멀티플레이 게임부터 크로스플랫폼 앱, 윈도우 저수준 도구, ESP32 임베디드 스마트홈, 산업용 LTE CCTV 관제 플랫폼까지 직접 만들고 연결한 개발 기록.">
+<meta property="og:title" content="MyProject-JS | 엔지니어링 포트폴리오">
+<meta property="og:description" content="화면부터 하드웨어까지, 막힌 구간을 직접 뚫어 온 2022–2026 프로젝트 아카이브.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myproject-js.github.io/portfolio/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffcf1a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2314191c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--ink:#14191c;--soft:#4c565b;--line:#cfd6d6;--paper:#f3f5f4;--white:#fff;--sign:#ffcf1a;--go:#0b6b57;--stop:#b3261e}
+:root{
+ --ink:#14191c;
+ --ink2:#1d2428;
+ --soft:#4c565b;
+ --muted:#6b777d;
+ --line:#cfd6d6;
+ --paper:#f3f5f4;
+ --white:#ffffff;
+ --sign:#ffcf1a;
+ --go:#0b6b57;
+ --go-bg:#e6f3ef;
+ --stop:#b3261e;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.72 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
 a{color:inherit;text-underline-offset:4px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-h1,h2,h3,p,figure,ol,ul,dl,dd{margin:0}
-h1{font-size:clamp(2.3rem,6.4vw,4.9rem);font-weight:800;line-height:1.14;letter-spacing:-.035em}
-h2{font-size:clamp(1.65rem,3.4vw,2.5rem);font-weight:800;line-height:1.28;letter-spacing:-.025em;text-wrap:balance}
-h3{font-size:1.22rem;font-weight:700;line-height:1.45;letter-spacing:-.01em}
-section{padding-block:clamp(64px,9vw,112px)}
-.lead{max-width:38em;color:var(--soft);margin-top:18px}
-
-header{background:var(--sign)}
-nav{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:22px;font-weight:600;font-size:.95rem}
-nav div{display:flex;gap:22px;flex-wrap:wrap}
-nav a{text-decoration:none}nav a:hover{text-decoration:underline}
-.hero{padding-block:clamp(36px,6vw,76px) clamp(40px,6vw,72px)}
-.hero>p{max-width:35em;font-size:1.13rem;margin-top:24px}
-
-.link{background:var(--white);border-radius:10px;margin-top:44px;padding:clamp(18px,3vw,32px)}
-.switch{display:flex;gap:8px;flex-wrap:wrap}
-.switch button{font-family:inherit;font-size:1rem;font-weight:600;line-height:1.3;padding:12px 18px;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:6px;cursor:pointer}
-.switch button[aria-pressed=true]{background:var(--ink);color:var(--white)}
-.path{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;margin-block:36px 26px}
-.node{text-align:center;font-weight:700;line-height:1.35}
-.node svg{display:block;width:clamp(44px,8vw,76px);margin:0 auto 10px}
-.node svg *{vector-effect:non-scaling-stroke}
-.wire{height:4px;margin:0 clamp(6px,1.6vw,20px) 34px;position:relative;background:var(--go)}
-.wire::after{content:"";position:absolute;top:-6px;right:-2px;border:8px solid transparent;border-left-color:var(--go);border-right:0}
-.wire i{position:absolute;top:-4px;left:0;width:12px;height:12px;border-radius:50%;background:var(--go);animation:run 1.9s linear infinite}
-.link[data-mode=in] .w1{background:repeating-linear-gradient(90deg,var(--stop) 0 10px,transparent 10px 18px)}
-.link[data-mode=in] .w1::after{right:auto;left:50%;margin-left:-13px;top:-17px;width:26px;height:38px;border:0;background:linear-gradient(45deg,transparent 44%,var(--stop) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--stop) 44% 56%,transparent 56%),var(--white)}
-.link[data-mode=in] .wire i{display:none}
-.link[data-mode=in] .w2{background:var(--line)}
-.link[data-mode=in] .w2::after{border-left-color:var(--line)}
-@keyframes run{from{left:0;opacity:0}12%,88%{opacity:1}to{left:calc(100% - 12px);opacity:0}}
-.say{min-height:3.6em;max-width:44em}
-
-.before{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:44px}
-.before li{border-top:2px solid var(--ink);padding-top:16px}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+h1,h2,h3,h4,p,figure,ol,ul,dl,dd{margin:0}
 ul,ol{padding:0;list-style:none}
-.before p,.step p,.case dd,.role p{color:var(--soft)}
+h1{font-size:clamp(2.25rem,6vw,4.55rem);font-weight:800;line-height:1.13;letter-spacing:-.035em}
+h2{font-size:clamp(1.6rem,3.3vw,2.4rem);font-weight:800;line-height:1.26;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:1.3rem;font-weight:800;line-height:1.38;letter-spacing:-.015em}
+h4{font-size:1.03rem;font-weight:700;line-height:1.45}
+section{padding-block:clamp(64px,8.5vw,108px)}
+.lead{max-width:42em;color:var(--soft);margin-top:16px;font-size:1.05rem}
 
-.flow{background:var(--ink);color:var(--white)}
-.flow .lead,.flow .step p{color:#b9c4c6}
-.step{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(48px,7vw,84px)}
-.step h3{font-size:1.55rem;margin-bottom:12px}
-.step p+p{margin-top:12px}
-.step:nth-of-type(even) .txt{order:2}
-.step:nth-of-type(even){grid-template-columns:7fr 5fr}
-figure img{display:block;width:100%;height:auto;border-radius:8px}
-.flow figure img{border:1px solid #3a4448}
-figcaption{font-size:.88rem;margin-top:10px;color:#9eabad}
-.narrow{max-width:460px;width:100%;margin-inline:auto}
+/* Header & Hero */
+header{background:var(--sign);border-bottom:2px solid var(--ink)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;padding-block:20px;font-weight:700;font-size:.95rem}
+nav .brand{font-size:1.05rem;font-weight:800;text-decoration:none;letter-spacing:-.02em}
+nav div{display:flex;gap:18px 22px;flex-wrap:wrap}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{padding-block:clamp(32px,5.5vw,68px) clamp(44px,6.5vw,76px)}
+.kicker{display:inline-block;font-size:.86rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:5px 11px;border:1.5px solid var(--ink);border-radius:999px;margin-bottom:18px}
+.hero>p{max-width:39em;font-size:1.12rem;margin-top:22px;line-height:1.75}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:7px;font-weight:700;font-size:.96rem;text-decoration:none;border:1.5px solid var(--ink);transition:transform .12s ease,background .12s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--ink);color:var(--white)}
+.btn-ghost{background:rgba(255,255,255,.55);color:var(--ink)}
 
-.case{display:grid;grid-template-columns:4fr 8fr;gap:12px 48px;padding-block:32px;border-top:1px solid var(--line)}
-.case:first-child{margin-top:44px}
-.case dl{display:grid;gap:14px}
-.case dt{font-weight:700}
-.photo{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,64px);align-items:center;margin-top:36px}
-.photo figcaption{color:var(--soft)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.pillar{background:var(--white);border:1.5px solid var(--ink);border-radius:10px;padding:22px 22px 24px}
+.pillar .num{font-size:.82rem;font-weight:800;color:var(--go);letter-spacing:.03em}
+.pillar h2{font-size:1.18rem;margin-top:6px;letter-spacing:-.015em}
+.pillar p{font-size:.94rem;color:var(--soft);margin-top:8px;line-height:1.62}
 
-.global{background:var(--white)}
-.talk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px);margin-top:48px;align-items:start}
-.talk li+li{margin-top:28px}
-.talk li p{color:var(--soft);margin-top:6px}
+/* Filter Bar */
+.filter-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font-family:inherit;font-size:.94rem;font-weight:700;line-height:1.2;padding:10px 16px;border:1.5px solid var(--ink);background:var(--white);color:var(--ink);border-radius:999px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--sign)}
+.filter-count{font-size:.92rem;font-weight:600;color:var(--soft)}
+
+/* Project Cards */
+.featured-list{display:grid;gap:28px;margin-top:32px}
+.p-card{background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:clamp(22px,3.4vw,36px);transition:border-color .15s ease}
+.p-card:hover{border-color:var(--ink)}
+.p-card[hidden]{display:none !important}
+.p-card.flagship{border:1.5px solid var(--ink)}
+
+.p-meta{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;font-size:.85rem;font-weight:700;margin-bottom:12px}
+.badge{padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800}
+.b-iot{background:#dff2ec;color:#085444}
+.b-app{background:#e4eaf8;color:#1d3f91}
+.b-game{background:#f5e6d3;color:#7a3e06}
+.b-vis{border:1px solid var(--line);color:var(--soft);font-weight:600;padding:2px 9px;border-radius:999px;font-size:.79rem}
+.b-live{border-color:var(--go);color:var(--go);background:var(--go-bg);font-weight:700}
+
+.flag-grid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(22px,4vw,44px);align-items:start}
+.p-desc{color:var(--soft);margin-top:12px}
+.p-points{margin-top:18px;display:grid;gap:9px}
+.p-points li{position:relative;padding-left:16px;font-size:.95rem;color:var(--ink)}
+.p-points li::before{content:"";position:absolute;left:0;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--go)}
+.p-points strong{font-weight:700}
+
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.tags span{font-size:.81rem;font-weight:600;background:var(--paper);border:1px solid var(--line);padding:3px 9px;border-radius:5px;color:var(--ink2)}
+
+.p-links{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.link-cta{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.95rem;text-decoration:none;background:var(--sign);padding:9px 16px;border-radius:6px;border:1.5px solid var(--ink)}
+.link-cta:hover{background:var(--ink);color:var(--sign)}
+.link-sub{font-weight:700;font-size:.92rem}
+
+/* Visual Boxes inside Flagships */
+.vis-stack{display:grid;gap:12px}
+.vis-stack figure{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.vis-stack img{display:block;width:100%;height:auto}
+.vis-stack figcaption{font-size:.82rem;color:var(--soft);padding:8px 12px;border-top:1px solid var(--line);background:var(--white)}
+.vis-row{display:grid;grid-template-columns:1fr 1.15fr;gap:10px;align-items:start}
+.vis-row figure{display:flex;flex-direction:column}
+
+/* SmartPiot Architecture & Metrics Widget */
+.iot-panel{background:var(--ink);color:var(--white);border-radius:10px;padding:20px}
+.iot-panel h4{font-size:.92rem;color:var(--sign);letter-spacing:.01em;margin-bottom:12px}
+.arch-flow{display:grid;gap:8px;font-size:.83rem;margin-bottom:18px}
+.arch-node{background:var(--ink2);border:1px solid #333e44;border-radius:6px;padding:8px 11px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.arch-node strong{color:var(--white);font-weight:700}
+.arch-node span{color:#aebbc0;font-size:.79rem;text-align:right}
+.arch-arrow{text-align:center;color:var(--sign);font-size:.78rem;font-weight:700;line-height:1.1}
+.metrics{display:grid;gap:10px;border-top:1px solid #303a40;padding-top:14px}
+.m-row{font-size:.82rem}
+.m-head{display:flex;justify-content:space-between;margin-bottom:4px;color:#cfd8dc}
+.m-head b{color:var(--sign)}
+.m-bar{height:7px;background:#2a3338;border-radius:99px;overflow:hidden;position:relative}
+.m-bar i{display:block;height:100%;background:#38d39f;border-radius:99px}
+
+/* Grid Cards (Secondary 6 Projects) */
+.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:24px}
+.card-grid .p-card{display:flex;flex-direction:column;justify-content:space-between}
+
+/* L-shaped Monitor Mini Diagram */
+.mon-box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:16px}
+.mon-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:300px;font-size:.78rem;font-weight:700;text-align:center}
+.mon{padding:10px 6px;border-radius:5px;border:1.5px solid var(--ink);background:var(--white)}
+.mon.srv{background:var(--sign);border-style:solid}
+.mon-caption{font-size:.8rem;color:var(--soft);margin-top:8px}
+
+/* Dark Problem-Solving Section */
+.solving{background:var(--ink);color:var(--white)}
+.solving .lead{color:#b8c3c7}
+.case-list{margin-top:42px}
+.s-case{display:grid;grid-template-columns:4fr 8fr;gap:14px 44px;padding-block:28px;border-top:1px solid #303a40}
+.s-case .domain{font-size:.8rem;font-weight:800;color:var(--sign);display:block;margin-bottom:6px}
+.s-case h3{font-size:1.18rem;color:var(--white)}
+.s-case dl{display:grid;gap:10px}
+.s-case dl div{display:grid;grid-template-columns:4.2em 1fr;gap:10px;font-size:.95rem}
+.s-case dt{font-weight:700;color:#93a3a9}
+.s-case dd{color:#dfe6e8}
+.s-case dd strong{color:var(--sign);font-weight:700}
+
+/* Global Collaboration Section */
+.global{background:var(--white);border-block:1px solid var(--line)}
+.talk{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,64px);margin-top:42px;align-items:start}
+.talk-list{display:grid;gap:24px}
+.talk-list p{color:var(--soft);margin-top:6px;font-size:.96rem}
+.words-card{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:22px 24px}
 .words{width:100%;border-collapse:collapse}
-.words caption{text-align:left;font-weight:700;font-size:1.22rem;padding-bottom:14px}
-.words th,.words td{text-align:left;padding:16px 12px 16px 0;border-top:1px solid var(--line);vertical-align:baseline}
-.words thead th{font-size:.9rem;font-weight:600;color:var(--soft);border-top:2px solid var(--ink);padding-block:10px}
-.words tbody th{font-size:1.3rem;font-weight:700;font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+.words caption{text-align:left;font-weight:800;font-size:1.08rem;padding-bottom:12px}
+.words th,.words td{text-align:left;padding:12px 10px 12px 0;border-top:1px solid var(--line);vertical-align:baseline;font-size:.94rem}
+.words thead th{font-size:.84rem;font-weight:700;color:var(--soft);border-top:2px solid var(--ink);padding-block:9px}
+.words tbody th{font-size:1.18rem;font-weight:700;font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
 .words del{text-decoration:none;color:var(--soft)}
-.words tbody td:last-child{font-weight:700;color:var(--go)}
-.note{color:var(--soft);font-size:.95rem;margin-top:14px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;margin-top:40px}
-.cols li{padding-block:12px;border-top:1px solid var(--line)}
-.cols h3{margin-bottom:14px}
-.tech{margin-top:52px}
-.tech div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding-block:10px;border-top:1px solid var(--line)}
-.tech dt{font-weight:700}
-footer{background:var(--sign);padding-block:52px}
-footer .wrap{display:flex;justify-content:space-between;gap:28px 60px;flex-wrap:wrap}
-footer p{max-width:32em}
-footer a{font-weight:700}
-@media(max-width:760px){
- .talk,.before,.step,.step:nth-of-type(even),.case,.photo,.cols{grid-template-columns:1fr}
- .step:nth-of-type(even) .txt{order:0}
- .node{font-size:.86rem}
- .tech div{grid-template-columns:1fr;gap:0}
- .say{min-height:7em}
+.words tbody td:last-child{font-weight:800;color:var(--go)}
+.note{color:var(--soft);font-size:.88rem;margin-top:12px;line-height:1.6}
+
+/* Timeline & Tech Stack */
+.tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px);align-items:start}
+.timeline{margin-top:28px;border-left:2px solid var(--ink);padding-left:22px;display:grid;gap:24px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-28px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--sign);border:2px solid var(--ink)}
+.tl-year{font-size:.84rem;font-weight:800;color:var(--go)}
+.tl-item h3{font-size:1.08rem;margin-top:2px}
+.tl-item p{font-size:.93rem;color:var(--soft);margin-top:5px}
+
+.stack-dl{margin-top:28px}
+.stack-dl div{display:grid;grid-template-columns:8.5em 1fr;gap:14px;padding-block:13px;border-top:1px solid var(--line);font-size:.95rem}
+.stack-dl dt{font-weight:800}
+.stack-dl dd{color:var(--soft)}
+
+/* Footer */
+footer{background:var(--sign);border-top:2px solid var(--ink);padding-block:48px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px 56px;flex-wrap:wrap;align-items:start}
+footer p{max-width:34em;font-size:.95rem}
+footer .f-links{display:grid;gap:6px;font-weight:700;font-size:.95rem}
+
+@media(max-width:860px){
+ .pillars,.flag-grid,.card-grid,.talk,.tl-grid,.s-case{grid-template-columns:1fr}
+ .vis-row{grid-template-columns:1fr}
+ .s-case dl div,.stack-dl div{grid-template-columns:1fr;gap:2px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wire i{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap">
-  <nav aria-label="주 메뉴"><a href="https://github.com/MyProject-JS">MyProject-JS</a><div><a href="#flow">만든 것</a><a href="#cases">푼 문제</a><a href="#global">글로벌 협업</a><a href="#role">맡은 일</a></div></nav>
+  <nav aria-label="주 메뉴">
+   <a class="brand" href="https://github.com/MyProject-JS">MyProject-JS</a>
+   <div>
+    <a href="#projects">프로젝트</a>
+    <a href="#solving">문제 해결</a>
+    <a href="#global">글로벌 협업</a>
+    <a href="#timeline">성장 기록</a>
+    <a href="#stack">기술 스택</a>
+   </div>
+  </nav>
   <div class="hero">
-   <h1>카메라가 먼저<br>서버를 찾아옵니다</h1>
-   <p>공사 현장처럼 인터넷 선이 없는 곳에서 쓰는 LTE CCTV 플랫폼입니다. 카메라를 출고하는 도구부터 관제 서버, 휴대폰으로 보는 화면까지 만들고, 중국 제조사와 직접 소통하며 제품을 다듬었습니다.</p>
-   <div class="link" id="link" data-mode="out">
-    <div class="switch" role="group" aria-label="연결 방식 비교">
-     <button type="button" data-set="in" aria-pressed="false">서버가 카메라로 접속</button>
-     <button type="button" data-set="out" aria-pressed="true">카메라가 서버로 접속</button>
+   <span class="kicker">Engineering Portfolio · 2022 – 2026</span>
+   <h1>화면부터 하드웨어까지,<br>막힌 구간을 직접 뚫습니다</h1>
+   <p>유니티·언리얼 멀티플레이 게임 개발에서 출발해 크로스플랫폼 생산성 앱, 윈도우 저수준 입력 도구, ESP32 임베디드 스마트홈, 그리고 산업 현장용 LTE CCTV 관제 플랫폼까지 만들었습니다. 필요한 도구가 없거나 시스템 경계에서 막히면 네트워크 프로토콜과 펌웨어, 출고 도구까지 직접 내려가 해결합니다.</p>
+   <div class="hero-actions">
+    <a class="btn btn-primary" href="#projects">전체 프로젝트 둘러보기 ↓</a>
+    <a class="btn btn-ghost" href="lte-cctv/">LTE CCTV 플랫폼 상세 케이스 스터디 →</a>
+    <a class="btn btn-ghost" href="https://github.com/MyProject-JS">GitHub 프로필 ↗</a>
+   </div>
+   <div class="pillars" aria-label="핵심 개발 영역">
+    <div class="pillar">
+     <span class="num">01 · FIELD IoT &amp; EMBEDDED</span>
+     <h2>현장 관제 · 임베디드</h2>
+     <p>고정 IP 없는 LTE 카메라 역접속 관제(GB28181·WebRTC), ESP-NOW 0.5ms 초저지연 홈 IoT, 발열·전원 디바운스·자가치유 워치독과 자동 출고 도구를 구축했습니다.</p>
     </div>
-    <div class="path" aria-hidden="true">
-     <div class="node"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M14 12h36v10H14zM18 22a14 14 0 0 0 28 0"/><circle cx="32" cy="26" r="4" fill="currentColor"/><path d="M32 36v18M22 54h20"/></svg>현장 카메라</div>
-     <div class="wire w1"><i></i></div>
-     <div class="node"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M10 12h44v18H10zM10 34h44v18H10zM18 21h10M18 43h10"/><circle cx="45" cy="21" r="2" fill="currentColor"/><circle cx="45" cy="43" r="2" fill="currentColor"/></svg>관제 서버</div>
-     <div class="wire w2"><i></i></div>
-     <div class="node"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="18" y="8" width="28" height="48" rx="4"/><path d="M28 49h8M27 22l11 7-11 7z"/></svg>휴대폰·PC</div>
+    <div class="pillar">
+     <span class="num">02 · APPS, AI &amp; WIN32 TOOLS</span>
+     <h2>크로스플랫폼 앱 · 시스템 도구</h2>
+     <p>Windows·Android·구글 클라우드·MCP가 연동되는 게이미피케이션 앱, UIPI 보안 격리를 통과하는 125 FPS 소프트웨어 KVM, FFT 음성 주파수 감지 제어기를 만들었습니다.</p>
     </div>
-    <p class="say" id="say" aria-live="polite">카메라가 GB28181 규격으로 서버에 먼저 등록합니다. 나가는 연결만 쓰므로 고정 IP와 포트포워딩이 필요 없는 구조이고, 영상은 WebRTC로 화면에 전달됩니다.</p>
+    <div class="pillar">
+     <span class="num">03 · GAME ENGINE &amp; NETCODE</span>
+     <h2>멀티플레이 게임 · 모듈 설계</h2>
+     <p>Unity 6(NGO·Steamworks P2P·URP 커스텀 셰이더·4개국어 현지화), Unreal Engine 5 C++ 액션 게임, 그리고 프로젝트 간 재사용하는 8종 코어 모듈을 설계했습니다.</p>
+    </div>
    </div>
   </div>
  </div>
 </header>
 
 <main>
-<section>
+<section id="projects">
  <div class="wrap">
-  <h2>카메라는 있었지만, 팔 수 있는 제품은 아니었습니다</h2>
-  <p class="lead">영상이 나오는 것과 고객이 혼자 설치해서 쓰는 것 사이에는 빈 구간이 많았습니다. 처음 파악한 문제는 네 가지였습니다.</p>
-  <ul class="before">
-   <li><h3>출고할 때마다 손으로 설정</h3><p>카메라 주소를 찾고 웹 화면에서 값을 하나씩 넣어, 한 대에 20분쯤 걸렸습니다.</p></li>
-   <li><h3>고객이 IP와 포트를 직접 입력</h3><p>네트워크를 모르는 사람은 등록 단계에서 막혔습니다.</p></li>
-   <li><h3>통신사가 막는 LTE 접속</h3><p>일반 LTE 회선은 밖에서 안으로 들어오는 접속을 받지 못합니다.</p></li>
-   <li><h3>고칠 수 없는 외부 프로그램</h3><p>권한, 화면, 오류를 직접 바꿀 수 없었습니다.</p></li>
-  </ul>
- </div>
-</section>
+  <h2>직접 만들고 검증한 프로젝트</h2>
+  <p class="lead">저장소 커밋 이력과 실제 구동 결과를 기준으로 정리했습니다. 팀원 단독 저장소는 제외하고 직접 설계·구현한 작업만 담았습니다.</p>
 
-<section class="flow" id="flow">
- <div class="wrap">
-  <h2>출고부터 시청까지 하나로 이었습니다</h2>
-  <p class="lead">세 단계가 같은 기기 정보를 이어받습니다. 앞 단계에서 끝낸 설정을 다음 사람이 다시 하지 않습니다.</p>
-  <article class="step">
-   <div class="txt"><h3>사무실에서 출고</h3><p>카메라를 랜선으로 꽂으면 도구가 찾아냅니다. 영상 형식, 서버 접속 정보, 시간, 기기마다 다른 비밀번호를 한 번에 넣고 QR 라벨과 출고 대장까지 만듭니다.</p><p>내부 발표자료 기준으로 한 대당 작업 시간이 약 20분에서 1분으로 줄었습니다.</p></div>
-   <figure><img src="img/provision.jpg" width="936" height="328" alt="출고 도구 화면. 접속 확인, 영상 최적화, 서버 등록, 시간과 비밀번호, 대장 기록의 5단계가 완료로 표시됨"><figcaption>출고 도구의 5단계 진행 화면 (데모)</figcaption></figure>
-  </article>
-  <article class="step">
-   <div class="txt"><h3>현장에서 등록</h3><p>고객은 라벨의 QR을 찍거나 코드를 입력합니다. 확인된 기기만 그 계정에 연결되고, 이후 다른 사람에게 보기나 제어 권한을 나눠 줄 수 있습니다.</p></div>
-   <figure class="narrow"><img src="img/claim.jpg" width="800" height="646" loading="lazy" alt="기기 ID, 등록 코드, 현장 이름을 입력하는 기기 등록 창과 QR 스캔 버튼"><figcaption>모바일 기기 등록 창</figcaption></figure>
-  </article>
-  <article class="step">
-   <div class="txt"><h3>어디서든 보고 움직이기</h3><p>웹과 안드로이드 앱에서 실시간 영상을 보며 카메라를 8방향으로 돌리고 확대합니다. 자주 보는 위치를 저장하고, 움직임이나 안전모 미착용 같은 알람도 받습니다.</p></div>
-   <figure class="narrow"><img src="img/ptz.jpg" width="800" height="950" loading="lazy" alt="8방향 회전, 정지, 줌, 조명, 위치 저장 버튼이 있는 카메라 제어판"><figcaption>웹 콘솔의 카메라 제어판</figcaption></figure>
-  </article>
- </div>
-</section>
-
-<section id="cases">
- <div class="wrap">
-  <h2>현장에서 부딪히고 고친 것들</h2>
-  <div>
-   <article class="case"><h3>LTE가 끊기면 영상도 멈춘 채로 남는다</h3><dl><div><dt>원인</dt><dd>회선이 순간 끊겨도 서버에는 이전 영상 세션이 살아 있어 새 연결을 방해했습니다.</dd></div><div><dt>해결</dt><dd>15초 동안 영상 데이터가 오지 않으면 세션과 소켓을 정리하고, 화면은 자동으로 다시 연결합니다.</dd></div></dl></article>
-   <article class="case"><h3>정지 명령이 사라지면 카메라가 계속 돈다</h3><dl><div><dt>원인</dt><dd>회전 명령은 정지 명령이 올 때까지 이어집니다. 무선에서는 그 정지 명령이 늦거나 사라질 수 있습니다.</dd></div><div><dt>해결</dt><dd>서버가 회전마다 제한 시간을 걸어, 다음 명령이 없으면 1.5초 뒤 스스로 멈춥니다.</dd></div></dl></article>
-   <article class="case"><h3>초기화된 카메라가 네트워크에 보이지 않는다</h3><dl><div><dt>원인</dt><dd>주소를 받지 못한 카메라는 일반 검색으로 찾을 수 없었습니다.</dd></div><div><dt>해결</dt><dd>출고 도구에 주소를 나눠 주는 기능(DHCP)을 넣어, PC에 바로 꽂아도 찾도록 했습니다.</dd></div></dl></article>
-   <article class="case"><h3>보지 않는 영상도 데이터를 쓴다</h3><dl><div><dt>원인</dt><dd>LTE에서는 상시 전송이 곧 통신비입니다.</dd></div><div><dt>해결</dt><dd>누군가 볼 때만 영상을 요청하고, 절전 관제에서는 알람이 왔을 때 화면을 켭니다.</dd></div></dl></article>
+  <div class="filter-bar">
+   <div class="filters" role="group" aria-label="분야별 프로젝트 필터">
+    <button type="button" data-filter="all" aria-pressed="true">전체 보기 (9)</button>
+    <button type="button" data-filter="iot" aria-pressed="false">IoT · 임베디드 (2)</button>
+    <button type="button" data-filter="app" aria-pressed="false">앱 · 시스템 · AI (3)</button>
+    <button type="button" data-filter="game" aria-pressed="false">게임 · 엔진 · 모듈 (4)</button>
+   </div>
+   <span class="filter-count" id="filter-status" aria-live="polite">전체 9개 프로젝트 표시 중</span>
   </div>
-  <div class="photo"><figure><img src="img/teardown.jpg" width="547" height="515" loading="lazy" alt="덮개를 연 회전형 카메라 내부. 기판과 줌 렌즈 모듈, 배선이 보임"><figcaption>구조를 확인하려고 분해한 회전형 카메라</figcaption></figure>
-  <div><h3>하드웨어도 직접 열어 확인했습니다</h3><p class="lead">영상 처리와 모터 제어는 원래 부품을 살리고, 연결과 관리는 직접 만든 소프트웨어로 풀기로 했습니다. 펌웨어를 받을 때 설정을 점검하는 검수 도구도 함께 만들었습니다.</p></div></div>
+
+  <div class="featured-list">
+   <!-- Flagship 1: LTE CCTV -->
+   <article class="p-card flagship" data-cat="iot">
+    <div class="p-meta">
+     <span class="badge b-iot">산업용 IoT · 관제 플랫폼</span>
+     <span>2026.12 · 팀 프로젝트</span>
+     <span class="b-vis">업무용 비공개 저장소</span>
+    </div>
+    <div class="flag-grid">
+     <div>
+      <h3>산업 현장용 LTE CCTV 통합 관제 플랫폼</h3>
+      <p class="p-desc">유선 인터넷과 고정 IP가 없는 공사 현장에서 카메라가 서버를 먼저 찾아 연결되는 관제 플랫폼입니다. 출고 자동화 도구부터 관제 서버, 웹 콘솔(PWA), 안드로이드 앱, 테스트의 첫 버전을 구축하고 이후 기종별 제어 드라이버 확장과 해외 제조사 기술 협의를 맡았습니다.</p>
+      <ul class="p-points">
+       <li><strong>통신사 인바운드 차단 우회:</strong> 카메라가 GB28181 규격으로 먼저 등록하고 시청 시에만 WebRTC(WHEP)로 영상을 내보내 고정 IP·포트포워딩과 유휴 LTE 데이터 소모를 함께 없앴습니다.</li>
+       <li><strong>5단계 자동 출고 도구 (20분 → 1분, 발표자료 기준):</strong> 내장 DHCP로 초기화된 카메라까지 자동 탐색해 영상 최적화·서버 등록·기기별 비밀번호·QR 라벨·출고 대장을 한 번에 처리합니다.</li>
+       <li><strong>현장 장애 방어 및 해외 제조사 협업:</strong> 15초 무수신 좀비 세션 정리, 무선 유실 대비 1.5초 PTZ 자동 정지, 펌웨어 보안 검수기를 만들고 중국 제조사와 위챗으로 직접 협의해 펌웨어와 한국어 UI 1,229개 항목을 교정했습니다.</li>
+      </ul>
+      <div class="tags">
+       <span>Node.js / TypeScript</span><span>MediaMTX</span><span>GB28181</span><span>ONVIF / RTSP</span><span>WebRTC (WHEP)</span><span>SQLite</span><span>PWA &amp; Android</span><span>Docker · GCP</span>
+      </div>
+      <div class="p-links">
+       <a class="link-cta" href="lte-cctv/">상세 케이스 스터디 보기 (구조 비교 · 트러블슈팅 · 글로벌 협업) →</a>
+      </div>
+     </div>
+     <div class="vis-stack">
+      <figure>
+       <img src="img/provision.jpg" width="936" height="328" alt="접속 확인부터 대장 기록까지 5단계가 자동 완료된 출고 도구 화면">
+       <figcaption>5단계 원클릭 카메라 출고 도구 (데모 화면)</figcaption>
+      </figure>
+      <div class="vis-row">
+       <figure>
+        <img src="img/teardown.jpg" width="547" height="515" loading="lazy" alt="내부 기판과 줌 렌즈 모듈 확인을 위해 분해한 회전형 카메라">
+        <figcaption>하드웨어·모터 구조 직접 분해 검증</figcaption>
+       </figure>
+       <figure>
+        <img src="img/claim.jpg" width="800" height="646" loading="lazy" alt="QR 스캔으로 기기를 계정에 연결하는 모바일 등록 화면">
+        <figcaption>고객용 QR 기기 등록</figcaption>
+       </figure>
+      </div>
+     </div>
+    </div>
+   </article>
+
+   <!-- Flagship 2: Sanari SmartPiot -->
+   <article class="p-card flagship" data-cat="iot">
+    <div class="p-meta">
+     <span class="badge b-iot">임베디드 · 엣지 AI 스마트홈</span>
+     <span>2026.05 – 2026.11 · 1인 설계·개발 (121+ 커밋)</span>
+     <span class="b-vis">개인 비공개 (SmartPiot · SANARI_tts · YouSync)</span>
+    </div>
+    <div class="flag-grid">
+     <div>
+      <h3>Sanari SmartPiot — 초저지연 자가치유 스마트홈 &amp; 커스텀 음성 비서</h3>
+      <p class="p-desc">상용 IoT의 클라우드 지연과 구독 의존을 없애기 위해 라즈베리 파이 중앙 허브부터 ESP32 무선 마스터, 물리 스위치·노트북·조명 엣지 노드, GPT-SoVITS 감정형 음성 합성 서버, 5TB 클라우드 음악 자동 동기화(YouSync), 갤럭시 워치 앱까지 직접 설계한 올인원 홈 생태계입니다.</p>
+      <ul class="p-points">
+       <li><strong>TCP 소켓 고갈 돌파 (ESP-NOW Zero-Socket):</strong> MCU의 LWIP 동시 소켓 제한(4~8개)으로 인한 프리징을 해결하려 TCP/IP를 우회한 2.4GHz 물리 계층 브로드캐스트 프로토콜을 설계해 제어 지연을 <strong>180ms에서 0.5ms 이하</strong>로 줄였습니다.</li>
+       <li><strong>밀폐 스위치 발열·소음 진압:</strong> 벽면 스위치 내부 온도가 55.4°C까지 오르고 서보 고주파음이 나던 문제를 Wi-Fi 출력 11dBm 감쇄, FreeRTOS 모뎀 슬립, 동작 직후 PWM 분리·0V 강제 접지로 해결해 <strong>30.2°C 상온·완전 무소음(0dB)</strong>을 달성했습니다.</li>
+       <li><strong>브라운아웃 채터링 제거 &amp; 무선 Web-OTA:</strong> 릴레이 코일 100mA 돌입전류로 인한 전압 강하 리셋을 규명해 3중 350ms 디바운스와 전원 커패시터로 오동작을 0%로 잡았고, <code>1.96MB</code> 커스텀 파티션 분할과 4중 워치독으로 벽 매립 상태 10초 무선 업데이트와 무중단 운용을 구현했습니다.</li>
+       <li><strong>제로갭 TTS &amp; 멀티 디바이스:</strong> 상용구 WAV 사전 캐싱과 문장 청크 파이프라이닝, Web Audio 타임라인 스케줄링으로 음성 응답을 0.05~0.6초로 단축하고 Android 앱·Wear OS 회전 베젤 타일·BLE HID 노트북 제어까지 연결했습니다.</li>
+      </ul>
+      <div class="tags">
+       <span>Python (FastAPI)</span><span>ESP32 / ESP8266 (C/C++, FreeRTOS)</span><span>ESP-NOW</span><span>NimBLE Bluetooth HID</span><span>38kHz IR</span><span>GPT-SoVITS</span><span>Android &amp; Wear OS</span><span>Tailscale VPN</span>
+      </div>
+     </div>
+     <div class="iot-panel" aria-label="SmartPiot 아키텍처 및 실측 벤치마크">
+      <h4>시스템 토폴로지 &amp; 실측 개선 지표</h4>
+      <div class="arch-flow">
+       <div class="arch-node"><strong>워치 · Android · 웹 · 음성</strong><span>Wear OS 타일 / PWA / STT</span></div>
+       <div class="arch-arrow">↓ HTTPS · Tailscale Zero-Trust</div>
+       <div class="arch-node"><strong>Raspberry Pi 3 중앙 허브</strong><span>FastAPI · NLU · YouSync 5TB</span></div>
+       <div class="arch-arrow">↓ REST / 제로갭 GPT-SoVITS 음성합성</div>
+       <div class="arch-node"><strong>LOLIN D32 하드웨어 마스터</strong><span>ESP-NOW 송신기 · 38kHz IR</span></div>
+       <div class="arch-arrow">↓ 2.4GHz ESP-NOW 직결 (소켓 0개 · 0.5ms)</div>
+       <div class="arch-node"><strong>ESP32-C3 / ESP-01 엣지 노드</strong><span>전등 서보 · 노트북 BLE HID · 릴레이</span></div>
+      </div>
+      <div class="metrics">
+       <div class="m-row">
+        <div class="m-head"><span>제어 지연 (180ms → 0.5ms)</span><b>약 400배 단축</b></div>
+        <div class="m-bar"><i style="width:97%"></i></div>
+       </div>
+       <div class="m-row">
+        <div class="m-head"><span>매립 스위치 온도 (55.4°C → 30.2°C)</span><b>25.2°C 냉각 · 0dB</b></div>
+        <div class="m-bar"><i style="width:88%"></i></div>
+       </div>
+       <div class="m-row">
+        <div class="m-head"><span>릴레이 토글 채터링 (75% → 0.00%)</span><b>오동작 완전 제거</b></div>
+        <div class="m-bar"><i style="width:100%"></i></div>
+       </div>
+       <div class="m-row">
+        <div class="m-head"><span>음성 비서 첫 응답 (3.2s → 0.05~0.6s)</span><b>캐싱 · 청크 스트리밍</b></div>
+        <div class="m-bar"><i style="width:92%"></i></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </article>
+
+   <!-- Flagship 3: LifeQuest -->
+   <article class="p-card flagship" data-cat="app">
+    <div class="p-meta">
+     <span class="badge b-app">크로스플랫폼 앱 · MCP 연동</span>
+     <span>2026.10 – 2026.12 · 1인 기획·개발·운영 (81 커밋 · Android v1.1.65)</span>
+     <span class="b-vis b-live">라이브 배포 중</span>
+    </div>
+    <div class="flag-grid">
+     <div>
+      <h3>LifeQuest — 할 일을 RPG처럼 즐기는 크로스플랫폼 위젯 &amp; 앱</h3>
+      <p class="p-desc">일일·주간·월간 무한 계층 체크리스트에 경험치 레벨업, 다마고치 펫 교감(커스텀 스프라이트 자동 인식), 32종 동료·36종 현실 보상 가챠를 결합한 생산성 애플리케이션입니다. Windows 데스크톱 위젯과 Android 앱을 실시간 동기화하며 지속 배포하고 있습니다.</p>
+      <ul class="p-points">
+       <li><strong>데스크톱 &amp; 모바일 네이티브 경험:</strong> Windows에서는 최상위 고정·투명도 슬라이더·트레이 자동 시작을 지원하는 독립 위젯(Electron 및 WebView2 네이티브 호스트)으로, 모바일에서는 Safe Area와 터치 UX를 다듬은 Android 앱(Capacitor)으로 동작합니다.</li>
+       <li><strong>Google Calendar · Drive 양방향 동기화:</strong> 캘린더 일정을 세부 퀘스트로 가져오거나 할 일 완료 시 캘린더 일정 제목을 <code>[완료 ✔️]</code>로 즉시 갱신하며, 데스크톱 OAuth PKCE(S256) 인증과 저장 시각(<code>savedAtMs</code>) 기준 병합으로 기기 간 세이브 덮어쓰기를 방지했습니다.</li>
+       <li><strong>AI 에이전트 연동 (MCP 서버):</strong> 앱 내부에 MCP 인터페이스를 추가해 AI 비서가 사용자의 오늘 퀘스트와 달성 기록을 직접 읽고 새 할 일을 추가·완료 체크할 수 있습니다.</li>
+      </ul>
+      <div class="tags">
+       <span>JavaScript (ES Modules)</span><span>Electron · C# WebView2</span><span>Capacitor (Android)</span><span>Google Calendar &amp; Drive API</span><span>OAuth 2.0 PKCE</span><span>MCP</span>
+      </div>
+      <div class="p-links">
+       <a class="link-cta" href="https://myproject-js.github.io/">공식 홈페이지 · PC &amp; Android 다운로드 ↗</a>
+       <a class="link-sub" href="https://github.com/MyProject-JS/LifeQuest-Docs">배포 저장소 (LifeQuest-Docs) ↗</a>
+      </div>
+     </div>
+     <div class="vis-stack">
+      <figure>
+       <img src="img/lifequest.png" width="1024" height="500" loading="lazy" alt="LifeQuest 방패와 검 로고 및 매일의 일상을 RPG처럼 즐기는 게이미피케이션 투두 배너">
+       <figcaption>Windows PC 위젯과 Android 앱(v1.1.65) 동시 운영 및 구글 클라우드 실시간 연동</figcaption>
+      </figure>
+     </div>
+    </div>
+   </article>
+  </div>
+
+  <!-- Secondary 6 Cards Grid -->
+  <div class="card-grid">
+   <!-- Card 4: ConnectKVM & MwBLBridge -->
+   <article class="p-card" data-cat="app">
+    <div>
+     <div class="p-meta">
+      <span class="badge b-app">윈도우 시스템 도구 · C#</span>
+      <span>2026.10 – 2026.12 · 1인 개발</span>
+      <span class="b-vis">비공개 2종</span>
+     </div>
+     <h3>ConnectKVM &amp; MwBLBridge — 멀티 PC 저수준 입력·경계 브리지</h3>
+     <p class="p-desc">다중 PC·비대칭 모니터 환경에서 기존 원격 마우스 도구가 멈추거나 경계가 꼬이는 문제를 해결하려고 직접 만든 윈도우 시스템 유틸리티 두 가지입니다.</p>
+     <ul class="p-points">
+      <li><strong>ConnectKVM:</strong> 단일 <code>.exe</code> 실행만으로 UAC 자동 승격·방화벽 등록을 처리하고, Windows UIPI 보안 격리를 통과해 작업관리자·권한 확인 창까지 조작합니다. 통신 스레드와 분리한 <strong>125 FPS 커서 렌더러</strong>와 해상도(FHD/QHD/4K) 비율 정규화 추적으로 끊김을 없앴습니다.</li>
+      <li><strong>MwBLBridge:</strong> Mouse without Borders가 지원하지 않는 <strong>ㄱ자 4모니터(메인 3대 + 서버 1대)</strong> 경계를 UDP 좌표 통신으로 대신 판정합니다. 전환 순간 커서 튀는 현상을 은닉하고, 감시 프로세스(Supervisor)가 워커 장애 시 커서를 되살려 자동 복구합니다.</li>
+     </ul>
+     <div class="mon-box" aria-label="MwBLBridge ㄱ자 모니터 배치도">
+      <div class="mon-grid">
+       <div class="mon">3번 모니터 →</div>
+       <div class="mon srv">서버 PC (좌·하단 진입)</div>
+       <div class="mon">1번 모니터</div>
+       <div class="mon">2번 모니터 ↑ (우측 차단)</div>
+      </div>
+      <p class="mon-caption">지정한 두 경계(3번 우측, 2번 상단)에서만 PC 간 포인터가 매끄럽게 넘어갑니다.</p>
+     </div>
+    </div>
+    <div class="tags">
+     <span>C# (.NET)</span><span>Win32 API / UIPI</span><span>TCP · UDP Low-Latency</span><span>125 FPS Overlay</span><span>Supervisor Process</span>
+    </div>
+   </article>
+
+   <!-- Card 5: AGYCTL -->
+   <article class="p-card" data-cat="app">
+    <div>
+     <div class="p-meta">
+      <span class="badge b-app">AI 생산성 · 오디오 DSP</span>
+      <span>2026.10 · 1인 개발 (13 커밋)</span>
+      <span class="b-vis">비공개 (AGYCTL)</span>
+     </div>
+     <h3>AGYCTL — AI 에이전트 다중 세션 음성·원격 제어 컴패니언</h3>
+     <p class="p-desc">여러 AI 코딩 에이전트 창을 띄워 두고 호출어("나리야")로 음성 명령을 보내며, 여러 창에서 동시에 도착하는 답변을 겹침 없이 브리핑받는 데스크톱 위젯입니다.</p>
+     <ul class="p-points">
+      <li><strong>FFT 음성 주파수 판별 1ms 말 끊기(Barge-in):</strong> 단순 볼륨이 아니라 <strong>200~3500Hz 인간 음성 대역 에너지 비중(55% 이상)과 200ms 연속 발화</strong>를 실시간 분석해, 키보드 타건·마우스 클릭 소음에는 반응하지 않고 사람이 말할 때만 1ms 안에 AI 낭독을 즉시 멈춥니다.</li>
+      <li><strong>다중 세션 FIFO 대기열 &amp; 출처 안내:</strong> 여러 채팅창의 응답을 순서대로 쌓아 어느 작업창의 답변인지 먼저 알려 주고, 음성 단축어(스킵·반복·클립보드 복사)로 제어합니다.</li>
+      <li><strong>LAN 다중 PC 자동 탐색 &amp; 원클릭 OTA:</strong> 같은 네트워크의 원격 PC 에이전트를 1초 안에 자동 감지해 음성 명령을 보내고, 메인 PC에서 버튼 하나로 원격 코드를 즉시 동기화합니다.</li>
+     </ul>
+    </div>
+    <div class="tags">
+     <span>Python</span><span>PyQt (WM_NCHITTEST)</span><span>FFT Audio Analysis</span><span>STT / FIFO TTS Queue</span><span>LAN Discovery · OTA</span>
+    </div>
+   </article>
+
+   <!-- Card 6: Project-F-SWNET -->
+   <article class="p-card" data-cat="game">
+    <div>
+     <div class="p-meta">
+      <span class="badge b-game">멀티플레이 게임 · Unity 6</span>
+      <span>2025.12 – 2026.12 · 메인 프로그래머 (209/303 커밋)</span>
+      <span class="b-vis">팀 비공개 (Project-F-SWNET)</span>
+     </div>
+     <h3>Project-F-SWNET — Steam 1~4인 역할 분담 협동 물리 액션 게임</h3>
+     <p class="p-desc">1~4명의 플레이어가 W·A·S·D 이동 키를 나눠 맡아 하나의 캐릭터(<code>CoopCube</code>)를 협동 조작하며 물리 장애물 코스를 돌파하는 Steam 기반 멀티플레이 게임입니다.</p>
+     <ul class="p-points">
+      <li><strong>Steam P2P 로비 &amp; 3D 공간 음성채팅:</strong> <code>Steamworks.NET</code>과 <code>Netcode for GameObjects</code>를 결합해 글로벌 로비 검색, 비밀번호·초대코드 방, 공정한 역할 룰렛 배정, 거리 감쇄와 개별 음소거가 적용된 3D 공간 보이스챗을 구축했습니다.</li>
+      <li><strong>URP 가림 실루엣 셰이더 &amp; 물리 기믹:</strong> 지형 뒤에 캐릭터가 가려져도 외곽선을 투시하는 URP 렌더러 피처·셰이더를 작성하고, 이동 기준점을 형제 컨테이너로 분리한 탄성 타이어·로컬 축 회전 톱날·4단계 압사 해머·UV 동기화 컨베이어 벨트를 구현했습니다.</li>
+      <li><strong>한·영·일·중 4개국어 현지화:</strong> 전체 NPC 대사·말풍선·컷씬·UI를 다국어화하고, 빌드 시 깨지던 중국어 멀티 아틀라스 오류를 단일 SDF 폰트 아틀라스 재베이킹과 Fallback 체인으로 해결했습니다.</li>
+     </ul>
+    </div>
+    <div class="tags">
+     <span>Unity 6 (URP)</span><span>C#</span><span>Netcode for GameObjects</span><span>Steamworks.NET</span><span>HLSL Shader</span><span>KR/EN/JA/ZH SDF</span>
+    </div>
+   </article>
+
+   <!-- Card 7: XVikingProject -->
+   <article class="p-card" data-cat="game">
+    <div>
+     <div class="p-meta">
+      <span class="badge b-game">3D 액션 게임 · Unreal 5 C++</span>
+      <span>2025.02 – 2025.06 · 코어 프로그래머 (213/605 커밋)</span>
+      <span class="b-vis">팀 비공개 (XVikingProject)</span>
+     </div>
+     <h3>XVikingProject — Unreal Engine 5 C++ 3D 바이킹 액션 게임</h3>
+     <p class="p-desc">Unreal Engine 5의 C++ 프레임워크를 중심으로 전투, 무기 기믹, 환경 파괴, 보스전 이펙트를 구현하며 <code>v2.3.0</code> 빌드까지 완성도를 끌어올린 팀 액션 프로젝트입니다.</p>
+     <ul class="p-points">
+      <li><strong>C++ 전투·무기·파괴 시스템:</strong> 플레이어 캐릭터(<code>XVikingCharacter</code>), 도끼 투척 및 지형·타겟 부착 기믹(<code>AxeStick</code>), 몬스터 전투 상호작용과 Chaos 물리 기반 파괴 오브젝트(<code>ChaosBreakable</code>)를 C++ 모듈로 설계했습니다.</li>
+      <li><strong>전투 피드백 및 빌드 통합 총괄:</strong> 타격·회복 파티클 이펙트 크기와 타이밍을 조율하고, 보스 텍스처·시작 맵 로딩·브랜치 병합 이슈를 관리하며 릴리즈 빌드를 안정화했습니다.</li>
+     </ul>
+    </div>
+    <div class="tags">
+     <span>Unreal Engine 5</span><span>C++</span><span>Chaos Destruction</span><span>Combat &amp; VFX</span><span>Git Branch Release</span>
+    </div>
+   </article>
+
+   <!-- Card 8: Unity Modular Framework -->
+   <article class="p-card" data-cat="game">
+    <div>
+     <div class="p-meta">
+      <span class="badge b-game">게임 엔진 아키텍처 · 8종 모듈</span>
+      <span>2024.06 – 2026.10 · 1인 설계 및 실전 적용</span>
+      <span class="b-vis b-live">일부 공개</span>
+     </div>
+     <h3>Unity 재사용 코어 모듈 시리즈 &amp; 실전 통합 (Project-JYS · RaisingPick)</h3>
+     <p class="p-desc">새 게임을 시작할 때마다 대사, 인벤토리, 저장 로직을 다시 짜는 비효율을 없애려 독립 <code>asmdef</code>와 퍼사드 패턴으로 분리해 여러 프로젝트에 이식한 모듈 라이브러리입니다.</p>
+     <ul class="p-points">
+      <li><strong>비주얼 노벨 툴킷 (<code>module_VisualNovel</code>):</strong> 코딩을 모르는 팀원도 <code>캐릭터:표시이름:대사:표정:효과</code> 형식의 메모장 대본과 표정 폴더만으로 선택지·백로그·환경설정이 포함된 장면을 만들 수 있게 파서와 입문 안내서를 구축했습니다.</li>
+      <li><strong>다형성 인벤토리 (<code>module_ItemInventory</code>):</strong> 하나의 아이템 데이터·직렬화 코어 위에 <strong>원형 휠, 2D 격자, 무한 리스트</strong> UI를 갈아끼우는 다형성 구조로 설계했습니다.</li>
+      <li><strong>실전 게임 결합:</strong> 데이터 제어·탐색·피로도 생존·HUD·팝업·설정까지 8개 모듈을 탐색형 어드벤처(<code>Project-JYS</code>, 대사 에디터 최적화 및 Python CSV 복구 도구 포함)와 육성 게임(<code>Project-RaisingPick</code>)에 실제 적용했습니다.</li>
+     </ul>
+     <div class="p-links">
+      <a class="link-sub" href="https://github.com/MyProject-JS/Project-RaisingPick">공개 적용 저장소 (Project-RaisingPick) ↗</a>
+     </div>
+    </div>
+    <div class="tags">
+     <span>Unity (C#)</span><span>Assembly Definition (asmdef)</span><span>Polymorphic UI</span><span>Facade Pattern</span><span>Serialization</span><span>Python Tooling</span>
+    </div>
+   </article>
+
+   <!-- Card 9: University & VR Team Projects Archive -->
+   <article class="p-card" data-cat="game">
+    <div>
+     <div class="p-meta">
+      <span class="badge b-game">대학 학기작 · VR 전시 출품</span>
+      <span>2022.01 – 2025.10 · 팀 프로젝트 아카이브</span>
+      <span class="b-vis b-live">공개 저장소 포함</span>
+     </div>
+     <h3>청강문화산업대학교 학기작 &amp; VR 전시·네트워크 초기작</h3>
+     <p class="p-desc">VR 기기 인터랙션과 자체 C# UDP 소켓 서버 실험에서 시작해, 유니티와 언리얼 엔진 팀 프로젝트에서 UI·컷씬 연출·시스템 통합을 맡으며 협업 기본기를 다졌습니다.</p>
+     <ul class="p-points">
+      <li><strong>Project-S (2025, Unity · 56커밋):</strong> 컷씬과 다이얼로그 자연 연결, 배틀·인벤토리·사운드·드래거블 UI 제작 및 스테이지 버그 수정.</li>
+      <li><strong>Project15 (2024, UE5 C++ · 2학년 학기작 · 57커밋):</strong> 플레이어 HUD·튜토리얼 UI 설계, 컷씬 영상 교체 및 팀 PR 병합 관리.</li>
+      <li><strong>JustStartVR (2022–2023, Unity XR · 128커밋):</strong> 2022 AR/VR Festa 출품작. VR 튜토리얼·인벤토리 가이드라인 UI, 엘리베이터·키카드 기믹 및 보스방 무기·자막 구현.</li>
+      <li><strong>CatRun &amp; VRCheap (2022, C#):</strong> 자체 C# <code>UDPServer</code> 멀티플레이 패킷 동기화 구현 및 초기 VR 시스템 프로토타이핑.</li>
+     </ul>
+     <div class="p-links">
+      <a class="link-sub" href="https://github.com/JaeJoonSim/JustStartVR">JustStartVR 저장소 ↗</a>
+      <a class="link-sub" href="https://github.com/JaeJoonSim/CatRun">CatRun (UDP 서버) 저장소 ↗</a>
+     </div>
+    </div>
+    <div class="tags">
+     <span>Unity XR (VR)</span><span>Unreal Engine 5</span><span>C# Raw UDP Socket</span><span>FMOD</span><span>Cutscene &amp; UI</span>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="solving" id="solving">
+ <div class="wrap">
+  <h2>분야가 바뀌어도 문제를 푸는 방식은 같았습니다</h2>
+  <p class="lead">겉으로 드러난 증상에 임시방편을 덧대기보다, 패킷·전압·스레드·폰트 아틀라스처럼 실제 병목이 일어나는 아래 계층까지 내려가 원인을 찾고 구조로 막았습니다.</p>
+
+  <div class="case-list">
+   <article class="s-case">
+    <div>
+     <span class="domain">LTE 네트워크 · 미디어 세션</span>
+     <h3>회선이 순간 끊기면 재접속이 막히고, 무선 정지 명령이 사라지면 카메라가 계속 돈다</h3>
+    </div>
+    <dl>
+     <div><dt>원인</dt><dd>일반 LTE는 인바운드 접속을 막고, 순간 단절 시 서버에 이전 RTP 세션이 좀비처럼 남아 새 연결을 거부했습니다. 또한 회전(PTZ)은 정지 패킷이 유실되면 멈추지 않는 구조였습니다.</dd></div>
+     <div><dt>해결</dt><dd>카메라가 먼저 붙는 <strong>GB28181 역접속</strong>으로 망 제약을 풀고, <strong>15초 무수신 세션 자동 정리</strong>와 서버 측 <strong>1.5초 회전 제한 타이머</strong>를 걸어 무선 환경에서도 스스로 복구·정지하게 만들었습니다.</dd></div>
+    </dl>
+   </article>
+
+   <article class="s-case">
+    <div>
+     <span class="domain">임베디드 전원 · 열 · 무선 계층</span>
+     <h3>릴레이 토글만 누르면 두 번 튀고, 벽 속 스위치가 55.4°C까지 달아오른다</h3>
+    </div>
+    <dl>
+     <div><dt>원인</dt><dd>모바일 터치 중복 인입에 더해, 릴레이 코일 여자 순간 100mA 돌입전류가 3.3V 전압을 떨어뜨려 MCU가 브라운아웃 리셋되며 재부팅 복원으로 두 번째 클릭음을 냈습니다. 과열과 소음은 20dBm 최대 송신 출력과 서보 PWM 타이머 지터 때문이었습니다.</dd></div>
+     <div><dt>해결</dt><dd><strong>UI·허브·노드 3중 350ms 디바운스와 470µF 전원 커패시터</strong>로 채터링을 0%로 없애고, RF 출력을 <strong>11dBm으로 감쇄 + 동작 직후 서보 PWM 분리 및 GPIO 0V 강제 접지</strong>로 30.2°C·0dB 무소음을 달성했습니다.</dd></div>
+    </dl>
+   </article>
+
+   <article class="s-case">
+    <div>
+     <span class="domain">Windows 보안 격리 · 실시간 렌더링</span>
+     <h3>원격 마우스가 작업관리자 위에서 멈추고, 통신이 흔들리면 커서까지 굳는다</h3>
+    </div>
+    <dl>
+     <div><dt>원인</dt><dd>Windows UIPI 보안 정책이 일반 권한 프로세스의 고권한 창 입력 주입을 차단했고, 단일 루프에서 소켓 대기와 커서 그리기를 함께 처리해 네트워크 지연이 곧 마우스 렉으로 이어졌습니다.</dd></div>
+     <div><dt>해결</dt><dd>단일 실행 파일 내 <strong>자가 UAC 승격 매니페스트</strong>로 시스템 창 제어 권한을 확보하고, 소켓 스레드와 완전히 분리된 <strong>125 FPS 커서 렌더러 및 모니터 비율 정규화 좌표계</strong>로 이기종 해상도 간 걸림을 제거했습니다.</dd></div>
+    </dl>
+   </article>
+
+   <article class="s-case">
+    <div>
+     <span class="domain">오디오 신호 처리 · 음성 인터페이스</span>
+     <h3>키보드 타건음과 마우스 클릭 소리에 AI 음성 낭독이 자꾸 끊긴다</h3>
+    </div>
+    <dl>
+     <div><dt>원인</dt><dd>마이크 입력 볼륨(진폭) 임계값만으로 사용자 발화를 판정하면 책상 충격음이나 기계식 키보드 소음도 발화로 오인했습니다.</dd></div>
+     <div><dt>해결</dt><dd>입력 파형을 실시간 FFT로 변환해 <strong>200~3500Hz 인간 음성 주파수 대역 에너지 비중(55% 이상)이 200ms 연속 유지</strong>될 때만 실제 발화로 인정하여, 소음 오작동 없이 <strong>1ms 내 즉각 말 끊기(Barge-in)</strong>를 구현했습니다.</dd></div>
+    </dl>
+   </article>
+
+   <article class="s-case">
+    <div>
+     <span class="domain">게임 엔진 렌더링 · 다국어 파이프라인</span>
+     <h3>빌드 환경에서만 중국어 대사가 깨지거나 예외를 뿜으며 UI가 멈춘다</h3>
+    </div>
+    <dl>
+     <div><dt>원인</dt><dd>TextMesh Pro의 동적 멀티 아틀라스 폰트가 빌드 직렬화 과정에서 손상된 텍스처 인덱스를 참조하며 <code>m_AtlasTextures</code> 예외를 일으켰습니다.</dd></div>
+     <div><dt>해결</dt><dd>게임 내 전체 NPC·컷씬·말풍선 문자열을 전수 추출해 <strong>단일 고정 SDF 아틀라스로 재베이킹</strong>하고 한·영·일·중 Fallback 우선순위를 재설계해 4개국어 빌드 오류를 뿌리 뽑았습니다.</dd></div>
+    </dl>
+   </article>
+  </div>
  </div>
 </section>
 
 <section class="global" id="global">
  <div class="wrap">
-  <h2>중국 제조사와 직접 소통하며 제품을 고쳤습니다</h2>
-  <p class="lead">카메라는 중국에서 만들고, 제품은 한국 현장에서 씁니다. 그 사이의 기술 협의를 번역 도구를 활용해 위챗에서 중국어로 이어 가며, 요청이 실제 수정으로 돌아오게 했습니다.</p>
+  <h2>국경과 직군을 넘는 기술 협업</h2>
+  <p class="lead">코드를 짜는 일만큼이나, 다른 언어를 쓰는 해외 제조사 개발자·외부 협력사·비개발자 팀원이 오해 없이 바로 움직일 수 있는 근거와 도구를 만드는 일을 중요하게 여깁니다.</p>
+
   <div class="talk">
-   <ul>
-    <li><h3>요구사항을 한국어와 중국어로 정리</h3><p>펌웨어, API 문서, 보안 기본값에 대한 요청을 두 언어로 나란히 적어 보냈습니다. 답변은 합의, 대기, 해결로 나눠 관리했습니다.</p></li>
-    <li><h3>말 대신 근거로 협의</h3><p>카메라 세 기종을 시험해 화면과 영상을 보내고, 의견이 다를 때는 점검 방법과 결과 목록을 공유했습니다. 수정된 펌웨어를 받으면 다시 검수했습니다.</p></li>
-    <li><h3>국내 협력사와 연동 시험</h3><p>안전관제 업체와는 메일로 소통했습니다. 영상 연결을 확인한 뒤, 카메라 제어에 필요한 수정 사항을 표준 규격에 맞춰 조율하고 있습니다.</p></li>
+   <ul class="talk-list">
+    <li>
+     <h3>중국 하드웨어 제조사와 위챗 직접 협의</h3>
+     <p>LTE 카메라 펌웨어·API·보안 기본값 요청을 번역 도구를 활용해 한국어와 중국어 병기 문서로 정리해 전달하고, 합의·대기·해결 상태로 추적했습니다. 말로만 요청하지 않고 세 기종 실기 시험 화면·영상·부팅 패킷 캡처를 근거로 보내 수정 펌웨어를 받아 내고 다시 검수했습니다.</p>
+    </li>
+    <li>
+     <h3>국내 협력사 연동 및 현장·기획자용 도구화</h3>
+     <p>외부 안전관제 협력사와는 표준 규격에 맞춰 영상·제어 연동을 조율하고 협력사 출고 담당자가 버튼 한 번으로 세트를 준비할 수 있는 전용 출고 절차를 다듬었습니다. 게임 팀에서는 코딩을 모르는 기획자가 메모장 대본만으로 장면을 조립할 수 있는 비주얼 노벨 가이드를 만들었습니다.</p>
+    </li>
+    <li>
+     <h3>멀티에이전트(Claude · Gemini) 분업 워크플로</h3>
+     <p>복잡한 시스템 작업에서는 Claude와 Gemini를 동시에 운용하되, 공유 작업 보드(<code>.agents/BOARD.md</code>)에 담당 영역과 수정 중인 파일을 실시간 기록해 충돌을 막고 교차 검수하는 개발 체계를 실전에 적용하고 있습니다.</p>
+    </li>
    </ul>
-   <div>
+
+   <div class="words-card">
     <table class="words">
-     <caption>한국어를 몰라도 고칠 수 있는 번역표</caption>
-     <thead><tr><th scope="col">중국어</th><th scope="col">기존 한국어</th><th scope="col">수정</th></tr></thead>
+     <caption>한국어를 몰라도 바로 고칠 수 있게 보낸 번역 대조표 (발췌)</caption>
+     <thead><tr><th scope="col">중국어 원문</th><th scope="col">기존 한국어</th><th scope="col">교정안</th></tr></thead>
      <tbody>
       <tr><th scope="row" lang="zh-CN">光圈</th><td><del>어퍼쳐</del></td><td>조리개</td></tr>
       <tr><th scope="row" lang="zh-CN">巡航</th><td><del>순항</del></td><td>순찰</td></tr>
       <tr><th scope="row" lang="zh-CN">主码流</th><td><del>메인 비트레이트</del></td><td>메인 스트림</td></tr>
      </tbody>
     </table>
-    <p class="note">제조사 개발자는 한국어를 읽지 못했습니다. 그래서 화면 문구 1,229개를 점검하고, 고칠 항목마다 코드 속 위치와 중국어 설명을 붙였습니다.</p>
+    <p class="note">제조사 개발자는 한국어를 읽지 못했습니다. 그래서 카메라 웹 화면 문구 <strong>1,229개</strong>를 전수 점검해 고칠 항목마다 코드 속 키 위치와 중국어 설명을 붙여 전달했고, 실제 수정본 반영까지 확인했습니다.</p>
+    <p style="margin-top:14px"><a class="link-sub" href="lte-cctv/#global">LTE CCTV 글로벌 협업 과정 자세히 보기 →</a></p>
    </div>
   </div>
  </div>
 </section>
 
-<section class="role" id="role">
- <div class="wrap">
-  <h2>맡은 일과 확인한 범위</h2>
-  <p class="lead">2026년 12월에 진행한 팀 프로젝트입니다. 저는 서버, 출고 도구, 웹 콘솔, 안드로이드 앱, 테스트의 첫 버전을 맡았습니다. 이후 팀원이 저장소를 통합하고 TypeScript로 재구성했으며, 저는 카메라 기종별 제어 기능을 이어서 추가했습니다.</p>
-  <div class="cols">
-   <div><h3>실제 장비로 확인</h3><ul><li>휴대폰과 PC에서 실시간 영상 보기</li><li>8방향 회전과 줌</li><li>카메라 소리 듣기 (PC)</li><li>움직임, 안전모, 구역 침입 알람</li></ul></div>
-   <div><h3>아직 확인이 필요한 것</h3><ul><li>일반 LTE 유심에서의 운용</li><li>원격 경고방송 음원 재생</li><li>카메라에 저장된 녹화 다시보기</li></ul></div>
+<section id="timeline">
+ <div class="wrap tl-grid">
+  <div>
+   <h2>2022 – 2026 성장 기록</h2>
+   <p class="lead">게임 속 가상 세계의 동기화를 고민하던 경험이 실제 데스크톱과 하드웨어, 산업 현장의 연결 문제를 푸는 힘으로 이어졌습니다.</p>
+   <ol class="timeline">
+    <li class="tl-item">
+     <span class="tl-year">2026 하반기</span>
+     <h3>산업용 LTE CCTV 관제 플랫폼 &amp; 엣지 AI 스마트홈 · 크로스플랫폼 앱</h3>
+     <p>GB28181·WebRTC 현장 카메라 플랫폼과 자동 출고 도구 개발, 중국 제조사 기술 협의. ESP-NOW 0.5ms 스마트홈(SmartPiot), LifeQuest PC·Android 배포 및 MCP 연동, Win32 KVM·음성 컴패니언 제작.</p>
+    </li>
+    <li class="tl-item">
+     <span class="tl-year">2025.12 – 2026</span>
+     <h3>Steam 멀티플레이 협동 게임 &amp; 모듈 통합 게임</h3>
+     <p>Unity 6 NGO + Steamworks.NET 기반 4인 협동 게임(Project-F-SWNET) 메인 개발 및 4개국어 현지화, 8종 코어 모듈을 결합한 탐색형 어드벤처(Project-JYS)와 커스텀 GPT-SoVITS 음성 서버 구축.</p>
+    </li>
+    <li class="tl-item">
+     <span class="tl-year">2024 – 2025</span>
+     <h3>Unreal Engine 5 C++ 액션 게임 &amp; Unity 재사용 모듈 설계</h3>
+     <p>UE5 C++ 액션 게임(XVikingProject, Project15)과 Unity 팀 프로젝트(Project-S) 개발. 반복되는 비주얼 노벨·다형성 인벤토리·직렬화 시스템을 독립 모듈로 분리하기 시작.</p>
+    </li>
+    <li class="tl-item">
+     <span class="tl-year">2022 – 2023</span>
+     <h3>VR 인터랙션 &amp; C# 소켓 네트워크 입문</h3>
+     <p>청강문화산업대학교 2022 AR/VR Festa 출품작(JustStartVR) 개발 및 자체 C# UDP 멀티플레이 서버(CatRun) 구현으로 실시간 상호작용과 네트워크 프로그래밍의 기초를 다짐.</p>
+    </li>
+   </ol>
   </div>
-  <dl class="tech">
-   <div><dt>서버</dt><dd>Node.js, SQLite, MediaMTX, Caddy, Docker, Google Cloud</dd></div>
-   <div><dt>영상과 제어</dt><dd>GB28181, ONVIF, RTSP, WebRTC(WHEP)</dd></div>
-   <div><dt>화면</dt><dd>PWA 웹 콘솔, Android</dd></div>
-   <div><dt>협업</dt><dd>위챗과 메일을 통한 해외 제조사·국내 협력사 기술 협의, 한중 병기 문서</dd></div>
-   <div><dt>작업 방식</dt><dd>Claude와 Gemini를 함께 사용했습니다. 공유 작업 보드로 담당 영역과 수정 중인 파일을 나눠 충돌을 막았습니다.</dd></div>
-  </dl>
+
+  <div id="stack">
+   <h2>기술 스택</h2>
+   <p class="lead">문제를 해결하기 위해 실제로 작성하고 배포·운용해 본 기술들입니다.</p>
+   <dl class="stack-dl">
+    <div>
+     <dt>임베디드 · IoT</dt>
+     <dd>ESP32 / ESP8266 (C/C++, FreeRTOS, ESP-NOW, NimBLE BLE HID, 38kHz IR, 커스텀 파티션 Web-OTA), Raspberry Pi</dd>
+    </div>
+    <div>
+     <dt>영상 · 현장 통신</dt>
+     <dd>GB28181(SIP/RTP), ONVIF, RTSP, MediaMTX WebRTC(WHEP), 내장 DHCP 출고 프로비저닝, 펌웨어 정적·실기 검수</dd>
+    </div>
+    <div>
+     <dt>서버 · 인프라 · AI</dt>
+     <dd>Node.js, TypeScript, Python(FastAPI), SQLite, Docker, Caddy, Google Cloud, Tailscale VPN, GPT-SoVITS, MCP 서버</dd>
+    </div>
+    <div>
+     <dt>앱 · 데스크톱 · 웹</dt>
+     <dd>PWA / HTML·CSS·JS, Android(Kotlin · Capacitor), Wear OS, Electron · C# WebView2, Win32 시스템 프로그래밍(UIPI/KVM), PyQt, FFT 오디오 분석</dd>
+    </div>
+    <div>
+     <dt>게임 엔진 · 그래픽스</dt>
+     <dd>Unity 6(C#, URP, Netcode for GameObjects, Steamworks.NET, XR/VR, asmdef 모듈화), Unreal Engine 5(C++, Chaos), HLSL / ShaderLab</dd>
+    </div>
+    <div>
+     <dt>협업 · 일하는 방식</dt>
+     <dd>위챗·메일 기반 해외 제조사 한중 기술 협의, 비개발자용 도구·문서 설계, Git/PR 관리, Claude·Gemini 공유 보드 멀티에이전트 협업</dd>
+    </div>
+   </dl>
+  </div>
  </div>
 </section>
 </main>
 
-<footer><div class="wrap">
- <p>업무용 프로젝트라 소스 코드는 비공개입니다. 접속 정보와 거래 관련 내용은 싣지 않았습니다.</p>
- <p>다른 프로젝트: <a href="https://myproject-js.github.io/">LifeQuest, 할 일을 게임처럼</a><br><a href="https://github.com/MyProject-JS">GitHub 프로필</a></p>
-</div></footer>
+<footer>
+ <div class="wrap">
+  <p>업무용 저장소와 미출시 팀 게임 저장소는 비공개로 관리하고 있으며, 이 페이지에는 회사 대외비·접속 정보·거래처 실명을 싣지 않았습니다. 공개된 앱과 샘플 저장소는 아래 링크에서 바로 확인하실 수 있습니다.</p>
+  <div class="f-links">
+   <a href="lte-cctv/">LTE CCTV 관제 플랫폼 상세 케이스 스터디 →</a>
+   <a href="https://myproject-js.github.io/">LifeQuest 공식 홈페이지 (PC · Android) ↗</a>
+   <a href="https://github.com/MyProject-JS">GitHub · github.com/MyProject-JS ↗</a>
+  </div>
+ </div>
+</footer>
+
 <script>
-const box=document.getElementById('link'),say=document.getElementById('say'),text={out:say.textContent,in:'서버가 카메라를 찾아가려면 현장마다 고정 IP와 포트포워딩이 필요합니다. 일반 LTE 회선은 밖에서 들어오는 접속을 막기 때문에 카메라까지 닿지 못합니다.'};
-box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{box.dataset.mode=b.dataset.set;say.textContent=text[b.dataset.set];box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+const btns=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('.p-card[data-cat]'),statusEl=document.getElementById('filter-status'),names={all:'전체',iot:'IoT · 임베디드',app:'앱 · 시스템 · AI',game:'게임 · 엔진 · 모듈'};
+btns.forEach(btn=>btn.addEventListener('click',()=>{
+ const f=btn.dataset.filter;
+ let shown=0;
+ cards.forEach(c=>{const ok=f==='all'||c.dataset.cat===f;c.hidden=!ok;if(ok)shown++});
+ btns.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+ statusEl.textContent=`${names[f]} ${shown}개 프로젝트 표시 중`;
+}));
 </script>
-</body></html>
+</body>
+</html>
