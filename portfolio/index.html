@@ -218,14 +218,14 @@ footer .f-links{display:grid;gap:6px;font-weight:700;font-size:.95rem}
      <p>고정 IP 없는 LTE 카메라 역접속 관제(GB28181·WebRTC), ESP-NOW 0.5ms 초저지연 홈 IoT, 발열·전원 디바운스·자가치유 워치독과 자동 출고 도구를 구축했습니다.</p>
     </div>
     <div class="pillar">
-     <span class="num">02 · APPS, AI &amp; WIN32 TOOLS</span>
-     <h2>크로스플랫폼 앱 · 시스템 도구</h2>
-     <p>Windows·Android·구글 클라우드·MCP가 연동되는 게이미피케이션 앱, UIPI 보안 격리를 통과하는 125 FPS 소프트웨어 KVM, FFT 음성 주파수 감지 제어기를 만들었습니다.</p>
+     <span class="num">02 · APPS, PLATFORM &amp; AI</span>
+     <h2>크로스플랫폼 웹·앱 · 시스템 도구</h2>
+     <p>Web·iOS·Android 스토리 플랫폼(Next.js·React Native·NestJS), 구글·MCP 연동 생산성 앱, Win32 125 FPS KVM, FFT 음성 감지 제어기를 만들었습니다.</p>
     </div>
     <div class="pillar">
-     <span class="num">03 · GAME ENGINE &amp; NETCODE</span>
-     <h2>멀티플레이 게임 · 모듈 설계</h2>
-     <p>Unity 6(NGO·Steamworks P2P·URP 커스텀 셰이더·4개국어 현지화), Unreal Engine 5 C++ 액션 게임, 그리고 프로젝트 간 재사용하는 8종 코어 모듈을 설계했습니다.</p>
+     <span class="num">03 · GAME ENGINE &amp; LOCAL LLM</span>
+     <h2>멀티플레이 게임 · 엔진 · 로컬 AI</h2>
+     <p>Unity 6(Steam 4인 협동·URP 셰이더·4개국어), Unreal 5 C++ 액션, Godot 4 시뮬레이션 및 멀티모달 GGUF 파이프라인, 재사용 모듈 8종을 설계했습니다.</p>
     </div>
    </div>
   </div>
@@ -240,12 +240,12 @@ footer .f-links{display:grid;gap:6px;font-weight:700;font-size:.95rem}
 
   <div class="filter-bar">
    <div class="filters" role="group" aria-label="분야별 프로젝트 필터">
-    <button type="button" data-filter="all" aria-pressed="true">전체 보기 (9)</button>
+    <button type="button" data-filter="all" aria-pressed="true">전체 보기 (11)</button>
     <button type="button" data-filter="iot" aria-pressed="false">IoT · 임베디드 (2)</button>
-    <button type="button" data-filter="app" aria-pressed="false">앱 · 시스템 · AI (3)</button>
-    <button type="button" data-filter="game" aria-pressed="false">게임 · 엔진 · 모듈 (4)</button>
+    <button type="button" data-filter="app" aria-pressed="false">앱 · 플랫폼 · AI (4)</button>
+    <button type="button" data-filter="game" aria-pressed="false">게임 · 엔진 · 모듈 (5)</button>
    </div>
-   <span class="filter-count" id="filter-status" aria-live="polite">전체 9개 프로젝트 표시 중</span>
+   <span class="filter-count" id="filter-status" aria-live="polite">전체 11개 프로젝트 표시 중</span>
   </div>
 
   <div class="featured-list">
@@ -379,9 +379,51 @@ footer .f-links{display:grid;gap:6px;font-weight:700;font-size:.95rem}
    </article>
   </div>
 
-  <!-- Secondary 6 Cards Grid -->
+  <!-- Secondary 8 Cards Grid -->
   <div class="card-grid">
-   <!-- Card 4: ConnectKVM & MwBLBridge -->
+   <!-- Card 4: Bivela -->
+   <article class="p-card" data-cat="app">
+    <div>
+     <div class="p-meta">
+      <span class="badge b-app">크로스플랫폼 웹·앱 · 내러티브 엔진</span>
+      <span>2026.05 – 2026.07 · 팀 프로젝트</span>
+      <span class="b-vis">팀 비공개 (Bivela)</span>
+     </div>
+     <h3>Bivela — 인터랙티브 스토리 · 비주얼 노벨 창작 및 플레이 플랫폼</h3>
+     <p class="p-desc">독자의 선택에 따라 서사 분기가 달라지는 인터랙티브 웹소설·비주얼 노벨을 웹 에디터에서 집필·연출하고, Web·iOS·Android에서 동시에 플레이할 수 있는 크로스플랫폼 플랫폼입니다.</p>
+     <ul class="p-points">
+      <li><strong>자체 내러티브 엔진 (<code>ArclumeEngine</code>) &amp; 저작 에디터:</strong> 노드 기반 분기 편집기(<code>React Flow</code>)와 <code>ProseMirror NodeView</code>를 결합해, 본문 집필 중 이미지·사운드·UI 노드 키트를 커서 위치에 범용 블록(<code>resource_embed</code>)으로 즉시 삽입하고 시네마틱 연출을 재생합니다.</li>
+      <li><strong>Web · iOS · Android 모노레포:</strong> <code>pnpm</code> 워크스페이스 기반으로 Next.js 16 웹과 React Native 모바일 앱이 공용 UI·스토리지 패키지를 타입 안전하게 공유하도록 구성했습니다.</li>
+      <li><strong>리소스 스토어 &amp; 커뮤니티 백엔드:</strong> <code>NestJS 11</code>(TypeORM · JWT · Google OAuth)과 S3 호환 오브젝트 스토리지(<code>RustFS</code>)로 소유권 검증 기반 리소스 마켓과 대용량 미디어 첨부 커뮤니티 API를 구축했습니다.</li>
+     </ul>
+    </div>
+    <div class="tags">
+     <span>TypeScript (pnpm Monorepo)</span><span>Next.js 16 · React 19</span><span>React Native (iOS · Android)</span><span>ArclumeEngine (React Flow · ProseMirror)</span><span>NestJS 11</span><span>RustFS (S3)</span>
+    </div>
+   </article>
+
+   <!-- Card 5: JuTTag -->
+   <article class="p-card" data-cat="game">
+    <div>
+     <div class="p-meta">
+      <span class="badge b-game">시뮬레이션 게임 · 로컬 LLM 파이프라인</span>
+      <span>2026.10 · 1인 개발</span>
+      <span class="b-vis">개인 비공개 (JuTTag)</span>
+     </div>
+     <h3>JuTTag — 커뮤니티 모더레이터 심사 시뮬레이션 &amp; 멀티모달 LLM 파이프라인</h3>
+     <p class="p-desc"><em>Papers, Please</em> 스타일의 서류 심사 메커니즘을 온라인 커뮤니티 운영에 접목한 Godot 4 시뮬레이션 게임과, 게임 속 게시판 생태계·챗봇을 구동하기 위해 함께 만든 멀티모달 AI 데이터셋·로컬 LLM 파이프라인입니다.</p>
+     <ul class="p-points">
+      <li><strong>멀티모달(VLM·OCR) 데이터셋 인핸서 &amp; GGUF 변환:</strong> 기존 수집기가 <code>[이미지]</code>로 버리던 본문 이미지·캡처·PDF 문서를 비전 모델(Gemini Flash · 로컬 Qwen2.5-VL)과 EasyOCR로 해석해 상황·자막 문맥으로 복원하고, 사전학습·Alpaca·ChatML 정제부터 <code>llama.cpp</code> 기반 GGUF 로컬 모델 변환까지 자동화했습니다.</li>
+      <li><strong>자체 두벌식 한글 오토마타 &amp; 프로시저럴 오디오:</strong> Windows IME의 한글 앞글자 유실 버그를 우회하려고 초·중·종성 및 겹받침 연음 분해까지 처리하는 한글 조합기(<code>KoreanAutomata</code>)를 엔진 내부에 직접 구현하고, 외부 음원 없이 <code>AudioStreamWAV</code> 버퍼를 실시간 합성해 스탬프·경고음을 생성했습니다.</li>
+      <li><strong>독립 문맥 생성 &amp; 서류 심사 UI:</strong> 영역 클램핑·Z-index 자동 정렬 드래그 서류 시스템, 운영 수칙 기반 처분(통과·삭제·차단)과 오심 경고장, 오프라인 내장 문맥 생성 엔진 및 헤드리스 검증 환경을 구축했습니다.</li>
+     </ul>
+    </div>
+    <div class="tags">
+     <span>Godot 4.7 (GDScript 2.0)</span><span>자체 한글 오토마타</span><span>Procedural WAV Audio</span><span>Python VLM · EasyOCR</span><span>Alpaca · ChatML SFT</span><span>llama.cpp (GGUF)</span>
+    </div>
+   </article>
+
+   <!-- Card 6: ConnectKVM & MwBLBridge -->
    <article class="p-card" data-cat="app">
     <div>
      <div class="p-meta">
@@ -635,13 +677,13 @@ footer .f-links{display:grid;gap:6px;font-weight:700;font-size:.95rem}
    <ol class="timeline">
     <li class="tl-item">
      <span class="tl-year">2026 하반기</span>
-     <h3>산업용 LTE CCTV 관제 플랫폼 &amp; 엣지 AI 스마트홈 · 크로스플랫폼 앱</h3>
-     <p>GB28181·WebRTC 현장 카메라 플랫폼과 자동 출고 도구 개발, 중국 제조사 기술 협의. ESP-NOW 0.5ms 스마트홈(SmartPiot), LifeQuest PC·Android 배포 및 MCP 연동, Win32 KVM·음성 컴패니언 제작.</p>
+     <h3>산업용 LTE CCTV 관제 · 엣지 AI 스마트홈 · 로컬 LLM 게임</h3>
+     <p>GB28181·WebRTC 현장 카메라 플랫폼과 자동 출고 도구 개발, 중국 제조사 기술 협의. ESP-NOW 0.5ms 스마트홈(SmartPiot), LifeQuest PC·Android 배포 및 MCP 연동, Godot 4 심사 게임 및 멀티모달 GGUF 파이프라인(JuTTag), Win32 KVM·음성 컴패니언 제작.</p>
     </li>
     <li class="tl-item">
-     <span class="tl-year">2025.12 – 2026</span>
-     <h3>Steam 멀티플레이 협동 게임 &amp; 모듈 통합 게임</h3>
-     <p>Unity 6 NGO + Steamworks.NET 기반 4인 협동 게임(Project-F-SWNET) 메인 개발 및 4개국어 현지화, 8종 코어 모듈을 결합한 탐색형 어드벤처(Project-JYS)와 커스텀 GPT-SoVITS 음성 서버 구축.</p>
+     <span class="tl-year">2025.12 – 2026 중반</span>
+     <h3>크로스플랫폼 스토리 플랫폼 &amp; Steam 협동 멀티플레이 게임</h3>
+     <p>Web·iOS·Android 인터랙티브 스토리 플랫폼 및 내러티브 엔진(Bivela) 개발. Unity 6 NGO + Steamworks.NET 4인 협동 게임(Project-F-SWNET) 메인 개발·4개국어 현지화, 8종 모듈 통합 게임(Project-JYS)과 커스텀 GPT-SoVITS 음성 서버 구축.</p>
     </li>
     <li class="tl-item">
      <span class="tl-year">2024 – 2025</span>
@@ -670,15 +712,15 @@ footer .f-links{display:grid;gap:6px;font-weight:700;font-size:.95rem}
     </div>
     <div>
      <dt>서버 · 인프라 · AI</dt>
-     <dd>Node.js, TypeScript, Python(FastAPI), SQLite, Docker, Caddy, Google Cloud, Tailscale VPN, GPT-SoVITS, MCP 서버</dd>
+     <dd>Node.js, TypeScript, NestJS(TypeORM), Python(FastAPI), SQLite, RustFS(S3), Docker, Caddy, Google Cloud, Tailscale VPN, VLM·OCR 데이터셋 파이프라인, llama.cpp(GGUF), GPT-SoVITS, MCP 서버</dd>
     </div>
     <div>
      <dt>앱 · 데스크톱 · 웹</dt>
-     <dd>PWA / HTML·CSS·JS, Android(Kotlin · Capacitor), Wear OS, Electron · C# WebView2, Win32 시스템 프로그래밍(UIPI/KVM), PyQt, FFT 오디오 분석</dd>
+     <dd>Next.js(React 19), React Native(iOS · Android), PWA, Android(Kotlin · Capacitor), Wear OS, Electron · C# WebView2, Win32 시스템 프로그래밍(UIPI/KVM), PyQt, FFT 오디오 분석</dd>
     </div>
     <div>
      <dt>게임 엔진 · 그래픽스</dt>
-     <dd>Unity 6(C#, URP, Netcode for GameObjects, Steamworks.NET, XR/VR, asmdef 모듈화), Unreal Engine 5(C++, Chaos), HLSL / ShaderLab</dd>
+     <dd>Unity 6(C#, URP, Netcode for GameObjects, Steamworks.NET, XR/VR, asmdef 모듈화), Unreal Engine 5(C++, Chaos), Godot 4(GDScript 2.0, 자체 한글 오토마타·프로시저럴 오디오), HLSL / ShaderLab</dd>
     </div>
     <div>
      <dt>협업 · 일하는 방식</dt>
@@ -702,7 +744,7 @@ footer .f-links{display:grid;gap:6px;font-weight:700;font-size:.95rem}
 </footer>
 
 <script>
-const btns=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('.p-card[data-cat]'),statusEl=document.getElementById('filter-status'),names={all:'전체',iot:'IoT · 임베디드',app:'앱 · 시스템 · AI',game:'게임 · 엔진 · 모듈'};
+const btns=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('.p-card[data-cat]'),statusEl=document.getElementById('filter-status'),names={all:'전체',iot:'IoT · 임베디드',app:'앱 · 플랫폼 · AI',game:'게임 · 엔진 · 모듈'};
 btns.forEach(btn=>btn.addEventListener('click',()=>{
  const f=btn.dataset.filter;
  let shown=0;
