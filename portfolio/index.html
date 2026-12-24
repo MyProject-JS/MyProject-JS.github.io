@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LTE CCTV 관제 플랫폼 | MyProject-JS 포트폴리오</title>
+<meta name="description" content="고정 IP 없이 연결되는 산업 현장용 LTE CCTV 플랫폼. 출고 도구, 관제 서버, 웹·안드로이드 앱을 만든 과정.">
+<meta property="og:title" content="LTE CCTV 관제 플랫폼 | MyProject-JS 포트폴리오">
+<meta property="og:description" content="카메라 출고부터 휴대폰 시청까지, 끊긴 구간을 하나로 이은 프로젝트.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myproject-js.github.io/portfolio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffcf1a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2314191c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#14191c;--soft:#4c565b;--line:#cfd6d6;--paper:#f3f5f4;--white:#fff;--sign:#ffcf1a;--go:#0b6b57;--stop:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3,p,figure,ol,ul,dl,dd{margin:0}
+h1{font-size:clamp(2.3rem,6.4vw,4.9rem);font-weight:800;line-height:1.14;letter-spacing:-.035em}
+h2{font-size:clamp(1.65rem,3.4vw,2.5rem);font-weight:800;line-height:1.28;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:1.22rem;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+section{padding-block:clamp(64px,9vw,112px)}
+.lead{max-width:38em;color:var(--soft);margin-top:18px}
+
+header{background:var(--sign)}
+nav{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:22px;font-weight:600;font-size:.95rem}
+nav div{display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{padding-block:clamp(36px,6vw,76px) clamp(40px,6vw,72px)}
+.hero>p{max-width:35em;font-size:1.13rem;margin-top:24px}
+
+.link{background:var(--white);border-radius:10px;margin-top:44px;padding:clamp(18px,3vw,32px)}
+.switch{display:flex;gap:8px;flex-wrap:wrap}
+.switch button{font-family:inherit;font-size:1rem;font-weight:600;line-height:1.3;padding:12px 18px;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:6px;cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.path{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;margin-block:36px 26px}
+.node{text-align:center;font-weight:700;line-height:1.35}
+.node svg{display:block;width:clamp(44px,8vw,76px);margin:0 auto 10px}
+.node svg *{vector-effect:non-scaling-stroke}
+.wire{height:4px;margin:0 clamp(6px,1.6vw,20px) 34px;position:relative;background:var(--go)}
+.wire::after{content:"";position:absolute;top:-6px;right:-2px;border:8px solid transparent;border-left-color:var(--go);border-right:0}
+.wire i{position:absolute;top:-4px;left:0;width:12px;height:12px;border-radius:50%;background:var(--go);animation:run 1.9s linear infinite}
+.link[data-mode=in] .w1{background:repeating-linear-gradient(90deg,var(--stop) 0 10px,transparent 10px 18px)}
+.link[data-mode=in] .w1::after{right:auto;left:50%;margin-left:-13px;top:-17px;width:26px;height:38px;border:0;background:linear-gradient(45deg,transparent 44%,var(--stop) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--stop) 44% 56%,transparent 56%),var(--white)}
+.link[data-mode=in] .wire i{display:none}
+.link[data-mode=in] .w2{background:var(--line)}
+.link[data-mode=in] .w2::after{border-left-color:var(--line)}
+@keyframes run{from{left:0;opacity:0}12%,88%{opacity:1}to{left:calc(100% - 12px);opacity:0}}
+.say{min-height:3.6em;max-width:44em}
+
+.before{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:44px}
+.before li{border-top:2px solid var(--ink);padding-top:16px}
+ul,ol{padding:0;list-style:none}
+.before p,.step p,.case dd,.role p{color:var(--soft)}
+
+.flow{background:var(--ink);color:var(--white)}
+.flow .lead,.flow .step p{color:#b9c4c6}
+.step{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(48px,7vw,84px)}
+.step h3{font-size:1.55rem;margin-bottom:12px}
+.step p+p{margin-top:12px}
+.step:nth-of-type(even) .txt{order:2}
+.step:nth-of-type(even){grid-template-columns:7fr 5fr}
+figure img{display:block;width:100%;height:auto;border-radius:8px}
+.flow figure img{border:1px solid #3a4448}
+figcaption{font-size:.88rem;margin-top:10px;color:#9eabad}
+.narrow{max-width:460px;width:100%;margin-inline:auto}
+
+.case{display:grid;grid-template-columns:4fr 8fr;gap:12px 48px;padding-block:32px;border-top:1px solid var(--line)}
+.case:first-child{margin-top:44px}
+.case dl{display:grid;gap:14px}
+.case dt{font-weight:700}
+.photo{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,64px);align-items:center;margin-top:36px}
+.photo figcaption{color:var(--soft)}
+
+.role{background:var(--white)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;margin-top:40px}
+.cols li{padding-block:12px;border-top:1px solid var(--line)}
+.cols h3{margin-bottom:14px}
+.tech{margin-top:52px}
+.tech div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding-block:10px;border-top:1px solid var(--line)}
+.tech dt{font-weight:700}
+footer{background:var(--sign);padding-block:52px}
+footer .wrap{display:flex;justify-content:space-between;gap:28px 60px;flex-wrap:wrap}
+footer p{max-width:32em}
+footer a{font-weight:700}
+@media(max-width:760px){
+ .before,.step,.step:nth-of-type(even),.case,.photo,.cols{grid-template-columns:1fr}
+ .step:nth-of-type(even) .txt{order:0}
+ .node{font-size:.86rem}
+ .tech div{grid-template-columns:1fr;gap:0}
+ .say{min-height:7em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wire i{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav aria-label="주 메뉴"><a href="https://github.com/MyProject-JS">MyProject-JS</a><div><a href="#flow">만든 것</a><a href="#cases">푼 문제</a><a href="#role">맡은 일</a></div></nav>
+  <div class="hero">
+   <h1>카메라가 먼저<br>서버를 찾아옵니다</h1>
+   <p>공사 현장처럼 인터넷 선이 없는 곳에서 쓰는 LTE CCTV 플랫폼입니다. 카메라를 출고하는 도구부터 관제 서버, 휴대폰으로 보는 화면까지 만들었습니다.</p>
+   <div class="link" id="link" data-mode="out">
+    <div class="switch" role="group" aria-label="연결 방식 비교">
+     <button type="button" data-set="in" aria-pressed="false">서버가 카메라로 접속</button>
+     <button type="button" data-set="out" aria-pressed="true">카메라가 서버로 접속</button>
+    </div>
+    <div class="path" aria-hidden="true">
+     <div class="node"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M14 12h36v10H14zM18 22a14 14 0 0 0 28 0"/><circle cx="32" cy="26" r="4" fill="currentColor"/><path d="M32 36v18M22 54h20"/></svg>현장 카메라</div>
+     <div class="wire w1"><i></i></div>
+     <div class="node"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M10 12h44v18H10zM10 34h44v18H10zM18 21h10M18 43h10"/><circle cx="45" cy="21" r="2" fill="currentColor"/><circle cx="45" cy="43" r="2" fill="currentColor"/></svg>관제 서버</div>
+     <div class="wire w2"><i></i></div>
+     <div class="node"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="18" y="8" width="28" height="48" rx="4"/><path d="M28 49h8M27 22l11 7-11 7z"/></svg>휴대폰·PC</div>
+    </div>
+    <p class="say" id="say" aria-live="polite">카메라가 GB28181 규격으로 서버에 먼저 등록합니다. 나가는 연결만 쓰므로 고정 IP와 포트포워딩이 필요 없는 구조이고, 영상은 WebRTC로 화면에 전달됩니다.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section>
+ <div class="wrap">
+  <h2>카메라는 있었지만, 팔 수 있는 제품은 아니었습니다</h2>
+  <p class="lead">영상이 나오는 것과 고객이 혼자 설치해서 쓰는 것 사이에는 빈 구간이 많았습니다. 처음 파악한 문제는 네 가지였습니다.</p>
+  <ul class="before">
+   <li><h3>출고할 때마다 손으로 설정</h3><p>카메라 주소를 찾고 웹 화면에서 값을 하나씩 넣어, 한 대에 20분쯤 걸렸습니다.</p></li>
+   <li><h3>고객이 IP와 포트를 직접 입력</h3><p>네트워크를 모르는 사람은 등록 단계에서 막혔습니다.</p></li>
+   <li><h3>통신사가 막는 LTE 접속</h3><p>일반 LTE 회선은 밖에서 안으로 들어오는 접속을 받지 못합니다.</p></li>
+   <li><h3>고칠 수 없는 외부 프로그램</h3><p>권한, 화면, 오류를 직접 바꿀 수 없었습니다.</p></li>
+  </ul>
+ </div>
+</section>
+
+<section class="flow" id="flow">
+ <div class="wrap">
+  <h2>출고부터 시청까지 하나로 이었습니다</h2>
+  <p class="lead">세 단계가 같은 기기 정보를 이어받습니다. 앞 단계에서 끝낸 설정을 다음 사람이 다시 하지 않습니다.</p>
+  <article class="step">
+   <div class="txt"><h3>사무실에서 출고</h3><p>카메라를 랜선으로 꽂으면 도구가 찾아냅니다. 영상 형식, 서버 접속 정보, 시간, 기기마다 다른 비밀번호를 한 번에 넣고 QR 라벨과 출고 대장까지 만듭니다.</p><p>내부 발표자료 기준으로 한 대당 작업 시간이 약 20분에서 1분으로 줄었습니다.</p></div>
+   <figure><img src="img/provision.jpg" width="936" height="328" alt="출고 도구 화면. 접속 확인, 영상 최적화, 서버 등록, 시간과 비밀번호, 대장 기록의 5단계가 완료로 표시됨"><figcaption>출고 도구의 5단계 진행 화면 (데모)</figcaption></figure>
+  </article>
+  <article class="step">
+   <div class="txt"><h3>현장에서 등록</h3><p>고객은 라벨의 QR을 찍거나 코드를 입력합니다. 확인된 기기만 그 계정에 연결되고, 이후 다른 사람에게 보기나 제어 권한을 나눠 줄 수 있습니다.</p></div>
+   <figure class="narrow"><img src="img/claim.jpg" width="800" height="646" loading="lazy" alt="기기 ID, 등록 코드, 현장 이름을 입력하는 기기 등록 창과 QR 스캔 버튼"><figcaption>모바일 기기 등록 창</figcaption></figure>
+  </article>
+  <article class="step">
+   <div class="txt"><h3>어디서든 보고 움직이기</h3><p>웹과 안드로이드 앱에서 실시간 영상을 보며 카메라를 8방향으로 돌리고 확대합니다. 자주 보는 위치를 저장하고, 움직임이나 안전모 미착용 같은 알람도 받습니다.</p></div>
+   <figure class="narrow"><img src="img/ptz.jpg" width="800" height="950" loading="lazy" alt="8방향 회전, 정지, 줌, 조명, 위치 저장 버튼이 있는 카메라 제어판"><figcaption>웹 콘솔의 카메라 제어판</figcaption></figure>
+  </article>
+ </div>
+</section>
+
+<section id="cases">
+ <div class="wrap">
+  <h2>현장에서 부딪히고 고친 것들</h2>
+  <div>
+   <article class="case"><h3>LTE가 끊기면 영상도 멈춘 채로 남는다</h3><dl><div><dt>원인</dt><dd>회선이 순간 끊겨도 서버에는 이전 영상 세션이 살아 있어 새 연결을 방해했습니다.</dd></div><div><dt>해결</dt><dd>15초 동안 영상 데이터가 오지 않으면 세션과 소켓을 정리하고, 화면은 자동으로 다시 연결합니다.</dd></div></dl></article>
+   <article class="case"><h3>정지 명령이 사라지면 카메라가 계속 돈다</h3><dl><div><dt>원인</dt><dd>회전 명령은 정지 명령이 올 때까지 이어집니다. 무선에서는 그 정지 명령이 늦거나 사라질 수 있습니다.</dd></div><div><dt>해결</dt><dd>서버가 회전마다 제한 시간을 걸어, 다음 명령이 없으면 1.5초 뒤 스스로 멈춥니다.</dd></div></dl></article>
+   <article class="case"><h3>초기화된 카메라가 네트워크에 보이지 않는다</h3><dl><div><dt>원인</dt><dd>주소를 받지 못한 카메라는 일반 검색으로 찾을 수 없었습니다.</dd></div><div><dt>해결</dt><dd>출고 도구에 주소를 나눠 주는 기능(DHCP)을 넣어, PC에 바로 꽂아도 찾도록 했습니다.</dd></div></dl></article>
+   <article class="case"><h3>보지 않는 영상도 데이터를 쓴다</h3><dl><div><dt>원인</dt><dd>LTE에서는 상시 전송이 곧 통신비입니다.</dd></div><div><dt>해결</dt><dd>누군가 볼 때만 영상을 요청하고, 절전 관제에서는 알람이 왔을 때 화면을 켭니다.</dd></div></dl></article>
+  </div>
+  <div class="photo"><figure><img src="img/teardown.jpg" width="547" height="515" loading="lazy" alt="덮개를 연 회전형 카메라 내부. 기판과 줌 렌즈 모듈, 배선이 보임"><figcaption>구조를 확인하려고 분해한 회전형 카메라</figcaption></figure>
+  <div><h3>하드웨어도 직접 열어 확인했습니다</h3><p class="lead">영상 처리와 모터 제어는 원래 부품을 살리고, 연결과 관리는 직접 만든 소프트웨어로 풀기로 했습니다. 펌웨어를 받을 때 설정을 점검하는 검수 도구도 함께 만들었습니다.</p></div></div>
+ </div>
+</section>
+
+<section class="role" id="role">
+ <div class="wrap">
+  <h2>맡은 일과 확인한 범위</h2>
+  <p class="lead">2026년 12월에 진행한 팀 프로젝트입니다. 저는 서버, 출고 도구, 웹 콘솔, 안드로이드 앱, 테스트의 첫 버전을 맡았습니다. 이후 팀원이 저장소를 통합하고 TypeScript로 재구성했으며, 저는 카메라 기종별 제어 기능을 이어서 추가했습니다.</p>
+  <div class="cols">
+   <div><h3>실제 장비로 확인</h3><ul><li>휴대폰과 PC에서 실시간 영상 보기</li><li>8방향 회전과 줌</li><li>카메라 소리 듣기 (PC)</li><li>움직임, 안전모, 구역 침입 알람</li></ul></div>
+   <div><h3>아직 확인이 필요한 것</h3><ul><li>일반 LTE 유심에서의 운용</li><li>원격 경고방송 음원 재생</li><li>카메라에 저장된 녹화 다시보기</li></ul></div>
+  </div>
+  <dl class="tech">
+   <div><dt>서버</dt><dd>Node.js, SQLite, MediaMTX, Caddy, Docker, Google Cloud</dd></div>
+   <div><dt>영상과 제어</dt><dd>GB28181, ONVIF, RTSP, WebRTC(WHEP)</dd></div>
+   <div><dt>화면</dt><dd>PWA 웹 콘솔, Android</dd></div>
+   <div><dt>작업 방식</dt><dd>Claude와 Gemini를 함께 사용했습니다. 공유 작업 보드로 담당 영역과 수정 중인 파일을 나눠 충돌을 막았습니다.</dd></div>
+  </dl>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <p>업무용 프로젝트라 소스 코드는 비공개입니다. 접속 정보와 거래 관련 내용은 싣지 않았습니다.</p>
+ <p>다른 프로젝트: <a href="https://myproject-js.github.io/">LifeQuest, 할 일을 게임처럼</a><br><a href="https://github.com/MyProject-JS">GitHub 프로필</a></p>
+</div></footer>
+<script>
+const box=document.getElementById('link'),say=document.getElementById('say'),text={out:say.textContent,in:'서버가 카메라를 찾아가려면 현장마다 고정 IP와 포트포워딩이 필요합니다. 일반 LTE 회선은 밖에서 들어오는 접속을 막기 때문에 카메라까지 닿지 못합니다.'};
+box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{box.dataset.mode=b.dataset.set;say.textContent=text[b.dataset.set];box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+</script>
+</body></html>
