@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM·AI 작업 | MyProject-JS 포트폴리오</title>
+<meta name="description" content="로컬 LLM과 음성 모델을 그래픽카드 한 장에 올리고, LoRA로 학습시키고, 처음 듣는 음성으로 나아졌는지 잰 기록.">
+<meta property="og:title" content="LLM·AI 작업 | MyProject-JS 포트폴리오">
+<meta property="og:description" content="LLM을 내 PC에 올리고, 고치고, 잽니다. 로컬 LLM 비서, 음성 모델 LoRA, MCP, 만화 번역.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myproject-js.github.io/portfolio/ai/">
+<meta property="og:image" content="https://myproject-js.github.io/portfolio/img/ai-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffcf1a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2314191c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&text=logits%5B0%2C%20P-21%3A%2BT%5D&display=swap">
+<style>
+:root{--ink:#14191c;--soft:#4c565b;--line:#cfd6d6;--paper:#f3f5f4;--white:#fff;--sign:#ffcf1a;--go:#0b6b57;--stop:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3,p,figure,ol,ul,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2{font-family:"Gasoek One","Pretendard Variable",Pretendard,sans-serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,5.3vw,4.3rem);line-height:1.18}
+h2{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.28;text-wrap:balance}
+h3{font-size:1.3rem;font-weight:800;line-height:1.45;letter-spacing:-.015em}
+section{padding-block:clamp(64px,9vw,112px);scroll-margin-top:0}
+.lead{max-width:40em;margin-top:18px;color:var(--soft)}
+.white{background:var(--white)}
+.num,table{font-variant-numeric:tabular-nums}
+.soft{color:var(--soft)}
+.note{color:var(--soft);font-size:.95rem;line-height:1.65}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;width:fit-content}
+.scroll{max-height:300px;overflow:auto;margin-top:10px;background:var(--white);border-radius:4px}
+.scroll table{width:100%;border-collapse:collapse;font-size:.93rem}
+.scroll th,.scroll td{text-align:left;padding:6px 14px;border-top:1px solid var(--line);font-weight:400}
+.scroll thead th{position:sticky;top:0;background:var(--white);font-weight:700;border:0;box-shadow:0 2px 0 var(--ink)}
+
+/* 첫 화면 */
+header{background:var(--sign)}
+nav{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:20px;font-weight:600;font-size:.95rem}
+nav div{display:flex;gap:4px 22px;flex-wrap:wrap}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-top:clamp(20px,3vw,40px)}
+.top p{font-size:1.04rem;line-height:1.7}
+.wave{padding-block:clamp(30px,4vw,48px) clamp(36px,5vw,60px)}
+.wave figcaption{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:6px 48px;align-items:start;color:var(--ink);border-top:3px solid var(--ink);padding-top:16px}
+.wave figcaption strong{font-size:1.3rem;font-weight:800;line-height:1.4}
+.wave figcaption p{font-size:.95rem;line-height:1.6}
+.key{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:6px;font-weight:600;font-size:.98rem}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.key .o{background:none;border:3px solid var(--ink)}
+.plot{position:relative;height:clamp(230px,31vw,350px);margin:22px 0 0 26px;touch-action:pan-y;cursor:crosshair}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot path{fill:none;stroke:var(--ink);stroke-linecap:round;vector-effect:non-scaling-stroke}
+.plot .grid{position:absolute;inset:auto 0 auto 0;border-top:1px solid rgba(20,25,28,.2)}
+.plot .grid span{position:absolute;left:-26px;top:-.8em;font-size:.86rem;line-height:1.6}
+.stem{stroke-width:3.5}.da{stroke-width:9}.db{stroke-width:9}.plot .db2{stroke:var(--sign);stroke-width:4}
+.after-layer{animation:play 1.5s .35s cubic-bezier(.3,.1,.3,1) backwards}
+.head{position:absolute;inset:-6px auto -6px 0;width:3px;background:var(--ink);opacity:0;animation:head 1.5s .35s cubic-bezier(.3,.1,.3,1)}
+@keyframes play{from{clip-path:inset(-12px 100% -12px -12px)}to{clip-path:inset(-12px -12px -12px -12px)}}
+@keyframes head{0%,96%{opacity:1}from{left:0}to{left:100%;opacity:0}}
+.pick{position:absolute;inset:-8px auto -8px 0;width:max(1.4%,11px);transform:translateX(-50%);background:rgba(255,255,255,.62);border-radius:3px;pointer-events:none}
+.pick b{position:absolute;left:50%;transform:translate(-50%,-50%);padding:1px 7px;background:var(--ink);color:var(--white);border-radius:4px;font-size:.92rem;line-height:1.5;font-weight:700}
+.pick b:first-child{margin-top:-24px}.pick b+b{margin-top:24px}
+.pick[hidden]{display:none}.tags{background:none}
+.say{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between;margin-top:26px}
+.say p{font-size:1.12rem;font-weight:700;min-height:1.75em}
+.say label{display:flex;align-items:center;gap:12px;font-size:.95rem;font-weight:600;flex:1 1 280px;max-width:460px}
+.say label span{flex:none}
+input[type=range]{accent-color:var(--ink);width:100%;height:28px;margin:0;cursor:pointer}
+input[type=range]:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+/* 한눈에 보기 */
+.works{margin-top:34px;border-top:3px solid var(--ink)}
+.works li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:6px 36px;padding-block:22px;border-bottom:1px solid var(--line);align-items:baseline}
+.works a{font-size:1.3rem;font-weight:800;line-height:1.4;text-decoration-color:var(--sign);text-decoration-thickness:4px;text-underline-offset:5px}
+.works a:hover{text-decoration-color:var(--ink)}
+.works p{line-height:1.6}
+.works p:last-child{font-weight:700}
+
+/* 사나리 */
+.dark{background:var(--ink);color:var(--white)}
+.dark .lead,.dark .soft,.dark .note,.dark figcaption{color:#b9c4c6}
+.dark a:focus-visible{outline-color:var(--sign)}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:48px}
+.chain li{position:relative;padding:26px 22px 0 0;border-top:3px solid var(--sign)}
+.chain li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--sign)}
+.chain li:last-child{border-top-color:transparent}
+.chain h3{font-size:1.16rem}
+.chain p{margin-top:6px;font-size:.96rem;line-height:1.65;color:#b9c4c6}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:52px}
+figure img{display:block;width:100%;height:auto;border-radius:4px}
+.dark figure img{outline:1px solid #3a4448;outline-offset:-1px}
+figcaption{font-size:.92rem;line-height:1.6;margin-top:10px;color:var(--soft)}
+.block{margin-top:clamp(56px,7vw,84px)}
+.half{display:grid;grid-template-columns:5fr 7fr;gap:28px clamp(28px,5vw,64px);align-items:start;margin-top:clamp(56px,7vw,84px)}
+.half h3+p,.block h3+p{margin-top:12px}
+.half p+p,.block p+p{margin-top:12px}
+.dark .half p,.dark .block>p{color:#b9c4c6}.dark .half .note{margin-top:16px}
+.mem{display:grid;gap:18px}
+.mem dt{font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;gap:12px}
+.mem dd{display:flex;gap:2px;height:46px;background:#262e32;border-radius:4px;overflow:hidden}
+.mem dd span{display:flex;align-items:center;padding-inline:12px;white-space:nowrap;overflow:hidden;font-size:.92rem;font-weight:700;color:var(--ink);background:#dfe5e4}
+.mem dd .v{background:var(--sign)}
+.mem dd .r{background:#6b777c;color:var(--white);padding:0}
+.models{width:100%;border-collapse:collapse;line-height:1.55}
+.models caption{text-align:left;font-weight:700;padding-bottom:12px}
+.models th,.models td{text-align:left;padding:12px 14px 12px 0;border-top:1px solid #3a4448;font-weight:400;vertical-align:baseline}
+.models thead th{font-size:.9rem;color:#b9c4c6;padding-block:8px;border-top:0}
+.models tbody th{font-weight:700}
+.models td:nth-child(2),.models td:nth-child(3){white-space:nowrap}
+.models .on th,.models .on td{border-top:2px solid var(--sign)}
+.models .on+tr>*{border-top:2px solid var(--sign)}
+.talk{display:grid;gap:14px}
+.talk div{border-left:4px solid #56636a;padding:2px 0 2px 18px}
+.talk div:last-child{border-color:var(--sign)}
+.talk dt{font-size:.92rem;font-weight:600;color:#b9c4c6}
+.talk dd{font-size:1.1rem;line-height:1.6}
+.cases{border-top:3px solid var(--sign);margin-top:22px}
+.cases article{display:grid;grid-template-columns:4fr 8fr;gap:8px 40px;padding-block:24px;border-bottom:1px solid #3a4448}
+.cases h4{margin:0;font-size:1.1rem;font-weight:800;line-height:1.5}
+.cases p{color:#b9c4c6}.cases p+p{margin-top:6px}.cases b{color:var(--white)}
+
+/* 목소리 학습 */
+.shift{margin-top:40px;border-top:3px solid var(--ink);padding-top:22px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px clamp(28px,4vw,56px);align-items:start}
+.switch{display:flex;gap:8px;flex-wrap:wrap}
+.switch button{font-family:inherit;font-size:1rem;font-weight:700;line-height:1.3;padding:11px 18px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:4px;cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.tape{--c:calc(100%/6);position:relative;margin-top:22px}
+.tape p{font-size:.95rem;font-weight:700;margin-bottom:6px}
+.tape p+div+p{margin-top:16px}
+.cells{display:flex;overflow:hidden}
+.cells span{flex:0 0 var(--c);padding-inline:2px}
+.cells span i{display:grid;place-items:center;height:50px;font-style:normal;font-weight:600;font-size:.98rem;border-radius:4px;background:var(--paper);white-space:nowrap}
+.cells .now i{background:var(--ink);color:var(--white)}
+.goal span{transition:transform .45s cubic-bezier(.3,.1,.2,1)}
+.goal span i{background:#fff0b3}
+.shift[data-mode=ok] .goal span{transform:translateX(100%)}
+.shift[data-mode=ok] .goal .n3 i,.shift[data-mode=bad] .goal .n4 i{background:var(--sign);box-shadow:inset 0 0 0 3px var(--ink)}
+.shift .loss{font:400 clamp(3rem,7vw,4.6rem)/1 "Gasoek One",Pretendard,sans-serif}
+.shift .why{margin-top:12px;min-height:9em}
+pre{margin:28px 0 0;padding:20px 22px;background:var(--ink);color:#e8eceb;border-radius:4px;overflow:auto;white-space:pre-wrap;font:500 1rem/1.75 "JetBrains Mono",Consolas,ui-monospace,monospace}
+pre code{font:inherit}
+pre i{font:400 .96rem/1.75 "Pretendard Variable",Pretendard,sans-serif;color:#b9c4c6}
+.result{width:100%;border-collapse:collapse;line-height:1.6}
+.result th,.result td{text-align:left;padding:13px 14px 13px 0;border-top:1px solid var(--line);vertical-align:baseline;font-weight:400}
+.result thead th{font-size:.92rem;font-weight:700;border-top:3px solid var(--ink);padding-block:9px}
+.result tbody th{font-weight:700}
+.result small{display:block;font-size:.9rem;color:var(--soft);font-weight:400}
+.result td b{font-weight:800}
+
+/* 첫 소리 */
+.delay{margin-top:40px}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px;align-items:end}
+.row+.row{margin-top:18px}
+.row strong{display:block;line-height:1.5}
+.row small{display:block;font-size:.92rem;color:var(--soft);padding-bottom:1.9em}
+.strip{position:relative;padding-top:30px;cursor:crosshair}
+.strip svg{display:block;width:100%;border-bottom:1px solid var(--ink);overflow:visible;background:linear-gradient(90deg,var(--line) 1px,transparent 0) 0 0/28.5714% 100%}
+.strip path{fill:none;stroke:var(--ink);stroke-width:10;stroke-dasharray:3.5 1.5;vector-effect:non-scaling-stroke}
+.strip p{position:relative;height:1.9em;font-weight:800;line-height:1.9}
+.strip p span{position:absolute;padding-left:18px;margin-left:-6px;white-space:nowrap}
+.strip p span::before{content:"";position:absolute;left:0;top:.5em;border:6px solid transparent;border-bottom:9px solid var(--ink);border-top:0}
+.strip .tip{position:absolute;transform:translateX(-50%);padding:1px 8px;border-radius:4px;background:var(--ink);color:var(--white);font-weight:700;font-size:.92rem;pointer-events:none;white-space:nowrap}
+.axis{position:relative;height:1.8em;margin-left:224px;font-size:.88rem;color:var(--soft)}
+.axis span{position:absolute;padding-left:6px;border-left:1px solid var(--line);line-height:1.8}
+.layers svg{display:block;width:100%;height:auto}
+.layers path{fill:none;stroke:var(--ink);stroke-width:2.4}
+.layers rect{fill:none;stroke:var(--ink);stroke-width:2;rx:4}
+
+/* 앱 연결 */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 56px;margin-top:40px}
+.rules li{border-top:3px solid var(--ink);padding-top:14px}
+.rules p{color:var(--soft);margin-top:4px}
+.asked{margin-top:52px}
+.asked caption{text-align:left;font-weight:800;font-size:1.3rem;line-height:1.45;padding-bottom:14px}
+.asked td:last-child{font-size:.98rem}
+.state{display:inline-block;min-width:4.6em;font-weight:800}
+.state.no{color:var(--stop)}.state.yes{color:var(--go)}
+
+/* 만화 */
+.comic{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px clamp(24px,4vw,52px);align-items:start;margin-top:24px}
+.wipe{--p:50%;position:relative;border:3px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--white)}
+.wipe img{display:block;width:100%;height:auto;border-radius:0}
+.wipe .src{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.wipe .bar{position:absolute;inset:0 auto 0 var(--p);width:4px;margin-left:-2px;background:var(--sign);box-shadow:0 0 0 1.5px var(--ink);pointer-events:none}
+.wipe .bar::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px;border-radius:50%;border:3px solid var(--ink);background:var(--sign) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314191c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.wipe:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.wipe span{position:absolute;bottom:10px;padding:2px 10px;border-radius:4px;background:var(--ink);color:var(--white);font-weight:700;font-size:.9rem;pointer-events:none}
+.wipe .l{left:10px}.wipe .r{right:10px}
+.lines{width:100%;border-collapse:collapse;font-size:.97rem;line-height:1.55}
+.lines[hidden]{display:none}
+.lines th,.lines td{text-align:left;padding:11px 14px 11px 0;border-top:1px solid var(--line);vertical-align:baseline}
+.lines thead th{border-top:3px solid var(--ink);font-size:.92rem;padding-block:9px}
+.lines td:first-child{width:46%;color:var(--soft);overflow-wrap:anywhere}
+.lines small{display:block;margin-top:3px;font-size:.9rem;color:var(--stop)}
+.lines small b{font-weight:800}
+.shout{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shout img{border:3px solid var(--ink)}
+.half.flip{grid-template-columns:7fr 5fr}
+
+.more{margin-top:34px;border-top:3px solid var(--ink)}
+.more article{display:grid;grid-template-columns:4fr 8fr;gap:6px 40px;padding-block:24px;border-bottom:1px solid var(--line)}
+.more p+p{margin-top:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;margin-top:40px}
+.cols ul{margin-top:12px}
+.cols li{padding-block:12px;border-top:1px solid var(--line)}
+.tech{margin-top:52px}
+.tech div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding-block:10px;border-top:1px solid var(--line)}
+.tech dt{font-weight:700}
+footer{background:var(--sign);padding-block:52px}
+footer .wrap{display:flex;justify-content:space-between;gap:28px 60px;flex-wrap:wrap}
+footer p{max-width:34em}
+footer a{font-weight:700}
+
+@media(max-width:1000px){.strip path{stroke-width:7}}
+@media(max-width:900px){
+ .chain{grid-template-columns:1fr;margin-left:7px}
+ .chain li,.chain li:last-child{border-top:0;border-left:3px solid var(--sign);padding:0 0 24px 24px}
+ .chain li:last-child{border-left-color:transparent;padding-bottom:0}
+ .chain li::before{top:6px;left:-9px}
+}
+@media(max-width:760px){
+ .top,.wave figcaption,.works li,.pair,.half,.half.flip,.cases article,.shift,.rules,.comic,.more article,.cols{grid-template-columns:minmax(0,1fr)}
+ .works li{padding-block:18px}
+ .strip path{stroke-width:3.6}
+ .row small{padding-bottom:0}
+ .stem{stroke-width:1.6}.da{stroke-width:4}.db{stroke-width:4.4}.plot .db2{stroke-width:1.8}
+ .row{grid-template-columns:minmax(0,1fr)}
+ .axis{margin-left:0}
+ .mem dd span{font-size:.84rem;padding-inline:8px}
+ .tech div{grid-template-columns:1fr;gap:0}
+ .shift .why{min-height:0}
+ .cells span i{font-size:.86rem;height:44px}
+ .models thead,.asked thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .models tr,.asked tr{display:grid;grid-template-columns:auto 1fr;gap:0 16px;padding-block:12px;border-top:1px solid #3a4448}
+ .models th,.models td,.models .on th,.models .on td,.models .on+tr>*{border:0;padding:0}
+ .models th,.models td:last-child{grid-column:1/-1}
+ .models .on,.models .on+tr{border-top:2px solid var(--sign)}
+ .asked tr{border-color:var(--line)}
+ .asked th,.asked td{border:0;padding:0}
+ .asked th,.asked td{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.after-layer,.head{animation:none}.goal span{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav aria-label="주 메뉴"><a href="../">← 전체 포트폴리오</a><div><a href="#sanari">로컬 LLM 비서</a><a href="#voice">목소리 학습</a><a href="#mcp">LLM에 앱 연결</a><a href="#comic">만화 번역</a></div></nav>
+  <div class="top">
+   <h1>LLM을 내 PC에 올리고,<br>고치고, 잽니다</h1>
+   <p>로컬 LLM과 음성 모델을 직접 다룬 작업을 모았습니다. 두 모델을 12GB 그래픽카드 한 장에 함께 올리고, 기계음이 나는 원인을 학습 코드에서 찾아 고치고, 처음 듣는 음성으로 결과를 확인했습니다.</p>
+  </div>
+  <figure class="wave" id="wave">
+   <figcaption>
+    <div><strong>처음 듣는 음성 100개, 학습 전과 후</strong>
+     <div class="key"><span><i class="o"></i>학습 전, 평균 2.17</span><span><i></i>학습 후, 평균 1.34</span></div></div>
+    <p>세로선 하나가 음성 하나입니다. 값은 다음 소리를 얼마나 못 맞혔는지 나타내는 손실이라, 낮을수록 좋습니다. <a href="#voice">어떻게 고쳤는지 보기</a></p>
+   </figcaption>
+   <div class="plot" id="plot">
+    <div class="grid" style="top:7.14%"><span>3</span></div><div class="grid" style="top:42.86%"><span>2</span></div><div class="grid" style="top:78.57%"><span>1</span></div>
+    <div class="pick" id="pick" hidden></div>
+    <svg class="after-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="stem" d="M0.5 41.32V62.97M1.5 7.22V52.87M2.5 14.98V43.8M3.5 19.61V69.79M4.5 18.7V49.81M5.5 34.17V60.42M6.5 29.96V59.85M7.5 45.01V71.02M8.5 32.28V58.3M9.5 42.26V63.47M10.5 61.86V82.67M11.5 28.59V55.39M12.5 28.62V72.81M13.5 33.87V70.65M14.5 50.11V75.08M15.5 26.84V60.51M16.5 37.02V75.54M17.5 25.52V67.02M18.5 17.52V52.84M19.5 40.67V57.5M20.5 41.27V63.23M21.5 24.35V60.56M22.5 37.75V67.06M23.5 9.17V40.67M24.5 52.17V73.3M25.5 46.98V74.09M26.5 41.18V70.73M27.5 17.64V48.61M28.5 39.73V73.66M29.5 34.29V54.62M30.5 26.59V65.57M31.5 28.83V56.37M32.5 39.52V53.52M33.5 32.4V69.95M34.5 50.07V73.13M35.5 57.42V82.33M36.5 26.59V65.57M37.5 44.75V66.01M38.5 39.77V60.88M39.5 44.77V93.31M40.5 11.17V70.23M41.5 12.71V47.64M42.5 52.95V70.67M43.5 37.93V76.31M44.5 43.4V75.52M45.5 24.87V44.12M46.5 18.99V51.34M47.5 57.9V67.58M48.5 26.34V72.3M49.5 38.9V72.32M50.5 34.58V69.98M51.5 27.88V54.99M52.5 43.51V71.1M53.5 55.48V81.6M54.5 49.63V67.88M55.5 18.34V40.87M56.5 41.77V65.77M57.5 28.37V60.88M58.5 41.72V71.18M59.5 46.84V71.37M60.5 24.75V56.05M61.5 44.87V68.49M62.5 48.34V70.37M63.5 31.32V59.95M64.5 39.54V71.99M65.5 33.47V66.55M66.5 27.86V71.12M67.5 28.7V59.59M68.5 52.8V69.16M69.5 59.4V86.78M70.5 44.85V75.32M71.5 20.64V54.83M72.5 48.13V62.69M73.5 50.22V74.1M74.5 49.37V68.08M75.5 35.88V56.67M76.5 33.12V61.45M77.5 40.32V71.37M78.5 53.55V70.64M79.5 50.61V74.67M80.5 24.18V71.97M81.5 31.17V82.66M82.5 15.58V62.18M83.5 36.61V80.1M84.5 42.23V73.9M85.5 44.33V77.34M86.5 30.01V73.06M87.5 41.0V67.19M88.5 51.08V73.06M89.5 45.07V74.59M90.5 31.01V67.06M91.5 32.08V59.08M92.5 30.93V67.87M93.5 49.59V74.4M94.5 39.06V66.66M95.5 40.18V56.31M96.5 58.4V75.36M97.5 43.87V67.76M98.5 41.74V65.95M99.5 58.94V80.99"/><path class="da" d="M0.5 62.97h.01M1.5 52.87h.01M2.5 43.8h.01M3.5 69.79h.01M4.5 49.81h.01M5.5 60.42h.01M6.5 59.85h.01M7.5 71.02h.01M8.5 58.3h.01M9.5 63.47h.01M10.5 82.67h.01M11.5 55.39h.01M12.5 72.81h.01M13.5 70.65h.01M14.5 75.08h.01M15.5 60.51h.01M16.5 75.54h.01M17.5 67.02h.01M18.5 52.84h.01M19.5 57.5h.01M20.5 63.23h.01M21.5 60.56h.01M22.5 67.06h.01M23.5 40.67h.01M24.5 73.3h.01M25.5 74.09h.01M26.5 70.73h.01M27.5 48.61h.01M28.5 73.66h.01M29.5 54.62h.01M30.5 65.57h.01M31.5 56.37h.01M32.5 53.52h.01M33.5 69.95h.01M34.5 73.13h.01M35.5 82.33h.01M36.5 65.57h.01M37.5 66.01h.01M38.5 60.88h.01M39.5 93.31h.01M40.5 70.23h.01M41.5 47.64h.01M42.5 70.67h.01M43.5 76.31h.01M44.5 75.52h.01M45.5 44.12h.01M46.5 51.34h.01M47.5 67.58h.01M48.5 72.3h.01M49.5 72.32h.01M50.5 69.98h.01M51.5 54.99h.01M52.5 71.1h.01M53.5 81.6h.01M54.5 67.88h.01M55.5 40.87h.01M56.5 65.77h.01M57.5 60.88h.01M58.5 71.18h.01M59.5 71.37h.01M60.5 56.05h.01M61.5 68.49h.01M62.5 70.37h.01M63.5 59.95h.01M64.5 71.99h.01M65.5 66.55h.01M66.5 71.12h.01M67.5 59.59h.01M68.5 69.16h.01M69.5 86.78h.01M70.5 75.32h.01M71.5 54.83h.01M72.5 62.69h.01M73.5 74.1h.01M74.5 68.08h.01M75.5 56.67h.01M76.5 61.45h.01M77.5 71.37h.01M78.5 70.64h.01M79.5 74.67h.01M80.5 71.97h.01M81.5 82.66h.01M82.5 62.18h.01M83.5 80.1h.01M84.5 73.9h.01M85.5 77.34h.01M86.5 73.06h.01M87.5 67.19h.01M88.5 73.06h.01M89.5 74.59h.01M90.5 67.06h.01M91.5 59.08h.01M92.5 67.87h.01M93.5 74.4h.01M94.5 66.66h.01M95.5 56.31h.01M96.5 75.36h.01M97.5 67.76h.01M98.5 65.95h.01M99.5 80.99h.01"/></svg>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="db" d="M0.5 41.32h.01M1.5 7.22h.01M2.5 14.98h.01M3.5 19.61h.01M4.5 18.7h.01M5.5 34.17h.01M6.5 29.96h.01M7.5 45.01h.01M8.5 32.28h.01M9.5 42.26h.01M10.5 61.86h.01M11.5 28.59h.01M12.5 28.62h.01M13.5 33.87h.01M14.5 50.11h.01M15.5 26.84h.01M16.5 37.02h.01M17.5 25.52h.01M18.5 17.52h.01M19.5 40.67h.01M20.5 41.27h.01M21.5 24.35h.01M22.5 37.75h.01M23.5 9.17h.01M24.5 52.17h.01M25.5 46.98h.01M26.5 41.18h.01M27.5 17.64h.01M28.5 39.73h.01M29.5 34.29h.01M30.5 26.59h.01M31.5 28.83h.01M32.5 39.52h.01M33.5 32.4h.01M34.5 50.07h.01M35.5 57.42h.01M36.5 26.59h.01M37.5 44.75h.01M38.5 39.77h.01M39.5 44.77h.01M40.5 11.17h.01M41.5 12.71h.01M42.5 52.95h.01M43.5 37.93h.01M44.5 43.4h.01M45.5 24.87h.01M46.5 18.99h.01M47.5 57.9h.01M48.5 26.34h.01M49.5 38.9h.01M50.5 34.58h.01M51.5 27.88h.01M52.5 43.51h.01M53.5 55.48h.01M54.5 49.63h.01M55.5 18.34h.01M56.5 41.77h.01M57.5 28.37h.01M58.5 41.72h.01M59.5 46.84h.01M60.5 24.75h.01M61.5 44.87h.01M62.5 48.34h.01M63.5 31.32h.01M64.5 39.54h.01M65.5 33.47h.01M66.5 27.86h.01M67.5 28.7h.01M68.5 52.8h.01M69.5 59.4h.01M70.5 44.85h.01M71.5 20.64h.01M72.5 48.13h.01M73.5 50.22h.01M74.5 49.37h.01M75.5 35.88h.01M76.5 33.12h.01M77.5 40.32h.01M78.5 53.55h.01M79.5 50.61h.01M80.5 24.18h.01M81.5 31.17h.01M82.5 15.58h.01M83.5 36.61h.01M84.5 42.23h.01M85.5 44.33h.01M86.5 30.01h.01M87.5 41.0h.01M88.5 51.08h.01M89.5 45.07h.01M90.5 31.01h.01M91.5 32.08h.01M92.5 30.93h.01M93.5 49.59h.01M94.5 39.06h.01M95.5 40.18h.01M96.5 58.4h.01M97.5 43.87h.01M98.5 41.74h.01M99.5 58.94h.01"/><path class="db2" d="M0.5 41.32h.01M1.5 7.22h.01M2.5 14.98h.01M3.5 19.61h.01M4.5 18.7h.01M5.5 34.17h.01M6.5 29.96h.01M7.5 45.01h.01M8.5 32.28h.01M9.5 42.26h.01M10.5 61.86h.01M11.5 28.59h.01M12.5 28.62h.01M13.5 33.87h.01M14.5 50.11h.01M15.5 26.84h.01M16.5 37.02h.01M17.5 25.52h.01M18.5 17.52h.01M19.5 40.67h.01M20.5 41.27h.01M21.5 24.35h.01M22.5 37.75h.01M23.5 9.17h.01M24.5 52.17h.01M25.5 46.98h.01M26.5 41.18h.01M27.5 17.64h.01M28.5 39.73h.01M29.5 34.29h.01M30.5 26.59h.01M31.5 28.83h.01M32.5 39.52h.01M33.5 32.4h.01M34.5 50.07h.01M35.5 57.42h.01M36.5 26.59h.01M37.5 44.75h.01M38.5 39.77h.01M39.5 44.77h.01M40.5 11.17h.01M41.5 12.71h.01M42.5 52.95h.01M43.5 37.93h.01M44.5 43.4h.01M45.5 24.87h.01M46.5 18.99h.01M47.5 57.9h.01M48.5 26.34h.01M49.5 38.9h.01M50.5 34.58h.01M51.5 27.88h.01M52.5 43.51h.01M53.5 55.48h.01M54.5 49.63h.01M55.5 18.34h.01M56.5 41.77h.01M57.5 28.37h.01M58.5 41.72h.01M59.5 46.84h.01M60.5 24.75h.01M61.5 44.87h.01M62.5 48.34h.01M63.5 31.32h.01M64.5 39.54h.01M65.5 33.47h.01M66.5 27.86h.01M67.5 28.7h.01M68.5 52.8h.01M69.5 59.4h.01M70.5 44.85h.01M71.5 20.64h.01M72.5 48.13h.01M73.5 50.22h.01M74.5 49.37h.01M75.5 35.88h.01M76.5 33.12h.01M77.5 40.32h.01M78.5 53.55h.01M79.5 50.61h.01M80.5 24.18h.01M81.5 31.17h.01M82.5 15.58h.01M83.5 36.61h.01M84.5 42.23h.01M85.5 44.33h.01M86.5 30.01h.01M87.5 41.0h.01M88.5 51.08h.01M89.5 45.07h.01M90.5 31.01h.01M91.5 32.08h.01M92.5 30.93h.01M93.5 49.59h.01M94.5 39.06h.01M95.5 40.18h.01M96.5 58.4h.01M97.5 43.87h.01M98.5 41.74h.01M99.5 58.94h.01"/></svg>
+    <div class="head" aria-hidden="true"></div>
+    <div class="pick tags" id="tags" hidden><b></b><b></b></div>
+   </div>
+   <div class="say">
+    <p id="say" class="num">100개 모두 손실이 줄었습니다.</p>
+    <label><span>하나씩 보기</span><input type="range" id="pos" min="1" max="100" value="1" aria-valuetext="1번째 음성"></label>
+   </div>
+   <details><summary>100개 값을 표로 보기</summary><div class="scroll" tabindex="0" role="region" aria-label="음성 100개의 손실"><table class="num"><thead><tr><th scope="col">음성</th><th scope="col">학습 전</th><th scope="col">학습 후</th></tr></thead><tbody><tr><th scope="row">1</th><td>2.04</td><td>1.44</td></tr><tr><th scope="row">2</th><td>3.00</td><td>1.72</td></tr><tr><th scope="row">3</th><td>2.78</td><td>1.97</td></tr><tr><th scope="row">4</th><td>2.65</td><td>1.25</td></tr><tr><th scope="row">5</th><td>2.68</td><td>1.81</td></tr><tr><th scope="row">6</th><td>2.24</td><td>1.51</td></tr><tr><th scope="row">7</th><td>2.36</td><td>1.52</td></tr><tr><th scope="row">8</th><td>1.94</td><td>1.21</td></tr><tr><th scope="row">9</th><td>2.30</td><td>1.57</td></tr><tr><th scope="row">10</th><td>2.02</td><td>1.42</td></tr><tr><th scope="row">11</th><td>1.47</td><td>0.89</td></tr><tr><th scope="row">12</th><td>2.40</td><td>1.65</td></tr><tr><th scope="row">13</th><td>2.40</td><td>1.16</td></tr><tr><th scope="row">14</th><td>2.25</td><td>1.22</td></tr><tr><th scope="row">15</th><td>1.80</td><td>1.10</td></tr><tr><th scope="row">16</th><td>2.45</td><td>1.51</td></tr><tr><th scope="row">17</th><td>2.16</td><td>1.09</td></tr><tr><th scope="row">18</th><td>2.49</td><td>1.32</td></tr><tr><th scope="row">19</th><td>2.71</td><td>1.72</td></tr><tr><th scope="row">20</th><td>2.06</td><td>1.59</td></tr><tr><th scope="row">21</th><td>2.04</td><td>1.43</td></tr><tr><th scope="row">22</th><td>2.52</td><td>1.50</td></tr><tr><th scope="row">23</th><td>2.14</td><td>1.32</td></tr><tr><th scope="row">24</th><td>2.94</td><td>2.06</td></tr><tr><th scope="row">25</th><td>1.74</td><td>1.15</td></tr><tr><th scope="row">26</th><td>1.88</td><td>1.13</td></tr><tr><th scope="row">27</th><td>2.05</td><td>1.22</td></tr><tr><th scope="row">28</th><td>2.71</td><td>1.84</td></tr><tr><th scope="row">29</th><td>2.09</td><td>1.14</td></tr><tr><th scope="row">30</th><td>2.24</td><td>1.67</td></tr><tr><th scope="row">31</th><td>2.46</td><td>1.36</td></tr><tr><th scope="row">32</th><td>2.39</td><td>1.62</td></tr><tr><th scope="row">33</th><td>2.09</td><td>1.70</td></tr><tr><th scope="row">34</th><td>2.29</td><td>1.24</td></tr><tr><th scope="row">35</th><td>1.80</td><td>1.15</td></tr><tr><th scope="row">36</th><td>1.59</td><td>0.89</td></tr><tr><th scope="row">37</th><td>2.46</td><td>1.36</td></tr><tr><th scope="row">38</th><td>1.95</td><td>1.35</td></tr><tr><th scope="row">39</th><td>2.09</td><td>1.50</td></tr><tr><th scope="row">40</th><td>1.95</td><td>0.59</td></tr><tr><th scope="row">41</th><td>2.89</td><td>1.23</td></tr><tr><th scope="row">42</th><td>2.84</td><td>1.87</td></tr><tr><th scope="row">43</th><td>1.72</td><td>1.22</td></tr><tr><th scope="row">44</th><td>2.14</td><td>1.06</td></tr><tr><th scope="row">45</th><td>1.98</td><td>1.09</td></tr><tr><th scope="row">46</th><td>2.50</td><td>1.96</td></tr><tr><th scope="row">47</th><td>2.67</td><td>1.76</td></tr><tr><th scope="row">48</th><td>1.58</td><td>1.31</td></tr><tr><th scope="row">49</th><td>2.46</td><td>1.18</td></tr><tr><th scope="row">50</th><td>2.11</td><td>1.17</td></tr><tr><th scope="row">51</th><td>2.23</td><td>1.24</td></tr><tr><th scope="row">52</th><td>2.42</td><td>1.66</td></tr><tr><th scope="row">53</th><td>1.98</td><td>1.21</td></tr><tr><th scope="row">54</th><td>1.65</td><td>0.92</td></tr><tr><th scope="row">55</th><td>1.81</td><td>1.30</td></tr><tr><th scope="row">56</th><td>2.69</td><td>2.06</td></tr><tr><th scope="row">57</th><td>2.03</td><td>1.36</td></tr><tr><th scope="row">58</th><td>2.41</td><td>1.50</td></tr><tr><th scope="row">59</th><td>2.03</td><td>1.21</td></tr><tr><th scope="row">60</th><td>1.89</td><td>1.20</td></tr><tr><th scope="row">61</th><td>2.51</td><td>1.63</td></tr><tr><th scope="row">62</th><td>1.94</td><td>1.28</td></tr><tr><th scope="row">63</th><td>1.85</td><td>1.23</td></tr><tr><th scope="row">64</th><td>2.32</td><td>1.52</td></tr><tr><th scope="row">65</th><td>2.09</td><td>1.18</td></tr><tr><th scope="row">66</th><td>2.26</td><td>1.34</td></tr><tr><th scope="row">67</th><td>2.42</td><td>1.21</td></tr><tr><th scope="row">68</th><td>2.40</td><td>1.53</td></tr><tr><th scope="row">69</th><td>1.72</td><td>1.26</td></tr><tr><th scope="row">70</th><td>1.54</td><td>0.77</td></tr><tr><th scope="row">71</th><td>1.94</td><td>1.09</td></tr><tr><th scope="row">72</th><td>2.62</td><td>1.66</td></tr><tr><th scope="row">73</th><td>1.85</td><td>1.44</td></tr><tr><th scope="row">74</th><td>1.79</td><td>1.13</td></tr><tr><th scope="row">75</th><td>1.82</td><td>1.29</td></tr><tr><th scope="row">76</th><td>2.20</td><td>1.61</td></tr><tr><th scope="row">77</th><td>2.27</td><td>1.48</td></tr><tr><th scope="row">78</th><td>2.07</td><td>1.20</td></tr><tr><th scope="row">79</th><td>1.70</td><td>1.22</td></tr><tr><th scope="row">80</th><td>1.78</td><td>1.11</td></tr><tr><th scope="row">81</th><td>2.52</td><td>1.18</td></tr><tr><th scope="row">82</th><td>2.33</td><td>0.89</td></tr><tr><th scope="row">83</th><td>2.76</td><td>1.46</td></tr><tr><th scope="row">84</th><td>2.17</td><td>0.96</td></tr><tr><th scope="row">85</th><td>2.02</td><td>1.13</td></tr><tr><th scope="row">86</th><td>1.96</td><td>1.03</td></tr><tr><th scope="row">87</th><td>2.36</td><td>1.15</td></tr><tr><th scope="row">88</th><td>2.05</td><td>1.32</td></tr><tr><th scope="row">89</th><td>1.77</td><td>1.15</td></tr><tr><th scope="row">90</th><td>1.94</td><td>1.11</td></tr><tr><th scope="row">91</th><td>2.33</td><td>1.32</td></tr><tr><th scope="row">92</th><td>2.30</td><td>1.55</td></tr><tr><th scope="row">93</th><td>2.33</td><td>1.30</td></tr><tr><th scope="row">94</th><td>1.81</td><td>1.12</td></tr><tr><th scope="row">95</th><td>2.11</td><td>1.33</td></tr><tr><th scope="row">96</th><td>2.08</td><td>1.62</td></tr><tr><th scope="row">97</th><td>1.56</td><td>1.09</td></tr><tr><th scope="row">98</th><td>1.97</td><td>1.30</td></tr><tr><th scope="row">99</th><td>2.03</td><td>1.35</td></tr><tr><th scope="row">100</th><td>1.55</td><td>0.93</td></tr></tbody></table></div></details>
+  </figure>
+ </div>
+</header>
+
+<main>
+<section>
+ <div class="wrap">
+  <h2>무엇을 했고, 무엇을 확인했나</h2>
+  <ul class="works">
+   <li><a href="#sanari">로컬 LLM 비서 사나리</a><p>9B 모델을 QLoRA로 학습시켜 여러 모델과 비교하고, 가장 잘 맞는 8B를 음성 모델과 함께 12GB 한 장에 올렸습니다.</p><p>화면을 읽고 답하기까지 1.45초</p></li>
+   <li><a href="#voice">음성 모델 LoRA 학습</a><p>기계음의 원인이던 정답 위치의 어긋남을 찾아 고쳤습니다.</p><p>손실 2.17 → 1.34, 100개 모두 개선</p></li>
+   <li><a href="#latency">실시간 음성 속도</a><p>층 103개를 CUDA Graph 하나로 묶고, 첫 조각을 절반으로 줄였습니다.</p><p>6GB 노트북에서 첫 소리까지 중앙값 205ms</p></li>
+   <li><a href="#mcp">LLM에 앱 연결 (MCP)</a><p>직접 만든 할 일 앱을 LLM이 읽고 쓰게 하면서, 할 수 있는 일을 먼저 줄였습니다.</p><p>지우기와 고치기는 도구 자체가 없음</p></li>
+   <li><a href="#comic">만화 번역 도구</a><p>글자 인식, LLM 번역, 그림 복원을 한 흐름으로 이었습니다.</p><p>인터넷 없이 한 쪽에 12~14초</p></li>
+  </ul>
+ </div>
+</section>
+
+<section class="dark" id="sanari">
+ <div class="wrap">
+  <h2>눈, 머리, 목소리를 12GB 한 장에 올렸습니다</h2>
+  <p class="lead">사나리는 클라우드 API 없이 그래픽카드 한 장으로 화면을 읽고, 대화를 기억하고, 목소리로 답하는 AI 비서입니다. 2026년 9월부터 10월까지 혼자 만들었습니다. 이 구역의 수치는 RTX 4070 PC에서 개발하며 기록한 값입니다.</p>
+  <ol class="chain">
+   <li><h3>듣기</h3><p>SenseVoice가 말을 글로 바꿉니다. 소음을 외국어 문장으로 잘못 들은 결과는 여기서 버립니다.</p></li>
+   <li><h3>떠올리기</h3><p>전에 고쳐 둔 답 가운데 비슷한 질문을 찾아 프롬프트에 넣습니다.</p></li>
+   <li><h3>보기</h3><p>화면을 가로 1120픽셀로 줄여 보냅니다. 더 작으면 작은 글자를 잘못 읽었습니다.</p></li>
+   <li><h3>답하기</h3><p>Qwen3-VL-8B가 화면과 대화를 함께 보고 초당 77토큰으로 답을 씁니다.</p></li>
+   <li><h3>말하기</h3><p>답이 다 나오기를 기다리지 않고, 문장이 하나 끝날 때마다 Qwen3-TTS가 먼저 말합니다.</p></li>
+  </ol>
+  <div class="pair">
+   <figure><img src="../img/sanari-screen.jpg" width="748" height="213" loading="lazy" alt="왼쪽에 ZeroDivisionError 코드 오류, 오른쪽에 체력 17/2500인 게임 상태창이 있는 시험 화면"><figcaption>모델에게 보여 준 시험 화면의 일부</figcaption></figure>
+   <figure><img src="../img/sanari-answer.jpg" width="663" height="165" loading="lazy" alt="코드 오류 이름과 남은 체력 17을 정확히 읽고 반말로 답한 사나리의 대답"><figcaption>오류 이름과 남은 체력을 읽고 답하기까지 1.45초</figcaption></figure>
+  </div>
+
+  <div class="half">
+   <div><h3>음성 모델에서 954MB를 돌려받아 함께 올렸습니다</h3><p>두 모델을 같이 켜면 12GB가 거의 다 차서 불안정했습니다. 음성 모델이 문장을 만들 때 잠깐 쓰고 돌려주지 않던 메모리를 찾아, 문장이 끝날 때마다 반납하게 했습니다. 속도를 위해 고정해 둔 메모리는 그대로 두었습니다.</p></div>
+   <div><dl class="mem num">
+    <div><dt><span>고치기 전</span><span>11,662MB</span></dt><dd><span style="width:45.36%">언어 모델 5,571</span><span class="v" style="width:43.83%">음성 모델 5,383</span><span class="r" style="width:5.76%"></span></dd></div>
+    <div><dt><span>고친 뒤</span><span>10,708MB</span></dt><dd><span style="width:45.36%">언어 모델 5,571</span><span class="v" style="width:36.06%">음성 모델 4,429</span><span class="r" style="width:5.76%"></span></dd></div>
+   </dl>
+   <p class="note" style="margin-top:16px">막대 전체가 카드의 메모리 12,282MB입니다. 회색은 그 밖의 사용량 708MB입니다.</p></div>
+  </div>
+
+  <div class="half">
+   <div><h3>직접 학습한 9B 대신 8B를 골랐습니다</h3>
+    <p>한국어 모델 DNA3.0-9B를 4비트로 줄여 12GB 안에서 QLoRA로 학습시켰습니다. 대화 7,275개로 약 5시간이 걸렸고, 실제로 학습한 값은 전체의 0.32%입니다. 학습 결과를 본체에 합쳐 GGUF로 바꾸는 과정까지 마쳤습니다.</p>
+    <p>그런데 완성한 모델은 9GB가 넘어 음성 모델과 함께 올릴 수 없었습니다. 그래서 비서에는 화면도 읽고 자리도 남는 8B 모델을 쓰고, 말투는 고친 답을 프롬프트에 넣어 맞췄습니다.</p></div>
+   <table class="models">
+    <caption>같은 RTX 4070에서 비교한 모델</caption>
+    <thead><tr><th scope="col">모델</th><th scope="col">속도</th><th scope="col">메모리</th><th scope="col">판단</th></tr></thead>
+    <tbody>
+     <tr class="on"><th scope="row">Qwen3-VL-8B (Q4)</th><td>초당 77.0토큰</td><td>5.44GB</td><td>채택. 화면을 읽고 음성 모델과 함께 올라감</td></tr>
+     <tr><th scope="row">DNA3.0-9B 직접 학습 (Q5)</th><td>초당 65.6토큰</td><td>9.07GB</td><td>음성 모델과 함께 쓰면 메모리 초과</td></tr>
+     <tr><th scope="row">Gemma 4 12B (Q4)</th><td>초당 51.3토큰</td><td>10.22GB</td><td>한국어는 좋지만 메모리 부담이 큼</td></tr>
+     <tr><th scope="row">Gemma 4 26B MoE (Q3)</th><td>초당 16.9토큰</td><td>11.55GB</td><td>실시간 대화에는 느림</td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <div class="half">
+   <div><h3>한 번 고친 답은 다음 대화부터 반영됩니다</h3><p>대화를 검수하는 화면에서 어색한 답을 고쳐 저장하면, 비슷한 질문이 올 때 그 답이 프롬프트에 들어갑니다. 다시 학습하지 않아도 바로 달라지고, 쌓인 답은 다음 학습 데이터로 씁니다.</p>
+    <dl class="talk" style="margin-top:24px">
+     <div><dt>질문</dt><dd>치킨 물 올려서 먹을까?</dd></div>
+     <div><dt>모델의 답</dt><dd>치킨에 물을 올리면 맛있는 라면이 됩니다.</dd></div>
+     <div><dt>고쳐서 저장한 답</dt><dd>야! 치킨에 물을 왜 올려, 라면이냐? 닭백숙 끓여 먹게?</dd></div>
+    </dl></div>
+   <figure><img src="../img/sanari-studio.jpg" width="1600" height="1020" loading="lazy" alt="대화 목록마다 그대로 승인, 교정 후 승인 버튼이 있는 사나리 스튜디오 화면"><figcaption>대화를 검수하고 답을 고치는 스튜디오 (실제 화면)</figcaption></figure>
+  </div>
+
+  <div class="block">
+   <h3>대화가 끊기던 문제들</h3>
+   <div class="cases">
+    <article><h4>두 번째 질문부터 대답이 없다</h4><div><p><b>원인</b> 스피커에서 나온 사나리의 목소리가 마이크로 다시 들어가, 사용자가 끼어든 것으로 처리됐습니다. 서버는 이미 끊긴 재생이 끝나기를 끝없이 기다렸습니다.</p><p><b>해결</b> 말하는 동안 들어온 마이크 소리는 끼어들기로 보지 않고, 재생 완료를 기다리는 시간은 3초로 제한했습니다.</p></div></article>
+    <article><h4>한숨을 영어 문장으로 알아듣는다</h4><div><p><b>원인</b> 여러 언어를 알아듣는 음성 인식 모델이 짧은 소음을 외국어 문장으로 지어냈습니다.</p><p><b>해결</b> 언어 표시와 한글이 있는지를 차례로 확인해 걸러 내고, 걸러진 말은 LLM에 보내지 않습니다.</p></div></article>
+    <article><h4>존댓말이 한 번 섞이면 계속 존댓말로 답한다</h4><div><p><b>원인</b> 대화 기록에 남은 존댓말 한 문장이 다음 답의 말투까지 바꿨습니다.</p><p><b>해결</b> 자막, 음성, 대화 기록 세 곳에 모두 고친 말투만 남깁니다. "여보세요"처럼 바꾸면 안 되는 말은 따로 보호합니다.</p></div></article>
+    <article><h4>답이 한 글자도 나오지 않고 끊긴다</h4><div><p><b>원인</b> 답을 조금씩 보내는 방식에서는 함수가 끝난 뒤에 내용이 나갑니다. 그 전에 모델 서버와의 연결이 먼저 닫혔습니다.</p><p><b>해결</b> 연결을 답을 보내는 함수 안에서 열고, 다 보낸 뒤에 닫습니다.</p></div></article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="white" id="voice">
+ <div class="wrap">
+  <h2>정답이 80ms 밀려 있었습니다</h2>
+  <p class="lead">Qwen3-TTS는 소리를 80ms짜리 토큰으로 바꾸고, 바로 다음 토큰을 맞히면서 말하는 언어 모델입니다. 목소리 하나를 LoRA로 학습시키자 기계음이 났습니다. 모델이 아니라 정답의 위치가 문제였습니다.</p>
+  <div class="shift" id="shift" data-mode="ok">
+   <div>
+    <div class="switch" role="group" aria-label="정답 위치 비교"><button type="button" data-set="bad" aria-pressed="false">고치기 전</button><button type="button" data-set="ok" aria-pressed="true">고친 뒤</button></div>
+    <div class="tape" aria-hidden="true">
+     <p>모델이 마지막으로 들은 것</p>
+     <div class="cells"><span><i>글</i></span><span><i>시작</i></span><span><i>소리 1</i></span><span class="now"><i>소리 2</i></span><span><i>소리 3</i></span><span><i>소리 4</i></span></div>
+     <p>맞혀야 하는 정답</p>
+     <div class="cells goal"><span><i>소리 1</i></span><span><i>소리 2</i></span><span class="n3"><i>소리 3</i></span><span class="n4"><i>소리 4</i></span><span><i>소리 5</i></span><span><i>소리 6</i></span></div>
+    </div>
+   </div>
+   <div aria-live="polite">
+    <p class="soft">LoRA 학습을 하기 전, 기본 모델의 손실</p>
+    <p class="loss num" id="loss">2.17</p>
+    <p class="why" id="why">소리 2까지 들었으면 소리 3을 맞히게 고쳤습니다. 같은 모델, 같은 음성인데 정답의 위치만 바로잡자 손실이 10.71에서 2.17로 내려갔습니다. 학습은 이 상태에서 시작했습니다.</p>
+   </div>
+  </div>
+<pre tabindex="0" role="region" aria-label="고친 학습 코드"><code><i># 고치기 전, 손실 10.71: 시작 표시보다 한 칸 앞에서 예측을 꺼냄</i>
+logits[0, P-2 : P-2+T]
+
+<i># 고친 뒤, 손실 2.17: 시작 표시 자리부터, 말이 끝났다는 표시까지 맞힘</i>
+logits[0, P-1 : P+T]</code></pre>
+
+  <div class="half">
+   <div><h3>학습에 쓰지 않은 음성으로 쟀습니다</h3><p>600문장(46분)으로 학습시키고, 학습에 쓰지 않은 음성 가운데 100개를 무작위로 골라 비교했습니다. 새 문장 20개도 직접 말하게 해서 말 빠르기와 받아쓴 글의 오류를 견줬습니다.</p></div>
+   <table class="result num">
+    <thead><tr><th scope="col">잰 것</th><th scope="col">학습 전</th><th scope="col">학습 후</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">손실<small>처음 듣는 음성 100개</small></th><td>2.17</td><td><b>1.34</b></td></tr>
+     <tr><th scope="row">말 빠르기<small>1초에 말하는 글자 수. 실제 목소리는 4.88</small></th><td>4.26</td><td><b>4.99</b></td></tr>
+     <tr><th scope="row">글자 오류율<small>Whisper로 받아쓴 결과</small></th><td>1.3%</td><td>2.1%<small>오차 범위 안</small></td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="half">
+   <h3>유사도 점수는 쓰지 않았습니다</h3>
+   <div><p>처음에는 두 목소리가 얼마나 닮았는지 숫자로 주는 화자 유사도를 봤습니다. 그런데 전혀 다른 사람의 목소리를 넣어도 0.95와 0.98이 나왔습니다. 높은 점수가 닮았다는 증거가 되지 못해 결과에서 뺐습니다.</p><p class="soft">사람이 직접 듣고 고르는 평가는 아직 하지 않았습니다. 음성 샘플은 권리 문제가 있어 싣지 않았습니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="latency">
+ <div class="wrap">
+  <h2>노트북에서 0.2초 만에 말을 시작합니다</h2>
+  <p class="lead">목소리가 다 만들어질 때까지 기다리지 않고, 앞부분이 준비되면 바로 들려줍니다. 6GB 그래픽카드 노트북의 서버 기록에서 서로 다른 문장의 첫 소리 시간을 모았습니다. 쌓인 칸 하나가 문장 하나입니다.</p>
+  <figure class="delay" id="delay">
+   <div class="row"><div><strong>첫 조각 320ms 분량</strong><small>65문장, 12월 3일 이전</small></div><div class="strip" data-v="[[280,3],[290,11],[300,12],[310,4],[320,2],[340,5],[350,3],[360,4],[370,2],[380,1],[430,1],[470,1],[480,1],[490,1],[500,1],[510,2],[520,2],[530,1],[560,2],[570,2],[580,1],[610,1],[630,1],[660,1]]"><svg viewBox="0 0 700 60" style="height:60px" preserveAspectRatio="none" aria-hidden="true"><path d="M285 60V46.5M295 60V6.5M305 60V1.5M315 60V41.5M325 60V51.5M345 60V36.5M355 60V46.5M365 60V41.5M375 60V51.5M385 60V56.5M435 60V56.5M475 60V56.5M485 60V56.5M495 60V56.5M505 60V56.5M515 60V51.5M525 60V51.5M535 60V56.5M565 60V51.5M575 60V51.5M585 60V56.5M615 60V56.5M635 60V56.5M665 60V56.5"/></svg><p class="num"><span style="left:48.86%">중앙값 342ms</span></p></div></div>
+   <div class="row"><div><strong>첫 조각 160ms 분량</strong><small>54문장, 12월 3일 이후</small></div><div class="strip" data-v="[[190,3],[200,33],[220,1],[230,2],[250,1],[270,2],[280,1],[290,2],[400,1],[450,3],[460,1],[480,1],[500,1],[520,1],[570,1]]"><svg viewBox="0 0 700 165" style="height:165px" preserveAspectRatio="none" aria-hidden="true"><path d="M195 165V151.5M205 165V1.5M225 165V161.5M235 165V156.5M255 165V161.5M275 165V156.5M285 165V161.5M295 165V156.5M405 165V161.5M455 165V151.5M465 165V161.5M485 165V161.5M505 165V161.5M525 165V161.5M575 165V161.5"/></svg><p class="num"><span style="left:29.29%">중앙값 205ms</span></p></div></div>
+   <div class="axis num" aria-hidden="true"><span style="left:0">0</span><span style="left:28.57%">200ms</span><span style="left:57.14%">400ms</span><span style="left:85.71%">600ms</span></div>
+   <details><summary>모든 값 보기</summary><div class="scroll" tabindex="0" role="region" aria-label="첫 소리까지 걸린 시간"><table class="num"><thead><tr><th scope="col">첫 조각</th><th scope="col">첫 소리까지 걸린 시간 (ms)</th></tr></thead><tbody><tr><th scope="row">320ms</th><td>281, 285, 289, 291, 292, 292, 293, 294, 295, 295, 297, 299, 299, 299, 301, 301, 302, 302, 303, 304, 305, 306, 307, 307, 308, 309, 310, 310, 312, 315, 320, 325, 342, 342, 344, 346, 347, 354, 355, 358, 360, 360, 362, 364, 370, 371, 385, 436, 476, 489, 496, 509, 512, 514, 521, 524, 533, 563, 566, 578, 579, 586, 614, 630, 663</td></tr><tr><th scope="row">160ms</th><td>198, 199, 199, 200, 200, 200, 200, 200, 200, 201, 201, 201, 201, 201, 201, 202, 202, 202, 203, 203, 203, 203, 204, 204, 205, 205, 205, 205, 205, 205, 205, 206, 206, 206, 206, 206, 222, 232, 234, 258, 273, 274, 282, 290, 296, 404, 450, 458, 459, 466, 488, 508, 526, 575</td></tr></tbody></table></div></details>
+  </figure>
+  <div class="half">
+   <div><h3>층 103개를 한 번에 실행합니다</h3><p>80ms 소리 한 조각을 만들려면 28층짜리 모델을 한 번, 5층짜리 작은 모델을 열다섯 번 거칩니다. 이 103개 층을 CUDA Graph 하나로 묶어, 층마다 파이썬이 그래픽카드에 일을 시키는 시간을 없앴습니다.</p></div>
+   <figure class="layers"><svg viewBox="0 0 612 60" role="img" aria-label="28층 묶음 하나와 5층 묶음 열다섯 개를 테두리 하나로 감싼 그림"><rect x="2" y="2" width="608" height="56" rx="5"/><g transform="translate(9 17)"><path d="M2 0V26M6 0V26M10 0V26M14 0V26M18 0V26M22 0V26M26 0V26M30 0V26M34 0V26M38 0V26M42 0V26M46 0V26M50 0V26M54 0V26M58 0V26M62 0V26M66 0V26M70 0V26M74 0V26M78 0V26M82 0V26M86 0V26M90 0V26M94 0V26M98 0V26M102 0V26M106 0V26M110 0V26"/><path d="M128 0V26M132 0V26M136 0V26M140 0V26M144 0V26"/><path d="M160 0V26M164 0V26M168 0V26M172 0V26M176 0V26"/><path d="M192 0V26M196 0V26M200 0V26M204 0V26M208 0V26"/><path d="M224 0V26M228 0V26M232 0V26M236 0V26M240 0V26"/><path d="M256 0V26M260 0V26M264 0V26M268 0V26M272 0V26"/><path d="M288 0V26M292 0V26M296 0V26M300 0V26M304 0V26"/><path d="M320 0V26M324 0V26M328 0V26M332 0V26M336 0V26"/><path d="M352 0V26M356 0V26M360 0V26M364 0V26M368 0V26"/><path d="M384 0V26M388 0V26M392 0V26M396 0V26M400 0V26"/><path d="M416 0V26M420 0V26M424 0V26M428 0V26M432 0V26"/><path d="M448 0V26M452 0V26M456 0V26M460 0V26M464 0V26"/><path d="M480 0V26M484 0V26M488 0V26M492 0V26M496 0V26"/><path d="M512 0V26M516 0V26M520 0V26M524 0V26M528 0V26"/><path d="M544 0V26M548 0V26M552 0V26M556 0V26M560 0V26"/><path d="M576 0V26M580 0V26M584 0V26M588 0V26M592 0V26"/></g></svg><figcaption>세로선 하나가 층 하나입니다. 28층, 그리고 5층씩 열다섯 번.</figcaption></figure>
+  </div>
+  <div class="half">
+   <h3>이 숫자가 말하지 못하는 것</h3>
+   <div><p>두 기간에 나온 문장이 달라서, 줄어든 시간 전부가 첫 조각 덕분은 아닙니다. 두 기간에 똑같이 나온 문장 두 개로만 보면 각각 74ms씩 빨라졌습니다.</p><p>위 그림은 기다림이 없던 요청만 모은 것입니다. 앞 문장을 기다리거나 목소리를 바꾼 요청까지 넣은 440건의 중앙값은 399ms이고, 느린 10%는 2.2초가 넘습니다. 다음에 줄일 곳은 여기입니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="white" id="mcp">
+ <div class="wrap">
+  <h2>LLM에게 앱을 맡기되, 지우지는 못하게 했습니다</h2>
+  <p class="lead">직접 만든 할 일 앱 LifeQuest에 MCP 서버를 붙여, LLM이 할 일을 읽고 추가하고 완료로 표시하게 했습니다. LLM은 틀릴 수 있으니 무엇을 못 하게 할지부터 정했습니다.</p>
+  <ul class="rules">
+   <li><h3>읽기 여섯, 쓰기 둘</h3><p>쓰기는 추가와 완료 표시뿐입니다. 고치기와 지우기는 막은 것이 아니라 도구로 만들지 않았습니다.</p></li>
+   <li><h3>저장 파일은 앱만 고칩니다</h3><p>서버는 요청을 남기기만 하고, 켜져 있는 앱이 확인한 뒤 반영합니다. 같은 요청이 두 번 와도 한 번만 적용합니다.</p></li>
+   <li><h3>늦은 완료 표시는 버립니다</h3><p>1분이 지난 완료 요청은 반영하지 않습니다. 나중에 앱을 켰을 때 뜻밖의 표시가 생기지 않게 합니다.</p></li>
+   <li><h3>필요 없는 정보는 주지 않습니다</h3><p>레벨과 골드, 구글 계정 정보는 LLM에게 가는 답에서 뺐습니다.</p></li>
+  </ul>
+  <table class="result asked">
+   <caption>앱을 꺼 둔 채 견본 데이터로 도구를 불러 본 결과</caption>
+   <thead><tr><th scope="col">요청</th><th scope="col">결과</th><th scope="col">서버가 돌려준 말</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">오늘 할 일 읽기</th><td><span class="state yes">읽음</span></td><td class="num">"done": 1, "total": 3, "percent": 33 (할 일 목록은 줄임)</td></tr>
+    <tr><th scope="row">도서관에 책 반납 추가</th><td><span class="state yes">대기</span></td><td>LifeQuest PC 앱이 꺼져 있어 요청을 대기열에 넣었습니다. 사용자가 앱을 열면 적용됩니다. 같은 요청을 다시 보내지 마세요.</td></tr>
+    <tr><th scope="row">유산소 30분 완료 표시</th><td><span class="state no">거절</span></td><td>LifeQuest PC 앱이 실행 중이 아니어서 처리할 수 없습니다. 사용자가 앱을 켠 뒤 다시 요청하세요.</td></tr>
+    <tr><th scope="row">운동하기 지우기</th><td><span class="state no">없는 도구</span></td><td lang="en">Tool lifequest_delete_quest not found</td></tr>
+    <tr><th scope="row">2월 31일 할 일 읽기</th><td><span class="state no">거절</span></td><td>LifeQuest: 존재하지 않는 날짜입니다: 2026-02-31</td></tr>
+   </tbody>
+  </table>
+  <p class="note" style="margin-top:16px;max-width:46em">이 문구는 사람보다 LLM이 먼저 읽습니다. 그래서 실패했다는 말에서 끝내지 않고 다음에 무엇을 해야 하는지까지 적었습니다. 시험 뒤에도 저장 파일은 그대로였습니다.</p>
+ </div>
+</section>
+
+<section id="comic">
+ <div class="wrap">
+  <h2>만화를 읽고, 옮기고, 다시 그립니다</h2>
+  <p class="lead">말풍선을 찾아 글자를 읽고, LLM으로 번역하고, 원래 글자를 지운 자리에 한글을 넣는 도구입니다. 평소에는 그림까지 함께 보는 Gemini를 쓰지만, 아래는 인터넷 없이 로컬 모델 EXAONE 3.5 2.4B만으로 돌린 첫 결과입니다. 잘된 것을 고르지 않고 그대로 실었습니다.</p>
+  <div class="switch" role="group" aria-label="원본 언어" style="margin-top:34px" id="langs"><button type="button" data-l="en" aria-pressed="true">영어</button><button type="button" data-l="zh" aria-pressed="false">중국어</button><button type="button" data-l="ja" aria-pressed="false">일본어</button></div>
+  <div class="comic">
+   <figure><div class="wipe" id="wipe"><img class="dst" src="../img/ai-comic-en-2.webp" width="840" height="1125" loading="lazy" alt="말풍선이 한글로 바뀐 만화 한 쪽"><img class="src" src="../img/ai-comic-en-1.webp" width="840" height="1125" loading="lazy" alt="번역하기 전의 만화 한 쪽"><div class="bar"></div><span class="l">원본</span><span class="r">번역</span><input type="range" min="0" max="100" value="50" aria-label="원본과 번역의 경계 옮기기"></div><figcaption>가운데 선을 좌우로 밀어 비교해 보세요. 시험용 그림은 이미지 생성 모델로 만들었습니다.</figcaption></figure>
+   <div>
+    <table class="lines" data-l="en"><thead><tr><th scope="col">읽은 글자</th><th scope="col">로컬 LLM의 번역</th></tr></thead><tbody><tr><td lang="en">SECTOR 7 CYBER CRIME UNIT -11:45PM-</td><td>섹터 7 사이버 범죄 특수부대 -11:45PM-</td></tr><tr><td lang="en">FA</td><td>FA<small><b>글자 인식 실수</b> 배경의 네온사인을 대사로 읽음</small></td></tr><tr><td lang="en">RESTRICTED AREA</td><td>제한 구역</td></tr><tr><td lang="en">HORSES!! THEFIREWALL JSTBREACHED!</td><td>말들! 방화벽 뚫렸어!<small><b>글자 인식 실수</b> HOLD YOUR를 놓침</small></td></tr><tr><td lang="en">Relax, Boss Tracing this ghost server is a piece of cake!</td><td>릴렉스해, 이 유령 서버 추적은 쉽게 끝날 거야!</td></tr><tr><td lang="en">Don't let your guard down. This culprit leaves no tracks.</td><td>경계를 풀지 마. 이 범인은 흔적도 안 남겨!</td></tr><tr><td lang="en">(Could this be the Phantom Syndicate's trap...?)</td><td>(이건 Phantom Syndicate의 함정일까?)</td></tr></tbody></table>
+    <table class="lines" data-l="zh" hidden><thead><tr><th scope="col">읽은 글자</th><th scope="col">로컬 LLM의 번역</th></tr></thead><tbody><tr><td lang="zh-CN">天剑阁·藏书楼三层 (禁地密室）</td><td>천검각·서루삼층 (금지밀실)</td></tr><tr><td lang="zh-CN">静心修道</td><td>정신을 다스려라</td></tr><tr><td lang="zh-CN">大事不好了！！ 竹简上的 封印阵法 正在消散！？</td><td>큰 일이 일어났어!! 대나무 책에 새겨진 봉인 문양이 사라지고 있어?</td></tr><tr><td lang="zh-CN">师兄别慌！ 我这就去请长老 过来护法！</td><td>형, 급하게 움직이지 마! 지금 바로 장로님께 가서 보호를 요청할게!</td></tr><tr><td lang="zh-CN">不必惊慌。 强行压制真气， 反而容易 走火入魔。</td><td>걱정하지 마. 강한 기운을 억누르고, 오히려 잘못될 수 있어.<small><b>번역 실수</b> '억지로 누르면'이라는 조건이 빠짐</small></td></tr><tr><td lang="zh-CN">（千年封印竞在 今日松动，莫非 天劫将至..</td><td>(천년의 봉인이 오늘 풀려나다니... 천벌이 다가오는 것 같아.)</td></tr></tbody></table>
+    <table class="lines" data-l="ja" hidden><thead><tr><th scope="col">읽은 글자</th><th scope="col">로컬 LLM의 번역</th></tr></thead><tbody><tr><td lang="ja">ちょっと待て！！今日の予算会議九時からだったのか！？</td><td>잠깐 기다려! 오늘 예산 회의는 오전 아홉 시에 시작된 거 맞나?</td></tr><tr><td lang="ja">生徒会室・午前九時ーっ</td><td>수업실 - 오전 아홉 시<small><b>글자 인식, 번역 실수</b> '10분'을 놓치고, 학생회실을 수업실로 옮김</small></td></tr><tr><td lang="ja">予算会議</td><td>예산 회의</td></tr><tr><td lang="ja">はぁ：昨日あれほど遅れるなと念を押しただろう。</td><td>으 hmm: 어제 늦게까지 작업한 걸 생각하면 늦게까지 일한 거 후회될 거야...<small><b>번역 실수</b> '그렇게 늦지 말라고 했잖아'라는 뜻을 놓침</small></td></tr><tr><td lang="ja">ごめん！徹夜で企画書をまとめてたら寝坊しちゃってさ．．．♪</td><td>죄송해요! 밤새서 기획서를 정리했더니 좀 피곤하네요...<small><b>번역 실수</b> 늦잠을 잤다는 말이 빠짐</small></td></tr><tr><td lang="ja">（これで今月二回目の遅刻だぞ．．．</td><td>(이게 이번 달 두 번째 지각이네요...)<small><b>글자 인식 실수</b> 三(셋)을 二(둘)로 읽음</small></td></tr></tbody></table>
+   </div>
+  </div>
+  <div class="half flip">
+   <div class="shout"><figure><img src="../img/ai-shout-1.webp" width="690" height="516" loading="lazy" alt="원본 말풍선. HOLD YOUR HORSES!! THE FIREWALL JUST BREACHED!"><figcaption>원본. "진정해!"라는 뜻입니다.</figcaption></figure><figure><img src="../img/ai-shout-2.webp" width="690" height="516" loading="lazy" alt="HOLD YOUR가 지워지지 않고 남은 자리 아래에 말들! 방화벽 뚫렸어!라고 적힌 말풍선"><figcaption>번역. HOLD YOUR가 그대로 남았습니다.</figcaption></figure></div>
+   <div><h3>LLM은 왜 "말들!"이라고 외쳤을까</h3><p>글자 인식이 HOLD YOUR를 놓치자, 남은 HORSES를 LLM이 말 그대로 옮겼습니다. 10번 번역해 보니 8번은 "말들"이 나왔습니다. 글만 넘겨받는 LLM은 앞 단계의 실수를 알아챌 수 없습니다.</p>
+   <p>그래서 틀린 곳마다 어느 단계에서 시작됐는지 따로 셌습니다. 세 쪽 19줄 가운데 7줄이 틀렸고, 4줄은 글자 인식에서, 4줄은 번역에서 시작됐습니다. 한 줄은 둘 다입니다.</p></div>
+  </div>
+  <div class="half flip">
+   <table class="result num">
+    <thead><tr><th scope="col">30번 번역해 본 결과</th><th scope="col">영어 10번</th><th scope="col">일본어 10번</th><th scope="col">중국어 10번</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">시킨 형식 그대로 답함</th><td>10</td><td>10</td><td>0</td></tr>
+     <tr><th scope="row">정리 단계를 거쳐 사용함</th><td>10</td><td>10</td><td>9</td></tr>
+    </tbody>
+   </table>
+   <div><h3>LLM은 시킨 형식을 어깁니다</h3><p>JSON만 답하고 코드 블록 표시는 붙이지 말라고 적었는데도, 중국어 쪽에서는 10번 모두 붙였습니다. 도구가 표시를 걷어 내고 문장 수까지 맞는지 확인해, 그중 9번을 살렸습니다. 나머지 한 번은 따옴표와 괄호의 순서가 뒤바뀌어 쓰지 못했습니다. 이럴 때는 다른 번역기로 넘어갑니다.</p>
+   <p class="soft">6GB 노트북에서 한 쪽에 12~14초가 걸렸고, 그중 10~13초가 번역입니다. 글자 인식의 오류율은 3.4%(379자 중 13자)였습니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="white" id="more">
+ <div class="wrap">
+  <h2>그 밖의 AI 작업</h2>
+  <div class="more">
+   <article><h3>음성 데이터 검수 도구</h3><div><p>긴 녹음을 문장으로 나누고 Whisper로 받아쓴 뒤, 지어낸 말이나 중간에 끊긴 문장처럼 이상한 것만 모아 듣고 고칩니다. 모델을 학습시키기 전에 데이터를 다듬으려고 만들었습니다. <a href="../#p-voice">화면 보기</a></p></div></article>
+   <article><h3>SmartPiot 음성 비서</h3><div><p>집 안 기기 제어는 정해 둔 말을 규칙으로 처리하고, 나머지 대화만 LLM이 답합니다. 틀리면 곤란한 일을 LLM에 맡기지 않으려는 구분입니다. LLM이 답하지 못하면 다른 모델로 넘어갑니다. <a href="../#p-pi">프로젝트 보기</a></p></div></article>
+   <article><h3>JuTTag 학습 데이터 만들기</h3><div><p>글 속 그림을 비전 모델과 글자 인식으로 읽어 문장으로 바꾸고, 대화형 학습 데이터로 다듬어 로컬 모델용 GGUF로 변환하는 과정을 자동화했습니다. <a href="../#p-jut">프로젝트 보기</a></p></div></article>
+   <article><h3>AGYCTL</h3><div><p>여러 AI 코딩 에이전트에 목소리로 일을 시키고 답을 차례로 듣는 위젯입니다. 소리의 주파수로 사람 목소리와 키보드 소리를 구분해, 사람이 말할 때만 낭독을 멈춥니다. <a href="../#p-agy">프로젝트 보기</a></p></div></article>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>빌려 쓴 모델과 남은 일</h2>
+  <p class="lead">바탕이 되는 모델은 모두 공개된 것입니다. 제가 한 일은 모델을 고르고, 고쳐 학습시키고, 서로 잇고, 결과를 재는 일입니다.</p>
+  <div class="cols">
+   <div><h3>빌려 쓴 모델</h3><ul><li>언어와 화면: Qwen3-VL-8B 변형판, DNA3.0-9B, EXAONE 3.5 2.4B</li><li>음성: Qwen3-TTS 0.6B, SenseVoice, Whisper</li><li>만화: ComicTextDetector, Manga-OCR, PaddleOCR, LaMa</li></ul></div>
+   <div><h3>아직 확인하지 못한 것</h3><ul><li>학습한 목소리를 사람이 듣고 고르는 평가</li><li>직접 학습한 언어 모델이 처음 보는 대화에서도 나은지</li><li>만화 도구가 세 쪽이 아닌 긴 작품에서도 버티는지</li></ul></div>
+  </div>
+  <dl class="tech">
+   <div><dt>학습</dt><dd>PyTorch, PEFT(LoRA, QLoRA), bitsandbytes</dd></div>
+   <div><dt>실행과 최적화</dt><dd>llama.cpp(GGUF), CUDA Graph, Transformers</dd></div>
+   <div><dt>서버와 연결</dt><dd>FastAPI, Node.js, MCP SDK</dd></div>
+   <div><dt>평가</dt><dd>학습에 쓰지 않은 표본의 손실, 글자 오류율, 지연 시간 분포, 단계별 실수 분석</dd></div>
+  </dl>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <p>팀 없이 혼자 진행한 작업입니다. 개발과 측정에는 AI 코딩 도구도 함께 썼습니다. 소스 코드는 비공개이며, 실제 음성은 싣지 않았습니다.</p>
+ <p><a href="../">← 전체 포트폴리오로 돌아가기</a><br><a href="https://github.com/MyProject-JS">GitHub 프로필</a></p>
+</div></footer>
+<script>
+const $=(q,p=document)=>p.querySelector(q),$$=(q,p=document)=>[...p.querySelectorAll(q)];
+/* 음성 100개: 마우스나 슬라이더로 하나씩 본다 */
+const D=[[2.04,1.44,41.32,62.97],[3.0,1.72,7.22,52.87],[2.78,1.97,14.98,43.8],[2.65,1.25,19.61,69.79],[2.68,1.81,18.7,49.81],[2.24,1.51,34.17,60.42],[2.36,1.52,29.96,59.85],[1.94,1.21,45.01,71.02],[2.3,1.57,32.28,58.3],[2.02,1.42,42.26,63.47],[1.47,0.89,61.86,82.67],[2.4,1.65,28.59,55.39],[2.4,1.16,28.62,72.81],[2.25,1.22,33.87,70.65],[1.8,1.1,50.11,75.08],[2.45,1.51,26.84,60.51],[2.16,1.09,37.02,75.54],[2.49,1.32,25.52,67.02],[2.71,1.72,17.52,52.84],[2.06,1.59,40.67,57.5],[2.04,1.43,41.27,63.23],[2.52,1.5,24.35,60.56],[2.14,1.32,37.75,67.06],[2.94,2.06,9.17,40.67],[1.74,1.15,52.17,73.3],[1.88,1.13,46.98,74.09],[2.05,1.22,41.18,70.73],[2.71,1.84,17.64,48.61],[2.09,1.14,39.73,73.66],[2.24,1.67,34.29,54.62],[2.46,1.36,26.59,65.57],[2.39,1.62,28.83,56.37],[2.09,1.7,39.52,53.52],[2.29,1.24,32.4,69.95],[1.8,1.15,50.07,73.13],[1.59,0.89,57.42,82.33],[2.46,1.36,26.59,65.57],[1.95,1.35,44.75,66.01],[2.09,1.5,39.77,60.88],[1.95,0.59,44.77,93.31],[2.89,1.23,11.17,70.23],[2.84,1.87,12.71,47.64],[1.72,1.22,52.95,70.67],[2.14,1.06,37.93,76.31],[1.98,1.09,43.4,75.52],[2.5,1.96,24.87,44.12],[2.67,1.76,18.99,51.34],[1.58,1.31,57.9,67.58],[2.46,1.18,26.34,72.3],[2.11,1.17,38.9,72.32],[2.23,1.24,34.58,69.98],[2.42,1.66,27.88,54.99],[1.98,1.21,43.51,71.1],[1.65,0.92,55.48,81.6],[1.81,1.3,49.63,67.88],[2.69,2.06,18.34,40.87],[2.03,1.36,41.77,65.77],[2.41,1.5,28.37,60.88],[2.03,1.21,41.72,71.18],[1.89,1.2,46.84,71.37],[2.51,1.63,24.75,56.05],[1.94,1.28,44.87,68.49],[1.85,1.23,48.34,70.37],[2.32,1.52,31.32,59.95],[2.09,1.18,39.54,71.99],[2.26,1.34,33.47,66.55],[2.42,1.21,27.86,71.12],[2.4,1.53,28.7,59.59],[1.72,1.26,52.8,69.16],[1.54,0.77,59.4,86.78],[1.94,1.09,44.85,75.32],[2.62,1.66,20.64,54.83],[1.85,1.44,48.13,62.69],[1.79,1.13,50.22,74.1],[1.82,1.29,49.37,68.08],[2.2,1.61,35.88,56.67],[2.27,1.48,33.12,61.45],[2.07,1.2,40.32,71.37],[1.7,1.22,53.55,70.64],[1.78,1.11,50.61,74.67],[2.52,1.18,24.18,71.97],[2.33,0.89,31.17,82.66],[2.76,1.46,15.58,62.18],[2.17,0.96,36.61,80.1],[2.02,1.13,42.23,73.9],[1.96,1.03,44.33,77.34],[2.36,1.15,30.01,73.06],[2.05,1.32,41.0,67.19],[1.77,1.15,51.08,73.06],[1.94,1.11,45.07,74.59],[2.33,1.32,31.01,67.06],[2.3,1.55,32.08,59.08],[2.33,1.3,30.93,67.87],[1.81,1.12,49.59,74.4],[2.11,1.33,39.06,66.66],[2.08,1.62,40.18,56.31],[1.56,1.09,58.4,75.36],[1.97,1.3,43.87,67.76],[2.03,1.35,41.74,65.95],[1.55,0.93,58.94,80.99]],plot=$('#plot'),pick=$('#pick'),tags=$('#tags'),pos=$('#pos'),say=$('#say'),all=say.textContent;
+function show(i){const [b,a,yb,ya]=D[i],t=tags.children;for(const p of[pick,tags]){p.hidden=false;p.style.left=i+.5+'%'}
+ t[0].textContent=b.toFixed(2);t[1].textContent=a.toFixed(2);
+ const h=plot.clientHeight,at=v=>v/100*h+8+'px';t[0].style.top=at(yb);t[1].style.top=at(ya);
+ pos.value=i+1;pos.setAttribute('aria-valuetext',`${i+1}번째 음성, 학습 전 ${b.toFixed(2)}, 학습 후 ${a.toFixed(2)}`);
+ say.textContent=`${i+1}번째 음성: ${b.toFixed(2)} → ${a.toFixed(2)}`}
+const rest=()=>{if(document.activeElement!==pos){pick.hidden=tags.hidden=true;say.textContent=all}};
+const over=e=>{const r=plot.getBoundingClientRect();show(Math.max(0,Math.min(99,Math.floor((e.clientX-r.left)/r.width*100))))};
+plot.addEventListener('pointermove',over);plot.addEventListener('pointerdown',over);plot.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')rest()});
+pos.addEventListener('input',()=>show(pos.value-1));pos.addEventListener('focus',()=>show(pos.value-1));pos.addEventListener('blur',rest);
+/* 정답 위치 */
+const sh=$('#shift'),why=$('#why'),lossEl=$('#loss'),W={ok:[lossEl.textContent,why.textContent],bad:['10.71','소리 2까지 들은 모델에게 소리 3을 건너뛰고 소리 4를 맞히라고 시킨 셈입니다. 이미 학습된 모델인데도 토큰 3,072개 중 아무거나 찍을 때의 손실 8.03보다 나쁩니다. 모델이 아니라 정답의 위치가 틀렸다는 신호입니다.']};
+$$('button',sh).forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.set;sh.dataset.mode=m;[lossEl.textContent,why.textContent]=W[m];$$('button',sh).forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+/* 첫 소리: 가까운 칸의 시간과 문장 수 */
+$$('.strip').forEach(s=>{const v=JSON.parse(s.dataset.v),t=document.createElement('span');t.className='tip';t.hidden=true;s.append(t);
+ const h=$('svg',s).clientHeight,mv=e=>{const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*700-5,[ms,n]=v.reduce((a,b)=>Math.abs(b[0]-x)<Math.abs(a[0]-x)?b:a);t.hidden=Math.abs(ms-x)/700*r.width>16;t.textContent=`${ms}~${ms+9}ms, ${n}문장`;t.style.left=`clamp(70px,${(ms+5)/7}%,100% - 70px)`;t.style.top=h-n*5+'px'};
+ s.addEventListener('pointermove',mv);s.addEventListener('pointerdown',mv);s.addEventListener('pointerleave',()=>t.hidden=true)});
+/* 만화: 경계 옮기기와 언어 바꾸기 */
+const wipe=$('#wipe'),cut=$('input',wipe);cut.addEventListener('input',()=>wipe.style.setProperty('--p',cut.value+'%'));
+$$('#langs button').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.l;$('.dst',wipe).src=`../img/ai-comic-${l}-2.webp`;$('.src',wipe).src=`../img/ai-comic-${l}-1.webp`;
+ $$('#langs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.lines').forEach(t=>t.hidden=t.dataset.l!==l)}));
+</script>
+</body></html>

@@ -5,9 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>MyProject-JS | 엔지니어링 포트폴리오 (2020–2026)</title>
-<meta content="유니티·언리얼 멀티플레이 게임부터 크로스플랫폼 앱, 윈도우 저수준 도구, ESP32 임베디드 스마트홈, 산업용 LTE CCTV 관제 플랫폼까지 직접 만들고 연결한 개발 기록." name="description"/>
+<meta content="로컬 LLM과 음성 모델 학습부터 유니티·언리얼 멀티플레이 게임, 크로스플랫폼 앱, 윈도우 저수준 도구, ESP32 스마트홈, 산업용 LTE CCTV 관제까지 직접 만들고 연결한 개발 기록." name="description"/>
 <meta content="MyProject-JS | 엔지니어링 포트폴리오" property="og:title"/>
-<meta content="화면부터 하드웨어까지, 막힌 구간을 직접 뚫어 온 2020–2026 프로젝트 아카이브." property="og:description"/>
+<meta content="로컬 LLM과 게임, 앱, 하드웨어까지. 막힌 구간을 직접 뚫어 온 2020–2026 프로젝트 기록." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://myproject-js.github.io/portfolio/" property="og:url"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffcf1a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2314191c'/%3E%3C/svg%3E" rel="icon"/>
@@ -370,6 +370,23 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
  .plist td:first-child{grid-area:3/1}
  .plist td:nth-child(3){grid-area:3/2;text-align:right}
 }
+
+/* ===== v4: LLM·AI 페이지로 가는 띠 ===== */
+.ai-band{padding-block:clamp(48px,6vw,80px) 0}
+.ai-box{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px clamp(28px,4vw,60px);align-items:center;padding:clamp(24px,3.6vw,46px);background:var(--sign);border-radius:6px}
+.ai-box h2{font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.28}
+.ai-box p{margin:12px 0 22px;line-height:1.65}
+.ai-box .btn::after{content:"";position:absolute;inset:0;border-radius:6px}
+.ai-box:hover .btn{background:var(--white);color:var(--ink)}
+.ai-box .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ai-box figure{margin:0}
+.ai-box svg{display:block;width:100%;height:clamp(130px,16vw,190px);overflow:visible}
+.ai-box path{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ai-box path.d{stroke-width:6}
+.ai-box figcaption{text-wrap:balance;margin-top:14px;padding:0;border:0;background:none;font-size:.9rem;line-height:1.5;color:var(--ink)}
+.ai-go{margin-top:14px}
+.ai-go a{font-weight:800;text-decoration-color:var(--sign);text-decoration-thickness:4px;text-underline-offset:5px}
+@media(max-width:860px){.ai-box{grid-template-columns:minmax(0,1fr)}.ai-box path{stroke-width:1.5}.ai-box path.d{stroke-width:3.4}}
 </style>
 </head>
 <body>
@@ -377,7 +394,8 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <div class="wrap">
 <nav aria-label="주 메뉴">
 <a class="brand" href="https://github.com/MyProject-JS">MyProject-JS</a>
-<div>
+<div><a href="ai/">LLM·AI</a>
+
 <a href="#projects">프로젝트</a>
 <a href="#solving">문제 해결</a>
 <a href="#global">글로벌 협업</a>
@@ -389,9 +407,10 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <div class="hero-top">
 <h1>화면부터 하드웨어까지,<br/>막힌 구간을 직접 뚫습니다</h1>
 <div class="hero-side">
-<p>멀티플레이 게임에서 시작해 크로스플랫폼 앱, 로컬 LLM, ESP32 스마트홈, 산업용 LTE CCTV 관제까지 만들었습니다. 필요한 도구가 없으면 프로토콜과 펌웨어까지 직접 내려가 해결합니다.</p>
+<p>로컬 LLM과 음성 모델을 직접 학습시키고, 멀티플레이 게임과 크로스플랫폼 앱, ESP32 스마트홈, 산업용 LTE CCTV 관제까지 만들었습니다. 필요한 도구가 없으면 프로토콜과 펌웨어까지 직접 내려가 해결합니다.</p>
 <div class="hero-actions">
-<a class="btn btn-primary" href="#projects">프로젝트 보기</a>
+<a class="btn btn-primary" href="ai/">LLM·AI 작업 보기</a>
+<a class="btn btn-ghost" href="#projects">프로젝트 보기</a>
 <a class="btn btn-ghost" href="https://github.com/MyProject-JS">GitHub</a>
 </div>
 </div>
@@ -433,6 +452,16 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </div>
 </header>
 <main>
+<section class="ai-band" id="ai">
+<div class="wrap">
+<div class="ai-box">
+<div><h2>LLM을 내 PC에 올리고, 고치고, 잽니다</h2>
+<p>로컬 LLM 비서, 음성 모델 학습, LLM에 앱 연결, 만화 번역까지 AI 작업만 따로 깊게 정리했습니다.</p>
+<a class="btn btn-primary" href="ai/">LLM·AI 작업 보기</a></div>
+<figure><svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 100 100"><path d="M0.5 41.32V62.97M1.5 7.22V52.87M2.5 14.98V43.8M3.5 19.61V69.79M4.5 18.7V49.81M5.5 34.17V60.42M6.5 29.96V59.85M7.5 45.01V71.02M8.5 32.28V58.3M9.5 42.26V63.47M10.5 61.86V82.67M11.5 28.59V55.39M12.5 28.62V72.81M13.5 33.87V70.65M14.5 50.11V75.08M15.5 26.84V60.51M16.5 37.02V75.54M17.5 25.52V67.02M18.5 17.52V52.84M19.5 40.67V57.5M20.5 41.27V63.23M21.5 24.35V60.56M22.5 37.75V67.06M23.5 9.17V40.67M24.5 52.17V73.3M25.5 46.98V74.09M26.5 41.18V70.73M27.5 17.64V48.61M28.5 39.73V73.66M29.5 34.29V54.62M30.5 26.59V65.57M31.5 28.83V56.37M32.5 39.52V53.52M33.5 32.4V69.95M34.5 50.07V73.13M35.5 57.42V82.33M36.5 26.59V65.57M37.5 44.75V66.01M38.5 39.77V60.88M39.5 44.77V93.31M40.5 11.17V70.23M41.5 12.71V47.64M42.5 52.95V70.67M43.5 37.93V76.31M44.5 43.4V75.52M45.5 24.87V44.12M46.5 18.99V51.34M47.5 57.9V67.58M48.5 26.34V72.3M49.5 38.9V72.32M50.5 34.58V69.98M51.5 27.88V54.99M52.5 43.51V71.1M53.5 55.48V81.6M54.5 49.63V67.88M55.5 18.34V40.87M56.5 41.77V65.77M57.5 28.37V60.88M58.5 41.72V71.18M59.5 46.84V71.37M60.5 24.75V56.05M61.5 44.87V68.49M62.5 48.34V70.37M63.5 31.32V59.95M64.5 39.54V71.99M65.5 33.47V66.55M66.5 27.86V71.12M67.5 28.7V59.59M68.5 52.8V69.16M69.5 59.4V86.78M70.5 44.85V75.32M71.5 20.64V54.83M72.5 48.13V62.69M73.5 50.22V74.1M74.5 49.37V68.08M75.5 35.88V56.67M76.5 33.12V61.45M77.5 40.32V71.37M78.5 53.55V70.64M79.5 50.61V74.67M80.5 24.18V71.97M81.5 31.17V82.66M82.5 15.58V62.18M83.5 36.61V80.1M84.5 42.23V73.9M85.5 44.33V77.34M86.5 30.01V73.06M87.5 41.0V67.19M88.5 51.08V73.06M89.5 45.07V74.59M90.5 31.01V67.06M91.5 32.08V59.08M92.5 30.93V67.87M93.5 49.59V74.4M94.5 39.06V66.66M95.5 40.18V56.31M96.5 58.4V75.36M97.5 43.87V67.76M98.5 41.74V65.95M99.5 58.94V80.99"></path><path class="d" d="M0.5 62.97h.01M1.5 52.87h.01M2.5 43.8h.01M3.5 69.79h.01M4.5 49.81h.01M5.5 60.42h.01M6.5 59.85h.01M7.5 71.02h.01M8.5 58.3h.01M9.5 63.47h.01M10.5 82.67h.01M11.5 55.39h.01M12.5 72.81h.01M13.5 70.65h.01M14.5 75.08h.01M15.5 60.51h.01M16.5 75.54h.01M17.5 67.02h.01M18.5 52.84h.01M19.5 57.5h.01M20.5 63.23h.01M21.5 60.56h.01M22.5 67.06h.01M23.5 40.67h.01M24.5 73.3h.01M25.5 74.09h.01M26.5 70.73h.01M27.5 48.61h.01M28.5 73.66h.01M29.5 54.62h.01M30.5 65.57h.01M31.5 56.37h.01M32.5 53.52h.01M33.5 69.95h.01M34.5 73.13h.01M35.5 82.33h.01M36.5 65.57h.01M37.5 66.01h.01M38.5 60.88h.01M39.5 93.31h.01M40.5 70.23h.01M41.5 47.64h.01M42.5 70.67h.01M43.5 76.31h.01M44.5 75.52h.01M45.5 44.12h.01M46.5 51.34h.01M47.5 67.58h.01M48.5 72.3h.01M49.5 72.32h.01M50.5 69.98h.01M51.5 54.99h.01M52.5 71.1h.01M53.5 81.6h.01M54.5 67.88h.01M55.5 40.87h.01M56.5 65.77h.01M57.5 60.88h.01M58.5 71.18h.01M59.5 71.37h.01M60.5 56.05h.01M61.5 68.49h.01M62.5 70.37h.01M63.5 59.95h.01M64.5 71.99h.01M65.5 66.55h.01M66.5 71.12h.01M67.5 59.59h.01M68.5 69.16h.01M69.5 86.78h.01M70.5 75.32h.01M71.5 54.83h.01M72.5 62.69h.01M73.5 74.1h.01M74.5 68.08h.01M75.5 56.67h.01M76.5 61.45h.01M77.5 71.37h.01M78.5 70.64h.01M79.5 74.67h.01M80.5 71.97h.01M81.5 82.66h.01M82.5 62.18h.01M83.5 80.1h.01M84.5 73.9h.01M85.5 77.34h.01M86.5 73.06h.01M87.5 67.19h.01M88.5 73.06h.01M89.5 74.59h.01M90.5 67.06h.01M91.5 59.08h.01M92.5 67.87h.01M93.5 74.4h.01M94.5 66.66h.01M95.5 56.31h.01M96.5 75.36h.01M97.5 67.76h.01M98.5 65.95h.01M99.5 80.99h.01"></path></svg><figcaption>처음 듣는 음성 100개의 손실. 위가 학습 전, 점이 학습 후</figcaption></figure>
+</div>
+</div>
+</section>
 <section id="projects">
 <div class="wrap">
 <h2>지금까지 만든 프로젝트</h2>
@@ -440,8 +469,9 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <div class="filter-bar">
 <div aria-label="분야별 프로젝트 필터" class="filters" role="group">
 <button aria-pressed="true" data-filter="all" type="button">전체 보기 (17)</button>
+<button aria-pressed="false" data-filter="ai" type="button">LLM · AI (6)</button>
 <button aria-pressed="false" data-filter="iot" type="button">IoT · 임베디드 (2)</button>
-<button aria-pressed="false" data-filter="app" type="button">앱 · 플랫폼 · AI (6)</button>
+<button aria-pressed="false" data-filter="app" type="button">앱 · 플랫폼 (4)</button>
 <button aria-pressed="false" data-filter="game" type="button">게임 · 엔진 · 모듈 (9)</button>
 </div>
 <span aria-live="polite" class="filter-count" id="filter-status">전체 17개 프로젝트 표시 중</span>
@@ -495,12 +525,13 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <span>Unity 6 (URP)</span><span>C#</span><span>Netcode for GameObjects</span><span>Steamworks.NET</span><span>HLSL Shader</span><span>KR/EN/JA/ZH SDF</span>
 </div>
 </article>
-<article class="p-card flagship" data-cat="app" id="p-llm">
+<article class="p-card flagship" data-cat="ai" id="p-llm">
 <div class="flag-grid">
 <div>
 <div class="p-meta"><span>2026.09 – 2026.10 · 1인 연구·개발</span></div>
 <h3>사나리 <span class="sub">그래픽카드 한 장에서 돌아가는 로컬 LLM 비서</span></h3>
 <p class="p-desc">클라우드 API 없이 RTX 4070(12GB) 한 장으로 화면을 읽고, 대화를 기억하고, 목소리로 답하는 AI 비서입니다. 모델 비교와 파인튜닝, 음성 가속, 답변을 고치는 도구까지 혼자 연구하고 만들었습니다. 24초 걸리던 응답을 0.8~1.3초로 줄였습니다.</p>
+<p class="ai-go"><a href="ai/">측정 과정과 결과 자세히 보기</a></p>
 <div class="vis-stack vis-test">
 <figure><img alt="왼쪽에 ZeroDivisionError 코드 오류, 오른쪽에 체력 17/2500인 게임 상태창이 있는 시험 화면" height="213" loading="lazy" src="img/sanari-screen.jpg" width="748"/><figcaption>모델에게 보여 준 1920×1080 시험 화면 일부</figcaption></figure>
 <figure><img alt="코드 오류 이름과 남은 체력 17을 정확히 읽고 반말로 답한 사나리의 대답" height="165" loading="lazy" src="img/sanari-answer.jpg" width="663"/><figcaption>사나리의 대답. 화면을 읽고 답하기까지 1.45초</figcaption></figure>
@@ -513,7 +544,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <ul class="p-points">
 <li><strong>9B 모델을 내 PC에서 파인튜닝</strong> 한국어 모델 DNA3.0-9B를 4비트 QLoRA로 줄여 12GB 안에서 대화 7,275개를 5시간 동안 학습시켰습니다. 학습 결과를 본체에 합치고 GGUF로 변환해 llama.cpp에서 돌렸습니다.</li>
 <li><strong>재학습 없이 말투 교정</strong> 스튜디오에서 고친 답을 저장하면 비슷한 질문이 올 때 프롬프트에 넣어 다음 대화부터 반영합니다. 쌓인 교정은 다음 파인튜닝 데이터로 씁니다.</li>
-<li><strong>음성 합성 약 8배 가속</strong> 음성 모델의 103개 레이어를 CUDA Graph 하나로 묶어 한 문장 합성을 약 8.9초에서 0.8~1.3초로 줄였습니다. 메모리도 954MB 아껴 언어 모델과 함께 올렸습니다. 이후 버전은 6GB 노트북에서도 첫 소리가 0.3초에 나옵니다(기다림 없던 문장 117개의 중앙값).</li>
+<li><strong>첫 소리까지 0.2초</strong> 음성 모델의 103개 층을 CUDA Graph 하나로 묶고 첫 조각을 절반으로 줄였습니다. 6GB 노트북에서 기다림 없던 54문장의 첫 소리 중앙값은 205ms입니다. 12GB PC에서는 메모리 954MB를 아껴 언어 모델과 함께 올렸습니다.</li>
 <li><strong>음성 LLM의 학습 오류 추적</strong> Qwen3-TTS LoRA에서 기계음이 나던 원인이 코드북 입력과 정답 위치의 어긋남임을 찾았습니다. 정렬을 바로잡자 기본 모델의 손실이 10.71에서 2.17로 내려갔고, 학습 뒤에는 처음 듣는 음성 100개에서 1.34까지 줄었습니다.</li>
 </ul>
 <table class="models" role="table">
@@ -568,7 +599,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <span>Node.js / TypeScript</span><span>MediaMTX</span><span>GB28181</span><span>ONVIF / RTSP</span><span>WebRTC (WHEP)</span><span>SQLite</span><span>PWA &amp; Android</span><span>Docker · GCP</span>
 </div>
 </article>
-<article class="p-card flagship" data-cat="app" id="p-lq">
+<article class="p-card flagship" data-cat="app ai" id="p-lq">
 
 <div class="flag-grid">
 <div><div class="p-meta">
@@ -610,7 +641,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <span>JavaScript (ES Modules)</span><span>Electron · C# WebView2</span><span>Capacitor (Android)</span><span>Google Calendar &amp; Drive API</span><span>OAuth 2.0 PKCE</span><span>MCP</span>
 </div>
 </article>
-<article class="p-card flagship" data-cat="iot" id="p-pi">
+<article class="p-card flagship" data-cat="iot ai" id="p-pi">
 
 <div class="flag-grid">
 <div><div class="p-meta">
@@ -864,7 +895,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <span>Unity (C#)</span><span>Oculus Integration</span><span>VR 손 상호작용</span>
 </div>
 </article>
-<article class="p-card wide-card" data-cat="app" id="p-voice">
+<article class="p-card wide-card" data-cat="ai" id="p-voice">
 <div class="split">
 <div class="vis-stack">
 <figure><img alt="문제 종류 세 가지를 골라 13개 중 3개 문장만 남긴 화면. 왼쪽에는 소리 파형과 고칠 문장, 오른쪽에는 문장마다 이상한 이유가 적힌 목록이 있다" height="800" loading="lazy" src="img/voice-inspect.jpg" width="1472"/><figcaption>이상한 문장만 모아 듣고 고치는 화면 (예시 음성)</figcaption></figure>
@@ -890,7 +921,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <span>Python</span><span>Whisper</span><span>PyTorch</span><span>librosa</span><span>Gradio</span>
 </div>
 </article>
-<article class="p-card" data-cat="game" id="p-jut">
+<article class="p-card" data-cat="game ai" id="p-jut">
 <div>
 <div class="p-meta">
 <span class="badge b-game">시뮬레이션 게임 · 로컬 LLM 파이프라인</span>
@@ -936,7 +967,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <span>C# (.NET)</span><span>Win32 API / UIPI</span><span>TCP · UDP Low-Latency</span><span>125 FPS Overlay</span><span>Supervisor Process</span>
 </div>
 </article>
-<article class="p-card" data-cat="app" id="p-agy">
+<article class="p-card" data-cat="app ai" id="p-agy">
 <div>
 <div class="p-meta">
 <span class="badge b-app">AI 생산성 · 오디오 DSP</span>
@@ -1001,6 +1032,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <tr role="row"><td role="cell">2026.10</td><th role="rowheader" scope="row"><a href="#p-voice">음성 데이터 검수 도구</a></th><td role="cell">1인</td><td role="cell">녹음 자르기, 받아쓰기, 문장 검수</td><td role="cell">기록 없음</td></tr>
 <tr role="row"><td role="cell">2024.06 – 2026.10</td><th role="rowheader" scope="row"><a href="#p-mod">대화 모듈</a></th><td role="cell">1인</td><td role="cell">메모장 대본 변환, 노드 편집기</td><td class="num" role="cell">51</td></tr>
 <tr role="row"><td role="cell">2024.07 – 2026.10</td><th role="rowheader" scope="row"><a href="#p-mod">인벤토리 모듈</a></th><td role="cell">1인</td><td role="cell">같은 데이터를 네 가지 화면으로 표시</td><td class="num" role="cell">25</td></tr>
+<tr role="row"><td role="cell">2026.10 – 11</td><th role="rowheader" scope="row"><a href="ai/#comic">만화 번역 도구</a></th><td role="cell">1인</td><td role="cell">글자 인식, LLM 번역, 한글 넣기</td><td role="cell">기록 없음</td></tr>
 <tr role="row"><td role="cell">2026.09 – 10</td><th role="rowheader" scope="row"><a href="#p-llm">사나리</a></th><td role="cell">1인</td><td role="cell">로컬 LLM 비서, 파인튜닝, 음성 가속</td><td role="cell">비공개</td></tr>
 <tr role="row"><td role="cell">2026.05 – 07</td><th role="rowheader" scope="row"><a href="#p-bivela">Bivela</a></th><td role="cell">팀</td><td role="cell">이야기 편집기, 서버, 웹과 앱 화면 대부분</td><td role="cell">비공개</td></tr>
 <tr role="row"><td role="cell">2026.01 – 05</td><th role="rowheader" scope="row"><a href="#p-mod">Project-JYS</a></th><td role="cell">2인</td><td role="cell">모듈 8개 결합, 대사 편집 도구</td><td class="num" role="cell">22/29</td></tr>
@@ -1137,6 +1169,10 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <p class="lead">문제를 해결하기 위해 실제로 작성하고 배포·운용해 본 기술들입니다.</p>
 <dl class="stack-dl">
 <div>
+<dt>LLM · 음성 AI</dt>
+<dd>PyTorch, LoRA · QLoRA 파인튜닝, Qwen3-VL, Qwen3-TTS, CUDA Graph, llama.cpp(GGUF), VLM·OCR 데이터셋 파이프라인, GPT-SoVITS, MCP 서버</dd>
+</div>
+<div>
 <dt>임베디드 · IoT</dt>
 <dd>ESP32 / ESP8266 (C/C++, FreeRTOS, ESP-NOW, NimBLE BLE HID, 38kHz IR, 커스텀 파티션 Web-OTA), Raspberry Pi</dd>
 </div>
@@ -1145,8 +1181,8 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <dd>GB28181(SIP/RTP), ONVIF, RTSP, MediaMTX WebRTC(WHEP), 내장 DHCP 출고 프로비저닝, 펌웨어 정적·실기 검수</dd>
 </div>
 <div>
-<dt>서버 · 인프라 · AI</dt>
-<dd>Node.js, TypeScript, NestJS(TypeORM), Python(FastAPI), SQLite, RustFS(S3), Docker, Caddy, Google Cloud, Tailscale VPN, PyTorch, QLoRA 파인튜닝, Qwen3-VL, Qwen3-TTS, CUDA Graph, llama.cpp(GGUF), VLM·OCR 데이터셋 파이프라인, GPT-SoVITS, MCP 서버</dd>
+<dt>서버 · 인프라</dt>
+<dd>Node.js, TypeScript, NestJS(TypeORM), Python(FastAPI), SQLite, RustFS(S3), Docker, Caddy, Google Cloud, Tailscale VPN</dd>
 </div>
 <div>
 <dt>앱 · 데스크톱 · 웹</dt>
@@ -1168,7 +1204,8 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <footer>
 <div class="wrap">
 <p>업무용 저장소와 미출시 팀 게임 저장소는 비공개로 관리하고 있으며, 이 페이지에는 회사 대외비·접속 정보·거래처 실명을 싣지 않았습니다. 공개된 앱과 샘플 저장소는 아래 링크에서 바로 확인하실 수 있습니다.</p>
-<div class="f-links">
+<div class="f-links"><a href="ai/">LLM·AI 작업 상세 →</a>
+
 <a href="lte-cctv/">LTE CCTV 관제 플랫폼 상세 케이스 스터디 →</a>
 <a href="https://myproject-js.github.io/">LifeQuest 공식 홈페이지 (PC · Android) ↗</a>
 <a href="https://github.com/MyProject-JS">GitHub · github.com/MyProject-JS ↗</a>
@@ -1177,11 +1214,11 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </footer>
 <dialog aria-label="화면 크게 보기" id="zoom"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"/><p></p><button type="button">닫기</button></dialog>
 <script>
-const btns=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('.p-card[data-cat]'),statusEl=document.getElementById('filter-status'),names={all:'전체',iot:'IoT · 임베디드',app:'앱 · 플랫폼 · AI',game:'게임 · 엔진 · 모듈'};
+const btns=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('.p-card[data-cat]'),statusEl=document.getElementById('filter-status'),names={all:'전체',iot:'IoT · 임베디드',ai:'LLM · AI',app:'앱 · 플랫폼',game:'게임 · 엔진 · 모듈'};
 btns.forEach(btn=>btn.addEventListener('click',()=>{
  const f=btn.dataset.filter;
  let shown=0;
- cards.forEach(c=>{const ok=f==='all'||c.dataset.cat===f;c.hidden=!ok;if(ok)shown++});
+ cards.forEach(c=>{const ok=f==='all'||c.dataset.cat.split(' ').includes(f);c.hidden=!ok;if(ok)shown++});
  btns.forEach(b=>b.setAttribute('aria-pressed',b===btn));
  statusEl.textContent=`${names[f]} ${shown}개 프로젝트 표시 중`;
 }));
