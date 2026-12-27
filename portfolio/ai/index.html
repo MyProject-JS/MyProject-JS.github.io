@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM·AI 작업 | MyProject-JS 포트폴리오</title>
-<meta name="description" content="로컬 LLM과 음성 모델을 그래픽카드 한 장에 올리고, LoRA로 학습시키고, 처음 듣는 음성으로 나아졌는지 잰 기록.">
+<meta name="description" content="로컬 LLM과 음성 모델을 그래픽카드 한 장에 올리고, LoRA로 학습시키고, 처음 듣는 음성으로 나아졌는지 잰 기록. 한국어 문장을 LLM이 읽고 그린 게임 그림까지.">
 <meta property="og:title" content="LLM·AI 작업 | MyProject-JS 포트폴리오">
-<meta property="og:description" content="LLM을 내 PC에 올리고, 고치고, 잽니다. 로컬 LLM 비서, 음성 모델 LoRA, MCP, 만화 번역.">
+<meta property="og:description" content="LLM을 내 PC에 올리고, 고치고, 잽니다. 로컬 LLM 비서, 음성 모델 LoRA, MCP, 만화 번역, 게임 그림 생성.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myproject-js.github.io/portfolio/ai/">
 <meta property="og:image" content="https://myproject-js.github.io/portfolio/img/ai-og.jpg">
@@ -211,6 +211,29 @@ pre i{font:400 .96rem/1.75 "Pretendard Variable",Pretendard,sans-serif;color:#b9
 .shout img{border:3px solid var(--ink)}
 .half.flip{grid-template-columns:7fr 5fr}
 
+/* 그림 생성 */
+.said{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px;margin-top:40px}
+.said img{display:block;width:100%;height:auto;background:#0b0f12;border-radius:4px}
+.said p{margin-top:10px;font-size:.98rem;line-height:1.6;font-weight:600}
+.said .miss{margin-top:4px;font-weight:400;font-size:.95rem;color:#b9c4c6}
+.said .miss b{color:var(--sign)}
+.said .no img{outline:2px dashed #6b777c;outline-offset:-2px}
+.score svg{display:block;width:100%;height:auto}
+.score path{fill:none;stroke-width:1.2}.score .y{fill:var(--sign);stroke:var(--sign)}.score .n{stroke:#b9c4c6;stroke-dasharray:1.6 1.2}
+.rug{margin-top:26px}
+.rug svg{display:block;width:100%;height:84px;overflow:visible}
+.rug path{fill:none;stroke:#dfe5e4;stroke-width:3;vector-effect:non-scaling-stroke}.rug .w{stroke:var(--sign)}
+.rug .hours{position:relative;height:1.9em;margin-top:6px;border-top:1px solid #56636a;font-size:.88rem;color:#b9c4c6}
+.hours span{position:absolute;padding-left:6px;border-left:1px solid #56636a;line-height:1.9}
+.day .key{margin-top:10px}.day .key i{width:4px;height:18px;border-radius:0;background:#dfe5e4}.day .key .w{background:var(--sign)}
+.moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px;margin-top:34px}
+.moments img{display:block;width:100%;height:auto;border-radius:4px}
+.moments p{margin-top:10px;font-size:.96rem;line-height:1.6;color:#b9c4c6}
+.moments b{display:block;font:400 1.35rem/1.4 "Gasoek One",Pretendard,sans-serif;color:var(--white)}
+.over{position:relative;padding-top:34px}
+/* 밝은 막대 위에서도 보이게 흰색과 먹색을 번갈아 쓴다 */
+.over .lim{position:absolute;inset:0 auto 0 75%;width:2px;background:repeating-linear-gradient(var(--white) 0 6px,var(--ink) 6px 11px);z-index:1;pointer-events:none;font-size:.92rem;font-weight:700;color:var(--white)!important;white-space:nowrap;line-height:1.2;text-indent:-9.2em}
+
 .more{margin-top:34px;border-top:3px solid var(--ink)}
 .more article{display:grid;grid-template-columns:4fr 8fr;gap:6px 40px;padding-block:24px;border-bottom:1px solid var(--line)}
 .more p+p{margin-top:8px}
@@ -232,10 +255,18 @@ footer a{font-weight:700}
  .chain li:last-child{border-left-color:transparent;padding-bottom:0}
  .chain li::before{top:6px;left:-9px}
 }
+/* 글꼴이 바뀌어도 메뉴 줄 수가 그대로라 아래 내용이 밀리지 않는다 */
+@media(max-width:520px){nav div{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;width:100%}nav div a{white-space:nowrap}.top p{min-height:5lh}}
+@media(max-width:380px){h1{font-size:1.86rem}}
+@media(max-width:400px){.wave figcaption strong{font-size:1.12rem}.key{gap:2px 14px;font-size:.9rem}}
 @media(max-width:760px){
  .top,.wave figcaption,.works li,.pair,.half,.half.flip,.cases article,.shift,.rules,.comic,.more article,.cols{grid-template-columns:minmax(0,1fr)}
  .works li{padding-block:18px}
  .strip path{stroke-width:3.6}
+ .said,.moments{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ .said p{font-size:.93rem}
+ .rug svg{height:64px}.rug path{stroke-width:1.1}
+ .hours span:nth-child(even){display:none}
  .row small{padding-bottom:0}
  .stem{stroke-width:1.6}.da{stroke-width:4}.db{stroke-width:4.4}.plot .db2{stroke-width:1.8}
  .row{grid-template-columns:minmax(0,1fr)}
@@ -259,10 +290,10 @@ footer a{font-weight:700}
 <body>
 <header>
  <div class="wrap">
-  <nav aria-label="주 메뉴"><a href="../">← 전체 포트폴리오</a><div><a href="#sanari">로컬 LLM 비서</a><a href="#voice">목소리 학습</a><a href="#mcp">LLM에 앱 연결</a><a href="#comic">만화 번역</a></div></nav>
+  <nav aria-label="주 메뉴"><a href="../">← 전체 포트폴리오</a><div><a href="#sanari">로컬 LLM 비서</a><a href="#voice">목소리 학습</a><a href="#mcp">LLM에 앱 연결</a><a href="#comic">만화 번역</a><a href="#image">그림 생성</a></div></nav>
   <div class="top">
    <h1>LLM을 내 PC에 올리고,<br>고치고, 잽니다</h1>
-   <p>로컬 LLM과 음성 모델을 직접 다룬 작업을 모았습니다. 두 모델을 12GB 그래픽카드 한 장에 함께 올리고, 기계음이 나는 원인을 학습 코드에서 찾아 고치고, 처음 듣는 음성으로 결과를 확인했습니다.</p>
+   <p>로컬 LLM과 음성 모델, 그림 모델을 직접 다룬 작업을 모았습니다. 두 모델을 12GB 그래픽카드 한 장에 올리고, 기계음의 원인을 학습 코드에서 찾아 고치고, 결과는 하나씩 세어 확인했습니다.</p>
   </div>
   <figure class="wave" id="wave">
    <figcaption>
@@ -297,6 +328,7 @@ footer a{font-weight:700}
    <li><a href="#latency">실시간 음성 속도</a><p>층 103개를 CUDA Graph 하나로 묶고, 첫 조각을 절반으로 줄였습니다.</p><p>6GB 노트북에서 첫 소리까지 중앙값 205ms</p></li>
    <li><a href="#mcp">LLM에 앱 연결 (MCP)</a><p>직접 만든 할 일 앱을 LLM이 읽고 쓰게 하면서, 할 수 있는 일을 먼저 줄였습니다.</p><p>지우기와 고치기는 도구 자체가 없음</p></li>
    <li><a href="#comic">만화 번역 도구</a><p>글자 인식, LLM 번역, 그림 복원을 한 흐름으로 이었습니다.</p><p>인터넷 없이 한 쪽에 12~14초</p></li>
+   <li><a href="#image">게임 그림 생성</a><p>게임 데이터의 한국어 설명을 LLM이 읽게 해, 물건과 방을 노트북에서 그렸습니다.</p><p>하루에 152장, 채점한 81장 중 72장이 문장과 일치</p></li>
   </ul>
  </div>
 </section>
@@ -486,6 +518,54 @@ logits[0, P-1 : P+T]</code></pre>
  </div>
 </section>
 
+<section class="dark" id="image">
+ <div class="wrap">
+  <h2>한국어 문장을 LLM이 읽고, 그림이 됩니다</h2>
+  <p class="lead">그림 모델 Qwen-Image 2.1은 글을 읽는 자리에 LLM인 Qwen3-VL 8B를 씁니다. 그래서 직접 만든 공포 게임의 데이터에 적어 둔 한국어 설명을 번역하지 않고 그대로 넣었습니다. 영어로는 화풍만 적었습니다. 아래는 실제로 넣은 문장과 나온 그림입니다.</p>
+  <ul class="said">
+   <li><img src="../img/ai-say-jar.webp" width="360" height="360" loading="lazy" alt="초록 불꽃이 타는 마개 달린 유리병"><p>“영혼을 가두는 유리병, 초록빛 도깨비불이 갇혀있는 밀폐 병”</p></li>
+   <li><img src="../img/ai-say-radio.webp" width="360" height="360" loading="lazy" alt="손잡이가 달린 낡은 라디오"><p>“속삭이는 진공관 라디오, 외계 차원의 속삭임을 내보내는 낡은 라디오”</p></li>
+   <li><img src="../img/ai-say-camera.webp" width="360" height="360" loading="lazy" alt="렌즈가 큰 낡은 카메라"><p>“영혼을 찍는 즉석카메라, 사진이 찍히면 영혼의 일부가 인화지에 갇히는 카메라”</p></li>
+   <li><img src="../img/ai-say-hole.webp" width="360" height="360" loading="lazy" alt="탁자 위에서 도는 검은 소용돌이"><p>“차원의 검은 소용돌이, 탁자 위에 고정된 소형 블랙홀”</p></li>
+   <li class="no"><img src="../img/ai-say-board.webp" width="360" height="360" loading="lazy" alt="초록 눈을 한 마른 해골 얼굴"><p>“오일러의 저주 방정식 칠판, 인간의 뇌로 풀면 뇌세포가 타버리는 비유클리드 방정식”</p><p class="miss"><b>빗나감</b> 칠판 대신 얼굴이 나왔습니다.</p></li>
+   <li class="no"><img src="../img/ai-say-box.webp" width="360" height="360" loading="lazy" alt="기둥과 난간이 있는 뾰족지붕 누각"><p>“꿈을 삼킨 태엽 오르골, 이루지 못한 청년의 꿈을 비웃는 기괴한 멜로디”</p><p class="miss"><b>빗나감</b> 오르골 대신 누각이 나왔습니다.</p></li>
+   <li class="no"><img src="../img/ai-say-ash.webp" width="360" height="360" loading="lazy" alt="피우다 만 담배가 놓인 재떨이"><p>“절망의 연기가 피어나는 재떨이, 불붙은 담배가 없어도 매캐한 연기를 뿜는 재떨이”</p><p class="miss"><b>조건을 놓침</b> 없다고 한 담배를 그렸습니다.</p></li>
+   <li class="no"><img src="../img/ai-say-ball.webp" width="360" height="360" loading="lazy" alt="낡은 축구공"><p>“붉은 실로 꿰맨 가죽 공, (줄임) 축구공 크기의 공”</p><p class="miss"><b>조건을 놓침</b> 크기만 말했는데 축구공이 됐습니다.</p></li>
+  </ul>
+  <div class="half">
+   <figure class="score"><svg viewBox="0 0 270 75" role="img" aria-label="81장 가운데 72장이 문장과 맞고 9장이 빗나갔다"><path class="y" d="M1.5 1.5h11.5v11.5h-11.5zM16.5 1.5h11.5v11.5h-11.5zM31.5 1.5h11.5v11.5h-11.5zM46.5 1.5h11.5v11.5h-11.5zM61.5 1.5h11.5v11.5h-11.5zM76.5 1.5h11.5v11.5h-11.5zM91.5 1.5h11.5v11.5h-11.5zM106.5 1.5h11.5v11.5h-11.5zM121.5 1.5h11.5v11.5h-11.5zM136.5 1.5h11.5v11.5h-11.5zM151.5 1.5h11.5v11.5h-11.5zM166.5 1.5h11.5v11.5h-11.5zM181.5 1.5h11.5v11.5h-11.5zM196.5 1.5h11.5v11.5h-11.5zM211.5 1.5h11.5v11.5h-11.5zM226.5 1.5h11.5v11.5h-11.5zM241.5 1.5h11.5v11.5h-11.5zM1.5 16.5h11.5v11.5h-11.5zM16.5 16.5h11.5v11.5h-11.5zM31.5 16.5h11.5v11.5h-11.5zM46.5 16.5h11.5v11.5h-11.5zM61.5 16.5h11.5v11.5h-11.5zM76.5 16.5h11.5v11.5h-11.5zM91.5 16.5h11.5v11.5h-11.5zM121.5 16.5h11.5v11.5h-11.5zM136.5 16.5h11.5v11.5h-11.5zM166.5 16.5h11.5v11.5h-11.5zM181.5 16.5h11.5v11.5h-11.5zM211.5 16.5h11.5v11.5h-11.5zM226.5 16.5h11.5v11.5h-11.5zM241.5 16.5h11.5v11.5h-11.5zM1.5 31.5h11.5v11.5h-11.5zM16.5 31.5h11.5v11.5h-11.5zM46.5 31.5h11.5v11.5h-11.5zM61.5 31.5h11.5v11.5h-11.5zM76.5 31.5h11.5v11.5h-11.5zM91.5 31.5h11.5v11.5h-11.5zM106.5 31.5h11.5v11.5h-11.5zM121.5 31.5h11.5v11.5h-11.5zM136.5 31.5h11.5v11.5h-11.5zM151.5 31.5h11.5v11.5h-11.5zM166.5 31.5h11.5v11.5h-11.5zM181.5 31.5h11.5v11.5h-11.5zM196.5 31.5h11.5v11.5h-11.5zM211.5 31.5h11.5v11.5h-11.5zM226.5 31.5h11.5v11.5h-11.5zM241.5 31.5h11.5v11.5h-11.5zM256.5 31.5h11.5v11.5h-11.5zM1.5 46.5h11.5v11.5h-11.5zM16.5 46.5h11.5v11.5h-11.5zM61.5 46.5h11.5v11.5h-11.5zM76.5 46.5h11.5v11.5h-11.5zM106.5 46.5h11.5v11.5h-11.5zM121.5 46.5h11.5v11.5h-11.5zM136.5 46.5h11.5v11.5h-11.5zM151.5 46.5h11.5v11.5h-11.5zM166.5 46.5h11.5v11.5h-11.5zM181.5 46.5h11.5v11.5h-11.5zM196.5 46.5h11.5v11.5h-11.5zM211.5 46.5h11.5v11.5h-11.5zM226.5 46.5h11.5v11.5h-11.5zM241.5 46.5h11.5v11.5h-11.5zM256.5 46.5h11.5v11.5h-11.5zM1.5 61.5h11.5v11.5h-11.5zM16.5 61.5h11.5v11.5h-11.5zM31.5 61.5h11.5v11.5h-11.5zM46.5 61.5h11.5v11.5h-11.5zM61.5 61.5h11.5v11.5h-11.5zM76.5 61.5h11.5v11.5h-11.5zM91.5 61.5h11.5v11.5h-11.5zM106.5 61.5h11.5v11.5h-11.5zM121.5 61.5h11.5v11.5h-11.5z"/><path class="n" d="M256.5 1.5h11.5v11.5h-11.5zM106.5 16.5h11.5v11.5h-11.5zM151.5 16.5h11.5v11.5h-11.5zM196.5 16.5h11.5v11.5h-11.5zM256.5 16.5h11.5v11.5h-11.5zM31.5 31.5h11.5v11.5h-11.5zM31.5 46.5h11.5v11.5h-11.5zM46.5 46.5h11.5v11.5h-11.5zM91.5 46.5h11.5v11.5h-11.5z"/></svg><figcaption>네모 하나가 그림 하나입니다. 그린 순서대로 놓았고, 빈 네모가 빗나간 그림입니다.</figcaption></figure>
+   <div><h3>81장을 하나씩 보고 채점했습니다</h3><p>문장이 이름 붙인 물건이 그림에 있으면 맞은 것으로 쳤습니다. 한국어 문장으로 그린 81장 가운데 72장이 맞았습니다. 빗나간 9장 중 넷은 칠판, 연습장, 일기, 해부도 자리에 해골이나 얼굴이 나왔습니다.</p>
+   <p>낱말은 알아들어도 조건은 놓칠 때가 있었습니다. 담배가 없는 재떨이에 담배를 그렸고, 뒤집힌 십자가는 똑바로 세웠습니다.</p></div>
+  </div>
+  <div class="block day">
+   <h3>하루에 152장을 그렸습니다</h3>
+   <p>파일에 남은 시각을 그대로 늘어놓았습니다. 세로선 하나가 그림 하나입니다. 열에 여덟은 2분 13초에서 2분 48초 사이에 나왔습니다.</p>
+   <div class="rug"><svg viewBox="0 0 1000 10" preserveAspectRatio="none" role="img" aria-label="2026년 11월 11일 13:15부터 21:57까지 그린 그림 152장. 먼저 사실적인 화풍으로 64장, 이어서 수채화풍으로 88장"><path d="M28.1 0V10M48.6 0V10M52.7 0V10M56.6 0V10M60.6 0V10M64.5 0V10M104.2 0V10M109.4 0V10M114.4 0V10M119.5 0V10M124.5 0V10M129.6 0V10M134.8 0V10M139.9 0V10M145.1 0V10M150.1 0V10M155.1 0V10M159.8 0V10M164.7 0V10M169.6 0V10M174.5 0V10M179.4 0V10M184.6 0V10M189.7 0V10M193.8 0V10M197.9 0V10M214.6 0V10M218.8 0V10M222.6 0V10M226.9 0V10M231.1 0V10M235.2 0V10M239.4 0V10M243.5 0V10M247.6 0V10M251.5 0V10M255.7 0V10M260.1 0V10M264.5 0V10M268.8 0V10M273.2 0V10M277.8 0V10M282.6 0V10M287.1 0V10M291.9 0V10M298.2 0V10M302.8 0V10M307.0 0V10M311.5 0V10M315.8 0V10M320.3 0V10M324.7 0V10M329.1 0V10M333.1 0V10M337.3 0V10M341.6 0V10M345.7 0V10M349.8 0V10M354.0 0V10M358.1 0V10M362.1 0V10M366.2 0V10M370.3 0V10M374.4 0V10"/><path class="w" d="M380.0 0V10M390.1 0V10M397.3 0V10M402.4 0V10M409.5 0V10M414.4 0V10M419.3 0V10M424.2 0V10M428.6 0V10M433.1 0V10M437.2 0V10M442.0 0V10M446.6 0V10M452.6 0V10M457.8 0V10M462.6 0V10M467.4 0V10M603.7 0V10M608.8 0V10M613.3 0V10M618.2 0V10M632.8 0V10M640.2 0V10M661.5 0V10M669.7 0V10M674.6 0V10M679.1 0V10M683.8 0V10M688.7 0V10M693.4 0V10M698.2 0V10M703.0 0V10M707.9 0V10M712.6 0V10M720.8 0V10M725.8 0V10M730.7 0V10M735.5 0V10M739.9 0V10M744.6 0V10M749.5 0V10M754.3 0V10M759.0 0V10M763.6 0V10M768.8 0V10M773.5 0V10M777.9 0V10M782.4 0V10M786.9 0V10M791.0 0V10M795.7 0V10M800.1 0V10M805.1 0V10M809.9 0V10M815.4 0V10M820.3 0V10M825.0 0V10M829.4 0V10M834.5 0V10M839.4 0V10M844.4 0V10M849.4 0V10M853.8 0V10M858.7 0V10M864.0 0V10M868.9 0V10M873.9 0V10M880.3 0V10M900.8 0V10M906.5 0V10M911.5 0V10M916.4 0V10M921.3 0V10M926.4 0V10M931.5 0V10M936.6 0V10M941.6 0V10M946.6 0V10M951.8 0V10M956.7 0V10M961.3 0V10M965.9 0V10M970.6 0V10M975.3 0V10M980.5 0V10M985.5 0V10M990.2 0V10M994.5 0V10"/></svg><p class="hours num" aria-hidden="true"><span style="left:0.00%">13시</span><span style="left:11.11%">14시</span><span style="left:22.22%">15시</span><span style="left:33.33%">16시</span><span style="left:44.44%">17시</span><span style="left:55.56%">18시</span><span style="left:66.67%">19시</span><span style="left:77.78%">20시</span><span style="left:88.89%">21시</span></p></div>
+   <div class="key"><span><i></i>사실적인 화풍 64장</span><span><i class="w"></i>수채화풍 88장</span></div>
+   <ol class="moments">
+    <li><img src="../img/ai-day-door.webp" width="480" height="360" loading="lazy" alt="노란 경고 줄이 있는 두꺼운 철문"><p><b class="num">13:28</b> 처음에는 차가운 연구 시설을 그렸습니다.</p></li>
+    <li><img src="../img/ai-day-scales.webp" width="480" height="360" loading="lazy" alt="사진처럼 사실적인 금빛 저울"><p><b class="num">14:01</b> 물건도 사진처럼 사실적이었습니다.</p></li>
+    <li><img src="../img/ai-day-again.webp" width="480" height="360" loading="lazy" alt="물감이 흘러내리는 수채화풍 저울"><p><b class="num">16:51</b> 으스스한 느낌을 살리려고 수채화풍으로 바꿔 같은 저울을 다시 그렸습니다.</p></li>
+    <li><img src="../img/ai-day-room.webp" width="480" height="360" loading="lazy" alt="창으로 달빛이 드는 오두막 방과 나무 탁자"><p><b class="num">20:55</b> 벽과 바닥을 따로 그려 잇는 대신, 달빛이 드는 오두막을 한 장으로 그렸습니다.</p></li>
+   </ol>
+  </div>
+  <div class="half">
+   <div class="over"><p class="lim num">그래픽 메모리 6GB</p>
+    <dl class="mem num">
+     <div><dt><span>글을 읽는 LLM (4비트)</span><span>6.3GB</span></dt><dd><span class="v" style="width:78.9%"></span></dd></div>
+     <div><dt><span>그림 모델 (8비트)</span><span>7.3GB</span></dt><dd><span style="width:90.7%"></span></dd></div>
+    </dl></div>
+   <div><h3>그래픽 메모리보다 큰 모델 두 개</h3><p>LLM도, 그림 모델도 하나만으로 노트북의 6GB를 넘습니다. 4비트와 8비트로 줄인 모델을 골라 나눠 올리며 돌렸고, 그림은 여덟 단계 만에 끝나는 모델을 썼습니다. 오류가 나거나 5분을 넘기면 시작값을 바꿔 세 번까지 다시 그리게 해, 한 장이 막혀도 나머지는 계속 나옵니다.</p></div>
+  </div>
+  <div class="half flip">
+   <div class="shout"><figure><img src="../img/ai-edge-1.webp" width="640" height="480" loading="lazy" alt="붉은 불꽃 가장자리를 따라 흰 점이 줄지어 있는 확대 그림"><figcaption>보정 전. 불꽃 둘레가 하얗게 튑니다.</figcaption></figure><figure><img src="../img/ai-edge-2.webp" width="640" height="480" loading="lazy" alt="흰 점이 사라지고 붉은색으로 끝나는 같은 자리"><figcaption>보정 후. 안쪽 색으로 끝납니다.</figcaption></figure></div>
+   <div><h3>하얗게 튀는 테두리를 32.2%에서 3.1%로</h3><p>배경이 투명한 그림도 둘레의 반쯤 비치는 점에는 흰빛이 섞여, 어두운 방에 올리면 오려 붙인 티가 납니다. 그런 점마다 가장 가까운 안쪽 점을 찾아 그 색으로 바꿨습니다.</p>
+   <p class="soft">물건과 장치 그림 114개를 모두 다시 쟀습니다. 둘레 점 가운데 가장 가까운 안쪽 점보다 255단계 중 22 넘게 밝은 점의 비율입니다.</p>
+   <p><a href="../#art">게임 화면에 올려 단계별로 비교하기</a></p></div>
+  </div>
+ </div>
+</section>
+
 <section class="white" id="more">
  <div class="wrap">
   <h2>그 밖의 AI 작업</h2>
@@ -503,12 +583,12 @@ logits[0, P-1 : P+T]</code></pre>
   <h2>빌려 쓴 모델과 남은 일</h2>
   <p class="lead">바탕이 되는 모델은 모두 공개된 것입니다. 제가 한 일은 모델을 고르고, 고쳐 학습시키고, 서로 잇고, 결과를 재는 일입니다.</p>
   <div class="cols">
-   <div><h3>빌려 쓴 모델</h3><ul><li>언어와 화면: Qwen3-VL-8B 변형판, DNA3.0-9B, EXAONE 3.5 2.4B</li><li>음성: Qwen3-TTS 0.6B, SenseVoice, Whisper</li><li>만화: ComicTextDetector, Manga-OCR, PaddleOCR, LaMa</li></ul></div>
-   <div><h3>아직 확인하지 못한 것</h3><ul><li>학습한 목소리를 사람이 듣고 고르는 평가</li><li>직접 학습한 언어 모델이 처음 보는 대화에서도 나은지</li><li>만화 도구가 세 쪽이 아닌 긴 작품에서도 버티는지</li></ul></div>
+   <div><h3>빌려 쓴 모델</h3><ul><li>언어와 화면: Qwen3-VL-8B 변형판, DNA3.0-9B, EXAONE 3.5 2.4B</li><li>음성: Qwen3-TTS 0.6B, SenseVoice, Whisper</li><li>만화: ComicTextDetector, Manga-OCR, PaddleOCR, LaMa</li><li>그림: Qwen-Image 2.1, WAI-Illustrious, Mistoon, JANKU, Wan 2.2</li></ul></div>
+   <div><h3>아직 확인하지 못한 것</h3><ul><li>학습한 목소리를 사람이 듣고 고르는 평가</li><li>직접 학습한 언어 모델이 처음 보는 대화에서도 나은지</li><li>만화 도구가 세 쪽이 아닌 긴 작품에서도 버티는지</li><li>빗나간 그림 9장을 문장만 고쳐 바로잡을 수 있는지</li></ul></div>
   </div>
   <dl class="tech">
    <div><dt>학습</dt><dd>PyTorch, PEFT(LoRA, QLoRA), bitsandbytes</dd></div>
-   <div><dt>실행과 최적화</dt><dd>llama.cpp(GGUF), CUDA Graph, Transformers</dd></div>
+   <div><dt>실행과 최적화</dt><dd>llama.cpp(GGUF), CUDA Graph, Transformers, ComfyUI</dd></div>
    <div><dt>서버와 연결</dt><dd>FastAPI, Node.js, MCP SDK</dd></div>
    <div><dt>평가</dt><dd>학습에 쓰지 않은 표본의 손실, 글자 오류율, 지연 시간 분포, 단계별 실수 분석</dd></div>
   </dl>

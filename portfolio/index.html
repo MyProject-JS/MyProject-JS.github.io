@@ -5,13 +5,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>MyProject-JS | LLM·AI 엔지니어링 포트폴리오 (2020–2026)</title>
-<meta content="로컬 LLM과 음성 모델 학습부터 유니티·언리얼 멀티플레이 게임, 크로스플랫폼 앱, 윈도우 저수준 도구, ESP32 스마트홈, 산업용 LTE CCTV 관제까지 직접 만들고 연결한 개발 기록." name="description"/>
+<meta content="화면을 읽고 목소리로 답하는 로컬 LLM 비서 사나리, 말로 움직이는 방 SmartPiot, 노트북에서 AI로 그린 게임 그림부터 유니티·언리얼 멀티플레이 게임, 앱, 산업용 LTE CCTV 관제까지 직접 만들고 연결한 개발 기록." name="description"/>
 <meta content="MyProject-JS | LLM·AI 엔지니어링 포트폴리오" property="og:title"/>
 <meta content="https://myproject-js.github.io/portfolio/img/og-main.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="로컬 LLM과 게임, 앱, 하드웨어까지. 막힌 구간을 직접 뚫어 온 2020–2026 프로젝트 기록." property="og:description"/>
+<meta content="로컬 LLM 비서 사나리와 말로 움직이는 방, AI로 그린 게임까지. 막힌 구간을 직접 뚫어 온 2020–2026 프로젝트 기록." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://myproject-js.github.io/portfolio/" property="og:url"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffcf1a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2314191c'/%3E%3C/svg%3E" rel="icon"/>
@@ -575,7 +575,252 @@ p,li,dd,caption span{text-wrap:pretty}
  .flow li:first-child{clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(50% + 11px) calc(100% - 9px),50% 100%,calc(50% - 11px) calc(100% - 9px),0 calc(100% - 9px))}
  .flow li:last-child{margin:0;padding:15px 14px 11px;clip-path:polygon(0 0,calc(50% - 11px) 0,50% 9px,calc(50% + 11px) 0,100% 0,100% 100%,0 100%)}
 }
+
+/* ===== v6: 사나리와 SmartPiot, 그림 생성을 앞으로 ===== */
+/* 첫 화면의 방 영상과 게임 그림: 그림은 위에, 설명은 아래 띠에 둔다 */
+.reel{position:absolute;inset:0 0 112px;overflow:hidden;background:#0b0f12}
+#feed-pi .reel video{object-position:50% 36%}
+#feed-art .reel img{position:absolute;inset:0;object-position:40% 100%}
+#feed-pi .cap,#feed-art .cap{height:112px;padding:0 26px;align-items:center;background:#0d1113;border-top:3px solid var(--sign)}
+.reel .cue{position:absolute;left:20px;bottom:18px;font-size:1.3rem}
+.chips{position:absolute;left:20px;top:16px;display:flex;gap:6px}
+.chips span{padding:5px 12px;border-radius:4px;background:rgba(10,14,16,.86);color:var(--white);font-size:.92rem;font-weight:700;line-height:1.45}
+.chips span:last-child{background:var(--sign);color:var(--ink)}
+.run .reel .p2{animation:show .9s 1.7s backwards}
+.run .reel .p3{animation:show .9s 3.9s backwards}
+.run .chips span:first-child{animation:lit 1.7s step-end}
+.run .chips span:nth-child(2){animation:lit 2.2s 1.7s step-end}
+.run .chips span:last-child{animation:unlit 3.9s step-end}
+@keyframes lit{from{background:var(--sign);color:var(--ink)}}
+@keyframes unlit{from{background:rgba(10,14,16,.86);color:var(--white)}}
+.screen:has(#feed-pi:not([hidden]),#feed-art:not([hidden])) .osd{display:none}
+
+/* SmartPiot 카드 */
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.phones .zoom{border-radius:12px;background:#0a0d14}
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 36px;align-items:center;margin-top:12px;padding:24px 26px;border-radius:4px;background:var(--ink);color:#c3cdd1}
+.why h4{font-size:1.24rem;font-weight:800;line-height:1.4;color:var(--white)}
+.why p{margin-top:6px;line-height:1.65}
+.spans{display:grid;gap:10px}
+.spans div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:12px;align-items:center}
+.spans dt{font-size:.95rem;font-weight:700;color:var(--white)}
+.spans dd{position:relative;height:32px;border-radius:4px;background:#263036}
+.spans i{position:absolute;inset:0 auto 0 calc(var(--a)*10%);width:max((var(--b) - var(--a))*10%,5px);border-radius:4px;background:#dfe5e4}
+.spans span{position:absolute;left:calc(var(--b)*10% + 11px);font-size:.93rem;font-weight:700;line-height:32px;color:var(--white);white-space:nowrap}
+.spans .llm i{background:var(--sign)}
+.spans .llm span{left:calc(var(--a)*10% + 13px);color:var(--ink)}
+.why .src{margin-top:12px;font-size:.86rem;line-height:1.55;color:#a9b7bc}
+.why+.p-points{margin-top:28px;padding-top:0;border-top:0}
+@media(max-width:860px){
+ .reel{bottom:168px}
+ #feed-pi .cap,#feed-art .cap{height:168px;padding:0 16px;justify-content:center;align-items:start}
+ .reel .cue{left:12px;bottom:12px;font-size:1.05rem}
+ .chips{left:12px;top:auto;bottom:12px;gap:4px;flex-wrap:wrap}
+ .chips span{padding:4px 9px;font-size:.84rem}
+ .why{grid-template-columns:minmax(0,1fr);padding:20px 18px}
+ .phones{gap:8px}
+}
+@media(max-width:560px){
+ .spans div{grid-template-columns:minmax(0,1fr);gap:4px}
+}
 @media(prefers-reduced-motion:reduce){.run *{animation:none!important}}
+
+/* ===== 사나리의 방: 불을 켜면 구역 전체가 밝아진다 ===== */
+.home{--bg:var(--ink);--fg:var(--white);--sub:#b8c3c7;--ln:#37424a;background:var(--bg);color:var(--fg);padding-block:clamp(52px,6vw,80px) clamp(48px,6vw,76px);transition:background-color .4s,color .4s;scroll-margin-top:0}
+.home.on-light{--bg:#fff0b8;--fg:var(--ink);--sub:#49504a;--ln:#d8c06a}
+.home .lead{color:var(--sub);max-width:46em;transition:color .4s}
+.room-grid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:26px 34px;margin-top:clamp(26px,3vw,38px);align-items:start}
+.room{border-radius:6px;overflow:hidden;background:#0d1113;box-shadow:0 0 0 1px var(--ln);transition:box-shadow .4s}
+.on-light .room{box-shadow:0 0 0 3px var(--ink)}
+.room svg{display:block;width:100%;height:auto}
+.room svg :is(rect,path,circle,ellipse){transition:fill .4s,opacity .4s,stroke .4s}
+.wall{fill:#1c2529}.floor{fill:#10161a}.skirt{fill:#28343a}.c1{fill:#2c383f}.c2{fill:#3b4950}
+.quilt{fill:#46555d}.pillow{fill:#5d6d75}.shade{fill:#56656d}.lamp{fill:#46555d}.bulb{fill:#6d7c84}
+.plate{fill:#aebbc0}.rk{fill:#dfe6e8}.rk.up{fill:#8d9ba1}.servo{fill:#4b7ea6}.arm,.arm2{fill:#fff}.pin{fill:#14191c}
+.bez{fill:#050708}.night{fill:#12304a}.hill{fill:#0c1a26}.moon,.w{fill:#e9eff2}.y,.led{fill:var(--sign)}
+.board{fill:#1f6b4f}.chip{fill:#0b1012}.sscr{fill:#10181c}.slot{fill:#20292e}.pcled{fill:#20292e}.guard{fill:none;stroke:#56656d;stroke-width:5}.hub{fill:#56656d}.blades ellipse{fill:#74848c}
+.on-light .wall{fill:#ffdf80}.on-light .floor{fill:#dcae35}.on-light .skirt{fill:#fff3cc}.on-light .c1{fill:#7a4f1d}.on-light .c2{fill:#2b3338}
+.on-light .quilt{fill:#fff}.on-light .pillow{fill:#eef2f1}.on-light .shade{fill:#f3f5f4}.on-light .lamp{fill:#14191c}.on-light .bulb{fill:#fffbe6}.on-light .plate{fill:#fff}
+.on-light :is(.guard){stroke:#2b3338}.on-light .hub{fill:#2b3338}.on-light .blades ellipse{fill:#fff}
+.rk.dn{fill:#dfe6e8}.on-light .rk.up{fill:#dfe6e8}.on-light .rk.dn{fill:#8d9ba1}
+.cone,.halo,.tvp,.pcp,.lapp,.lockp{opacity:0}
+.on-light .cone{opacity:.62}.on-light .moonray{opacity:0}
+.on-stand .halo{opacity:1}.on-stand .shade{fill:var(--sign)}
+.on-tv .tvp,.on-pc .pcp,.on-lap .lapp{opacity:1}.locked .lockp{opacity:1}.locked .ring{fill:none;stroke:var(--sign);stroke-width:4}
+.on-pc .pcled{fill:var(--sign)}
+.arm{transform-origin:394px 189px;transform:rotate(-13deg);transition:transform .16s,fill .4s!important}
+.on-light .arm{transform:rotate(13deg)}
+.arm2{transform-origin:759px 337.500px;transition:transform .16s!important}
+.hit-lap .arm2{transform:rotate(-15deg)}
+.blades{transform-origin:813px 322px}
+.on-fan .blades{animation:spin .55s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bars rect{fill:var(--sign);transform-box:fill-box;transform-origin:center;transform:scaleY(.3)}
+.talking .bars rect{animation:bar .5s ease-in-out infinite alternate}
+.bars rect:nth-child(2n){animation-delay:-.18s!important}.bars rect:nth-child(3n){animation-delay:-.33s!important}
+@keyframes bar{to{transform:scaleY(1)}}
+.waves path{fill:none;stroke:var(--sign);stroke-width:4;stroke-linecap:round;opacity:0}
+.on-light .waves path{stroke:var(--ink)}
+.sending .waves path{opacity:1}
+.sig path{fill:none;stroke:var(--sign);stroke-width:4;stroke-linecap:round;stroke-dasharray:3 11;opacity:0}
+.on-light .sig path{stroke:var(--ink)}
+.sig .go{opacity:1;animation:run .5s linear infinite}
+@keyframes run{to{stroke-dashoffset:-28}}
+.tags text{fill:#9fb0b6;font-size:14.500px;font-weight:600;text-anchor:middle}
+.on-light .tags text{fill:#3a3215}
+.subt{display:flex;align-items:baseline;gap:14px;min-height:62px;padding:15px 20px;color:var(--white);font-size:1.12rem;font-weight:600;line-height:1.5}
+.subt b{flex:none;color:var(--sign);font:400 1.12rem/1.4 "Gasoek One",Pretendard,sans-serif}
+.subt i{margin-left:6px;font-style:normal;font-size:.86rem;font-weight:600;color:#9fb0b6;white-space:nowrap}
+
+.talkbox label{display:block;font-weight:700;margin-bottom:8px}
+#talk div{display:flex}
+#talk input{flex:1;min-width:0;height:50px;padding:0 14px;border:2px solid var(--white);border-right:0;border-radius:4px 0 0 4px;background:var(--white);color:var(--ink);font:inherit;font-weight:600;transition:border-color .4s}
+#talk input::placeholder{color:#6b777d;font-weight:500}
+#talk button{flex:none;height:50px;padding:0 20px;border:2px solid var(--sign);border-radius:0 4px 4px 0;background:var(--sign);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.on-light #talk input{border-color:var(--ink)}.on-light #talk button{background:var(--ink);border-color:var(--ink);color:var(--sign)}
+.phrases{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.phrases button{min-height:40px;padding:7px 14px;border:1.5px solid #6b7a82;border-radius:999px;background:none;color:inherit;font:inherit;font-size:.94rem;font-weight:700;line-height:1.3;cursor:pointer}
+.phrases button:hover{border-color:var(--sign);background:var(--sign);color:var(--ink)}
+.phrases .first{border-color:var(--sign);color:var(--sign)}.phrases .first:hover{color:var(--ink)}
+.on-light .phrases button{border-color:var(--ink);background:var(--white);color:var(--ink)}.on-light .phrases button:hover{background:var(--ink);color:var(--sign)}
+.home :is(a,button,input):focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.trace{margin-top:22px;padding-top:16px;border-top:3px solid var(--sign);min-height:272px;transition:border-color .4s}
+.on-light .trace{border-color:var(--ink)}
+.trace h3{font-size:1.04rem}
+.trace dl{margin-top:8px}
+.trace dl div{display:grid;grid-template-columns:3em 1fr;gap:10px;padding:5px 0}
+.trace dt{color:var(--sub);font-weight:700;font-size:.94rem;line-height:1.55}
+.trace dd{font-size:.96rem;line-height:1.55}
+
+.real{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(26px,3.4vw,44px);align-items:center;margin-top:clamp(40px,5vw,60px);padding-top:clamp(26px,3vw,36px);border-top:1px solid var(--ln);transition:border-color .4s}
+.real .clip{display:grid}
+.real video{display:block;width:100%;height:auto;border-radius:6px;background:#0d1113}
+.real .clip>.play:hover::before,.real .clip>.play:focus-visible{outline-color:var(--fg)}
+.cue{padding:5px 13px;border-radius:4px;background:rgba(10,14,16,.86);color:var(--white);font-size:1.12rem;font-weight:700;line-height:1.45}
+.cue.hot{background:var(--sign);color:var(--ink)}
+.clip>.cue{grid-area:1/1;place-self:start;margin:14px;z-index:1;pointer-events:none}
+.clip:not(.on)>.cue{display:none}
+.real figcaption{margin-top:9px;font-size:.92rem;color:var(--sub);transition:color .4s}
+.real h3{font:400 clamp(1.4rem,2.3vw,1.9rem)/1.32 "Gasoek One",Pretendard,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.real p:not(.cue){margin-top:10px;color:var(--sub);transition:color .4s}
+.real a{color:var(--fg);font-weight:800;text-decoration-color:var(--sign);text-decoration-thickness:4px;text-underline-offset:5px}
+.on-light .real a{text-decoration-color:var(--ink);text-decoration-thickness:3px}
+.jump{display:grid;gap:10px;margin:18px 0 16px}
+.jump button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:12px 18px;border:0;border-radius:4px;background:#263036;color:var(--white);font:inherit;font-size:.96rem;line-height:1.5;text-align:left;cursor:pointer;transition:background-color .2s}
+.jump button:hover{background:#34414a}
+.jump b{min-width:2.9em;font:400 2.1rem/1.1 "Gasoek One",Pretendard,sans-serif;color:var(--sign)}
+.on-light .jump button{background:var(--ink)}.on-light .jump button:hover{background:#2b363c}
+
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 236px minmax(0,1fr);gap:0 26px;align-items:center;margin-top:clamp(40px,5vw,60px);padding-top:clamp(26px,3vw,36px);border-top:1px solid var(--ln);transition:border-color .4s}
+.duo h3{font:400 1.5rem/1.3 "Gasoek One",Pretendard,sans-serif}
+.duo article p{margin-top:8px;color:var(--sub);transition:color .4s}
+.duo a{color:var(--fg);font-weight:800;text-decoration-color:var(--sign);text-decoration-thickness:4px;text-underline-offset:5px}
+.on-light .duo a{text-decoration-color:var(--ink);text-decoration-thickness:3px}
+.lend p{padding:18px 40px 18px 18px;background:var(--sign);color:var(--ink);font-size:.95rem;line-height:1.5;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)}
+.lend strong{font-weight:800}
+
+/* 말할 때마다 아래 내용이 밀리지 않게, 폭마다 잰 가장 긴 글만큼 자리를 잡아 둔다 (drv/trace.mjs) */
+@media(max-width:1080px){.trace{min-height:316px}.subt{min-height:86px}}
+@media(max-width:980px){
+ .room-grid{grid-template-columns:minmax(0,1fr)}
+ .trace{min-height:222px}.subt{min-height:62px}
+}
+@media(max-width:700px){.subt{min-height:86px}}
+@media(max-width:860px){
+ .real{grid-template-columns:minmax(0,1fr)}
+ .duo{grid-template-columns:minmax(0,1fr);gap:20px}
+ .lend p{padding:14px 18px 32px;text-align:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(50% + 22px) calc(100% - 18px),50% 100%,calc(50% - 22px) calc(100% - 18px),0 calc(100% - 18px))}
+}
+@media(max-width:620px){
+ .tags{display:none}
+ .room{margin-inline:-8px}
+ .room-grid{gap:18px}
+ .subt{padding:12px 14px;font-size:1rem;gap:10px;min-height:80px}
+ .phrases button{padding:7px 12px;font-size:.9rem}
+ .trace{min-height:270px}
+}
+@media(max-width:410px){.trace{min-height:316px}}
+@media(max-width:370px){.trace{min-height:340px}.subt{min-height:100px}}
+@media(prefers-reduced-motion:reduce){.home *,.home{animation:none!important;transition:none!important}}
+
+/* ===== 그림 생성: 같은 탁자에 그림만 바꿔 올려 비교한다 ===== */
+.art{background:var(--white);border-bottom:1px solid var(--line);scroll-margin-top:0}
+.desk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);margin-top:clamp(28px,3.4vw,44px)}
+.frame{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0b0f12;border-radius:6px 0 0 6px}
+.frame img{position:absolute;left:-1%;top:-1.5%;width:141%;height:auto;opacity:0;transition:opacity .7s}
+.frame img:first-child,.desk[data-s="2"] img:nth-child(2),.desk[data-s="3"] img:nth-child(n+2){opacity:1}
+.desk figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;font-size:.92rem;color:var(--soft)}
+.desk .langs{margin:0}
+.steps{display:grid;gap:10px;grid-template-rows:repeat(3,1fr);aspect-ratio:auto;align-self:start;height:100%;max-height:calc(100% - 58px)}
+.steps li{display:grid;padding-left:22px;transition:padding .25s}
+.steps li:has([aria-pressed=true]){padding-left:0}
+.steps button{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:4px 16px;padding:14px 22px;border:0;border-radius:0 6px 6px 0;background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background-color .25s,color .25s}
+.steps b{grid-row:1/3;font:400 2.3rem/1 "Gasoek One",Pretendard,sans-serif;align-self:start;min-width:.8em}
+.steps strong{font-size:1.14rem;font-weight:800;line-height:1.4}
+.steps span{font-size:.95rem;line-height:1.6;color:var(--soft);transition:color .25s}
+.steps button:hover{background:#e4e9e8}
+.steps [aria-pressed=true],.steps [aria-pressed=true]:hover{background:#0b0f12;color:var(--white)}
+.steps [aria-pressed=true] b{color:var(--sign)}.steps [aria-pressed=true] span{color:#c3cdd1}
+.shelf{margin-top:clamp(44px,5.5vw,72px);padding:clamp(20px,2.4vw,34px) 0 18px;background:var(--ink)}
+.shelf img{display:block;width:100%;max-width:2280px;height:auto;margin-inline:auto}
+.shelf figcaption{width:min(1140px,100% - 40px);margin:14px auto 0;font-size:.92rem;color:#b8c3c7}
+.how{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 40px;margin-top:clamp(44px,5.5vw,72px)}
+.how h3,.styles h3{font:400 clamp(1.5rem,2.5vw,2rem)/1.32 "Gasoek One",Pretendard,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.how p,.styles p{color:var(--soft)}
+.how .flow{grid-column:1/-1;margin-top:26px}
+.how .said,.how .tally{grid-column:1/-1}
+.said{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px;margin-top:24px}
+.said img{display:block;width:100%;height:auto;background:#0b0f12;border-radius:6px}
+.said p{margin-top:10px;color:var(--ink);font-size:.98rem;font-weight:600;line-height:1.6}
+.tally{margin-top:14px}.tally strong{color:var(--ink);font-weight:800}
+.tally a{color:var(--ink);font-weight:800;text-decoration-color:var(--sign);text-decoration-thickness:4px;text-underline-offset:5px}
+.art .flow li{background:var(--ink);color:var(--white)}.art .flow .llm{background:var(--sign);color:var(--ink)}
+.art-pts,.styles .two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(26px,3.4vw,44px);margin-top:34px}
+.art-pts h4,.styles h4{font-size:1.1rem;font-weight:800;margin-bottom:5px}
+.art-pts p{color:var(--soft)}
+.styles{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 40px;margin-top:clamp(44px,5.5vw,72px);padding-top:clamp(28px,3.4vw,44px);border-top:3px solid var(--ink)}
+.styles>.mx,.styles>.two{grid-column:1/-1}
+.styles .two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+.mx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin-top:20px}
+.mx .cols{grid-column:2;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-weight:800}
+.mx .rows{display:grid;grid-template-rows:repeat(3,1fr);align-items:center;font-weight:800;font-size:.95rem}
+.mx img{display:block;width:100%;height:auto}
+.mx figcaption{grid-column:2;margin-top:4px;font-size:.92rem;line-height:1.6;color:var(--soft)}
+.mx .n{display:none}
+/* 화풍이 바뀌는 자리에 흰 띠를 둔다 */
+.mx picture{position:relative;display:block}
+.mx picture::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(25% - 6px),#fff 0 calc(25% + 5px),transparent 0 calc(50% - 6px),#fff 0 calc(50% + 5px),transparent 0 calc(75% - 6px),#fff 0 calc(75% + 5px),transparent 0)}
+@media(max-width:980px){
+ .desk{grid-template-columns:minmax(0,1fr);gap:14px}
+ .frame{border-radius:6px;aspect-ratio:3/2}
+ .frame img{width:127%;left:-1%;top:-5%}
+ .steps{height:auto;max-height:none;grid-template-rows:none;gap:8px}
+ .steps li{padding-left:0}
+ .steps button{border-radius:6px}
+}
+@media(max-width:860px){
+ .how,.styles{grid-template-columns:minmax(0,1fr)}
+ .art-pts{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media(max-width:760px){
+ .said{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+ .said p{font-size:.92rem}
+ .frame{aspect-ratio:4/3;margin-inline:-8px}
+ .frame img{width:141%;top:-1.5%}
+ .steps button{padding:12px 16px;gap:2px 12px}
+ .steps b{font-size:1.8rem}
+ .steps span{font-size:.9rem;line-height:1.55}
+ .styles .two{grid-template-columns:minmax(0,1fr);gap:20px}
+ .mx{position:relative;grid-template-columns:minmax(0,1fr);gap:6px}
+ .mx .cols,.mx figcaption{grid-column:1}
+ .mx .cols{font-size:.86rem}
+ .mx picture{grid-area:2/1}
+ .mx .rows{grid-area:2/1;z-index:1;align-items:start;justify-items:start;font-size:.8rem;pointer-events:none}
+ .mx .rows span{padding:2px 8px;background:var(--ink);color:var(--white);border-radius:0 0 4px 0}
+ .mx picture::after{background:linear-gradient(transparent calc(33.33% - 5px),#fff 0 calc(33.33% + 5px),transparent 0 calc(66.67% - 5px),#fff 0 calc(66.67% + 5px),transparent 0)}
+ .mx .w{display:none}.mx .n{display:inline}
+}
+@media(prefers-reduced-motion:reduce){.art *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -583,7 +828,9 @@ p,li,dd,caption span{text-wrap:pretty}
 <div class="wrap">
 <nav aria-label="주 메뉴">
 <a class="brand" href="https://github.com/MyProject-JS">MyProject-JS</a>
-<div><a href="#ai">LLM·AI</a>
+<div><a href="#sanari">사나리</a>
+<a href="#ai">LLM·AI</a>
+<a href="#art">그림 생성</a>
 
 <a href="#projects">프로젝트</a>
 <a href="#solving">문제 해결</a>
@@ -596,11 +843,11 @@ p,li,dd,caption span{text-wrap:pretty}
 <div class="hero-top">
 <h1>LLM부터 하드웨어까지,<br/>막힌 구간을 직접 뚫습니다</h1>
 <div class="hero-side">
-<p>로컬 LLM과 음성 모델을 직접 학습시키고, 화면을 읽고 목소리로 답하는 비서를 만들었습니다. 게임과 앱, 스마트홈, 산업용 CCTV 관제도 만들었습니다.</p>
+<p>화면을 읽고 목소리로 답하는 AI 비서 사나리를 만들고, 말 한마디로 제 방의 불이 켜지게 했습니다. 게임에 들어갈 그림도 노트북에서 AI로 그립니다.</p>
 <div class="hero-actions">
-<a class="btn btn-primary" href="#ai">LLM·AI 작업 보기</a>
-<a class="btn btn-ghost" href="#projects">프로젝트 보기</a>
-<a class="btn btn-ghost" href="https://github.com/MyProject-JS">GitHub</a>
+<a class="btn btn-primary" href="#sanari">사나리에게 말 걸기</a>
+<a class="btn btn-ghost" href="#ai">LLM·AI 작업</a>
+<a class="btn btn-ghost" href="#projects">프로젝트</a>
 </div>
 </div>
 </div>
@@ -614,6 +861,15 @@ p,li,dd,caption span{text-wrap:pretty}
 <p class="a">왼쪽 코드는 <mark>ZeroDivisionError</mark> 터져서 0으로 나누기 버그 났고, 오른쪽 캐릭터는 <mark>HP가 2500 중에 17</mark>밖에 안 남아서 지금 한 대만 스쳐도 죽기 직전이잖아! 코딩이든 보스전이든 둘 중 하나만 똑바로 해!</p>
 </div>
 <div class="cap"><div><strong>로컬 LLM 사나리</strong><p>그래픽카드 한 장으로 화면을 읽고 목소리로 답하는 AI 비서. 시험에서 나온 실제 대답입니다</p></div><a href="#p-llm">자세히 보기</a></div>
+</div>
+<div class="feed" hidden="" id="feed-pi">
+<div class="reel"><video aria-label="7인치 화면에 방 불 켜 줘라는 말이 적히자 어두운 방이 밝아지는 영상" data-cue="" height="720" loop="" muted="" playsinline="" poster="img/smartpiot-split.webp" preload="none" src="img/smartpiot-demo.mp4" width="1280"></video><p aria-hidden="true" class="cue"></p></div>
+<div class="cap"><div><strong>말로 움직이는 방 SmartPiot</strong><p>실제 제 방입니다. 말을 알아듣고 0.7초 만에 불을 켭니다. 라즈베리 파이와 ESP32로 만들었습니다</p></div><a href="#p-pi">자세히 보기</a></div>
+</div>
+<div class="feed" hidden="" id="feed-art">
+<div class="reel"><img alt="수채화로 그린 어두운 방의 탁자에 사진 같은 금빛 저울이 놓인 게임 화면" height="810" loading="lazy" src="img/art-scales-1.webp" width="1440"/><img alt="저울을 방과 같은 수채화풍으로 다시 그린 화면" class="p2" height="810" loading="lazy" src="img/art-scales-2.webp" width="1440"/><img alt="저울에 달빛과 그림자까지 맞춘 화면" class="p3" height="810" loading="lazy" src="img/art-scales-3.webp" width="1440"/>
+<p aria-hidden="true" class="chips"><span>처음 그린 그림</span><span>수채화풍으로 다시</span><span>빛과 그림자까지</span></p></div>
+<div class="cap"><div><strong>AI로 그린 게임 그림</strong><p>한국어 설명을 LLM이 읽고 그림 모델이 그립니다. 공포 게임의 물건 104개를 노트북에서 그렸습니다</p></div><a href="#art">자세히 보기</a></div>
 </div>
 <div class="feed" hidden="" id="feed-comic">
 <div class="pages">
@@ -631,31 +887,98 @@ p,li,dd,caption span{text-wrap:pretty}
 <img alt="기판과 렌즈 모듈이 보이도록 분해한 회전형 CCTV 카메라" height="515" src="img/teardown.jpg" width="547"/>
 <div class="cap"><div><strong>LTE CCTV 관제</strong><p>인터넷 선이 없는 현장의 카메라를 연결하는 플랫폼. 출고 설정을 20분에서 1분으로 단축 (발표자료 기준)</p></div><a href="#p-cctv">자세히 보기</a></div>
 </div>
-<div class="feed" hidden="" id="feed-pi">
-<img alt="배선과 보드 위에서 음성 대화 화면이 켜져 있는 SmartPiot 7인치 터치 화면" height="720" src="img/smartpiot-device.jpg" width="1280"/>
-<div class="cap"><div><strong>SmartPiot</strong><p>라즈베리 파이와 ESP32로 만든 스마트홈과 음성 비서</p></div><a href="#p-pi">자세히 보기</a></div>
-</div>
-<div class="feed" hidden="" id="feed-lq">
-<img alt="퀘스트 목록과 달력이 나란히 있는 LifeQuest 화면" height="700" src="img/lifequest-calendar.jpg" width="1120"/>
-<div class="cap"><div><strong>LifeQuest</strong><p>할 일을 게임처럼 관리하는 앱. Windows와 Android에 배포 중</p></div><a href="#p-lq">자세히 보기</a></div>
-</div>
 <time aria-hidden="true" class="osd"></time>
 <button class="pause" hidden="" id="pause" type="button">영상 멈추기</button>
 <button class="pause" id="again" type="button">다시 보기</button>
 </div>
 <div class="channels">
 <button aria-pressed="true" data-feed="llm" type="button"><img alt="" height="200" src="img/ai-thumb-llm.webp" width="432"/><span>로컬 LLM 사나리</span></button>
+<button aria-pressed="false" data-feed="pi" type="button"><img alt="" height="200" src="img/ai-thumb-pi.webp" width="432"/><span>말로 움직이는 방</span></button>
+<button aria-pressed="false" data-feed="art" type="button"><img alt="" height="200" src="img/ai-thumb-art.webp" width="432"/><span>AI 게임 그림</span></button>
 <button aria-pressed="false" data-feed="comic" type="button"><img alt="" height="200" src="img/ai-thumb-comic.webp" width="432"/><span>LLM 만화 번역</span></button>
 <button aria-pressed="false" data-feed="cow" type="button"><img alt="" height="382" src="img/jumpingcow-loop.jpg" width="680"/><span>Jumping Cow</span></button>
 <button aria-pressed="false" data-feed="cctv" type="button"><img alt="" height="515" src="img/teardown.jpg" width="547"/><span>LTE CCTV 관제</span></button>
-<button aria-pressed="false" data-feed="pi" type="button"><img alt="" height="720" src="img/smartpiot-device.jpg" width="1280"/><span>SmartPiot</span></button>
-<button aria-pressed="false" data-feed="lq" type="button"><img alt="" height="700" src="img/lifequest-calendar.jpg" width="1120"/><span>LifeQuest</span></button>
 </div>
 </div>
 </div>
 </div>
 </header>
 <main>
+<section class="home" id="sanari">
+<div class="wrap">
+<h2>사나리에게 말을 걸어 보세요</h2>
+<p class="lead">사나리는 제가 만든 AI 비서입니다. 방에서는 이름을 부르면 전등과 선풍기, 컴퓨터를 켜고, PC에서는 화면을 읽고 목소리로 답합니다. 아래 방은 실제 서버의 명령 규칙과 대답을 옮겨 만들었고, 제 방의 기기와는 연결돼 있지 않습니다.</p>
+<div class="room-grid">
+<div class="room" id="room">
+<svg aria-label="밤이 된 방. 침대와 스탠드, 책상 위의 사나리 화면과 모니터와 노트북, 벽에 걸린 TV, 선풍기가 있고, 작은 모터가 벽 스위치 옆에 붙어 있습니다" role="img" viewbox="0 -44 860 564">
+<defs>
+<radialgradient id="rg"><stop offset="0" stop-color="#ffcf1a" stop-opacity=".6"></stop><stop offset=".45" stop-color="#ffcf1a" stop-opacity=".2"></stop><stop offset="1" stop-color="#ffcf1a" stop-opacity="0"></stop></radialgradient>
+<lineargradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"></stop><stop offset="1" stop-color="#fff" stop-opacity=".05"></stop></lineargradient>
+<lineargradient id="mg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#bcd4e2" stop-opacity=".2"></stop><stop offset="1" stop-color="#bcd4e2" stop-opacity="0"></stop></lineargradient>
+</defs>
+<rect class="wall" height="436" width="860" y="-44"></rect><rect class="floor" height="128" width="860" y="392"></rect><rect class="skirt" height="9" width="860" y="383"></rect>
+<path class="moonray" d="M50 62h130l262 458H196z" fill="url(#mg)"></path>
+<rect class="c2" height="160" rx="4" width="150" x="40" y="52"></rect><rect class="night" height="140" width="130" x="50" y="62"></rect><circle class="moon" cx="143" cy="98" r="17"></circle><path class="hill" d="M50 202v-34l34-26 30 22 28-18 38 30v26z"></path><path class="c2" d="M112 62h6v140h-6zM50 129h130v6H50z"></path>
+<path class="cone" d="M392 82h76l200 310H192z" fill="url(#lg)"></path>
+<path class="c2" d="M428-44h4v84h-4z"></path><circle class="bulb" cx="430" cy="86" r="12"></circle><path class="lamp" d="M390 86q6-48 40-48t40 48z"></path>
+<circle class="halo" cx="290" cy="306" fill="url(#rg)" r="200"></circle>
+<path class="c1" d="M20 280q0-6 8-6t8 6v98h200q8 0 8 8v44h-14v-22H36v22H20z"></path><rect class="pillow" height="36" rx="13" width="64" x="42" y="340"></rect><path class="quilt" d="M92 378v-14q0-20 24-20h100q24 0 24 24v10z"></path>
+<path class="c2" d="M287 318h6v150h-6z"></path><rect class="c2" height="8" rx="4" width="56" x="262" y="464"></rect><path class="shade" d="M270 266h40l16 56h-72z"></path>
+<rect class="plate" height="66" rx="5" width="48" x="316" y="156"></rect><path class="rk up" d="M329 170h22v19h-22z"></path><path class="rk dn" d="M329 189h22v19h-22z"></path>
+<rect class="servo" height="34" rx="4" width="38" x="380" y="172"></rect><rect class="arm" height="10" rx="5" width="58" x="342" y="184"></rect><circle class="pin" cx="394" cy="189" r="4"></circle>
+<rect class="bez" height="108" rx="6" width="178" x="604" y="50"></rect><g class="tvp"><path class="night" d="M612 58h162v92H612z"></path><circle class="y" cx="728" cy="88" r="15"></circle><path class="w" d="M612 150v-30l44-32 38 28 26-16 54 38v12z"></path></g>
+<rect class="board" height="38" rx="4" width="62" x="500" y="186"></rect><rect class="chip" height="18" width="22" x="512" y="196"></rect><circle class="led" cx="549" cy="199" r="4"></circle><path class="chip" d="M542 210h12v3h-12z"></path>
+<g class="waves"><path d="M570 190a22 22 0 0 1 0 30"></path><path d="M579 182a34 34 0 0 1 0 46"></path><path d="M492 190a22 22 0 0 0 0 30"></path><path d="M483 182a34 34 0 0 0 0 46"></path></g>
+<path class="c1" d="M372 352h404v12H372zM384 364h10v112h-10zM754 364h10v112h-10z"></path>
+<rect class="c2" height="100" rx="4" width="62" x="600" y="376"></rect><path class="slot" d="M612 408h38v4h-38zM612 420h38v4h-38zM612 432h38v4h-38z"></path><circle class="pcled" cx="631" cy="392" r="5"></circle>
+<path class="c2" d="M436 344h40l10 8h-60z"></path><rect class="bez" height="86" rx="7" width="128" x="392" y="258"></rect><rect class="sscr" height="72" rx="2" width="114" x="399" y="265"></rect>
+<g class="bars"><rect height="20" rx="3.5" width="7" x="414" y="291"></rect><rect height="40" rx="3.5" width="7" x="427" y="281"></rect><rect height="28" rx="3.5" width="7" x="440" y="287"></rect><rect height="52" rx="3.5" width="7" x="453" y="275"></rect><rect height="32" rx="3.5" width="7" x="466" y="285"></rect><rect height="44" rx="3.5" width="7" x="479" y="279"></rect><rect height="18" rx="3.5" width="7" x="492" y="292"></rect></g>
+<path class="c2" d="M582 326h12v20h-12zM562 344h52v8h-52z"></path><rect class="bez" height="72" rx="5" width="108" x="534" y="258"></rect><g class="pcp"><path class="night" d="M540 264h96v60h-96z"></path><path class="w" d="M548 272h46v32h-46z"></path><path class="y" d="M600 272h28v14h-28z"></path><path class="w" d="M600 292h28v24h-28z"></path></g><g class="lockp"><path class="night" d="M540 264h96v60h-96z"></path><path class="ring" d="M580 292v-7a8 8 0 0 1 16 0v7"></path><rect class="y" height="20" rx="3" width="26" x="575" y="291"></rect></g>
+<path class="c2" d="M656 343h84l5 9h-94z"></path><rect class="bez" height="49" rx="4" width="70" x="663" y="294"></rect><g class="lapp"><path class="night" d="M669 300h58v37h-58z"></path><path class="w" d="M675 307h34v4h-34zM675 316h44v4h-44z"></path><path class="y" d="M675 325h22v4h-22z"></path></g>
+<rect class="servo" height="26" rx="3" width="24" x="750" y="326"></rect><rect class="arm2" height="7" rx="3.5" width="36" x="728" y="334"></rect><circle class="pin" cx="759" cy="337.500" r="3"></circle>
+<rect class="c2" height="8" rx="4" width="54" x="786" y="466"></rect><path class="c2" d="M810 356h6v112h-6z"></path><circle class="guard" cx="813" cy="322" r="36"></circle><g class="blades"><ellipse cx="813" cy="305" rx="9" ry="16"></ellipse><ellipse cx="813" cy="305" rx="9" ry="16" transform="rotate(120 813 322)"></ellipse><ellipse cx="813" cy="305" rx="9" ry="16" transform="rotate(240 813 322)"></ellipse></g><circle class="hub" cx="813" cy="322" r="6"></circle>
+<g class="sig"><path d="M456 258C456 226 474 206 498 206" data-p="link"></path><path d="M498 200C474 178 448 180 420 188" data-p="light"></path><path d="M500 214C440 238 380 246 330 286" data-p="stand"></path><path d="M536 186C540 140 562 106 602 104" data-p="tv"></path><path d="M562 202C660 190 764 214 800 286" data-p="fan"></path><path d="M530 224C516 300 548 380 598 400" data-p="pc"></path><path d="M560 214C634 226 690 246 700 292" data-p="lap"></path></g>
+<g class="tags"><text x="367" y="143">벽 스위치를 누르는 모터</text><text x="531" y="244">ESP32 보드</text><text x="456" y="381">사나리 화면</text><text x="697" y="284">전원을 누르는 모터</text></g>
+</svg>
+<p class="subt"><b>사나리</b><span aria-live="polite" id="ans">사나리가 경청하고 있어요! 명령을 말씀하세요.</span></p>
+</div>
+<div class="talkbox">
+<form id="talk"><label for="say-in">사나리에게 할 말</label><div><input autocomplete="off" enterkeyhint="send" id="say-in" maxlength="40" placeholder="사나리, 불 켜 줘" type="text"/><button>말하기</button></div></form>
+<div aria-label="이런 말을 해 보세요" class="phrases" role="group">
+<button class="first" data-0="사나리, 불 꺼 줘" data-1="사나리, 불 켜 줘" data-d="light" type="button">사나리, 불 켜 줘</button>
+<button data-0="스탠드 꺼 줘" data-1="스탠드 켜 줘" data-d="stand" type="button">스탠드 켜 줘</button>
+<button data-0="화면 잠금" data-1="컴퓨터 켜 줘" data-d="pc" type="button">컴퓨터 켜 줘</button>
+<button data-0="노트북 꺼 줘" data-1="노트북 켜 줘" data-d="lap" type="button">노트북 켜 줘</button>
+<button data-0="선풍기 꺼 줘" data-1="선풍기 틀어 줘" data-d="fan" type="button">선풍기 틀어 줘</button>
+<button data-0="티비 꺼 줘" data-1="티비 켜 줘" data-d="tv" type="button">티비 켜 줘</button>
+<button type="button">나비야, 나 왔어</button>
+<button type="button">나갔다 올게</button>
+<button type="button">이제 잘래</button>
+<button type="button">오늘 저녁 뭐 먹지?</button>
+</div>
+<div class="trace"><h3>말 한마디가 지나가는 길</h3>
+<dl id="trace"><div><dt>이름</dt><dd>이름을 부르지 않은 소리는 듣고 지나갑니다.</dd></div><div><dt>판단</dt><dd>아는 명령은 규칙으로 바로 처리하고, 모르는 말만 LLM에 묻습니다.</dd></div><div><dt>신호</dt><dd>ESP32 보드가 기기마다 알맞은 방법으로 신호를 보냅니다.</dd></div><div><dt>동작</dt><dd>모터가 스위치를 누르거나 릴레이가 전원을 켭니다.</dd></div></dl></div>
+</div>
+</div>
+<div class="real">
+<figure class="clip"><video aria-label="7인치 화면에 방 불 켜 줘라는 말이 적히자 어두운 방이 밝아지고, 방 불 꺼 줘라고 하자 다시 어두워지는 영상" data-cue="" height="720" muted="" playsinline="" poster="img/smartpiot-split.webp" preload="none" src="img/smartpiot-demo.mp4" width="1280"></video><p aria-hidden="true" class="cue"></p><figcaption>2026년 11월 제 방에서 찍은 영상 (소리 없음)</figcaption></figure>
+<div>
+<h3>실제 방에서도<br/>같은 말에 불이 켜집니다</h3>
+<p>7인치 화면에 제가 한 말이 적히면 곧 방이 밝아집니다. 영상을 한 장면씩 넘겨 가며 걸린 시간을 쟀습니다. 누르면 그 순간부터 보여 줍니다.</p>
+<div class="jump">
+<button data-t="5,9.3" type="button"><b class="num">0.7초</b><span>"방 불 켜 줘"가 적힌 뒤 방이 밝아질 때까지</span></button>
+<button data-t="13.2,16.7" type="button"><b class="num">0.4초</b><span>"방 불 꺼 줘"가 적힌 뒤 방이 어두워질 때까지</span></button>
+</div>
+<p><a href="https://youtu.be/ukfWgdJFxoY">목소리까지 들리는 원본 영상 (0:18) ↗</a></p>
+</div>
+</div>
+<div class="duo">
+<article><h3>PC의 사나리</h3><p>그래픽카드 한 장에서 도는 8B 모델이 모니터 화면을 읽고 1.45초 만에 답했습니다. 대화를 기억하고, 고쳐 준 답은 다음 대화부터 따라 합니다.</p><p><a href="#p-llm">로컬 LLM 사나리 보기</a></p></article>
+<div class="lend"><p>PC가 켜져 있으면<br/><strong>목소리와 로컬 모델을 빌려줌</strong></p></div>
+<article><h3>방의 사나리</h3><p>라즈베리 파이가 말을 알아듣고 ESP32 보드가 방을 움직입니다. PC가 꺼져 있을 때는 미리 만들어 둔 음성과 온라인 음성으로 대답을 이어 갑니다.</p><p><a href="#p-pi">SmartPiot 보기</a></p></article>
+</div>
+</div>
+</section>
 <section class="ai" id="ai">
 <div class="wrap">
 <h2>LLM을 내 PC에 올리고, 고치고, 잽니다</h2>
@@ -706,19 +1029,74 @@ p,li,dd,caption span{text-wrap:pretty}
 <p class="ai-more"><a class="btn" href="ai/">측정 과정까지 자세히 보기</a><span>학습 코드, 전체 측정값, 확인하지 못한 것까지 적었습니다.</span></p>
 </div>
 </section>
+<section class="art" id="art">
+<div class="wrap">
+<h2>게임에 들어갈 그림을 노트북에서 그렸습니다</h2>
+<p class="lead">직접 만든 공포 게임 InfiniteRoom의 물건과 방을 이미지 생성 모델로 그렸습니다. 그래픽 메모리 6GB 노트북에서 한 장에 2분 30초 안팎, 하루 동안 152장을 그렸습니다. 그림을 뽑는 일보다 게임 화면에 어울리게 만드는 일이 더 어려웠습니다.</p>
+<div class="desk" data-s="1" id="desk">
+<figure>
+<div class="frame">
+<img alt="어두운 방의 탁자에 처음 그린 저울을 올린 게임 화면" height="810" loading="lazy" src="img/art-scales-1.webp" width="1440"/>
+<img alt="같은 자리에 수채화풍으로 다시 그린 저울을 올린 게임 화면" aria-hidden="true" height="810" loading="lazy" src="img/art-scales-2.webp" width="1440"/>
+<img alt="빛과 그림자까지 맞춘 저울을 올린 게임 화면" aria-hidden="true" height="810" loading="lazy" src="img/art-scales-3.webp" width="1440"/>
+</div>
+<figcaption><span aria-label="탁자에 올릴 물건" class="langs" role="group"><button aria-pressed="true" data-i="scales" type="button">저울</button><button aria-pressed="false" data-i="water" type="button">성수병</button><button aria-pressed="false" data-i="mirror" type="button">손거울</button></span><span>게임을 실행해 찍은 화면</span></figcaption>
+</figure>
+<ol class="steps">
+<li><button aria-pressed="true" data-s="1" type="button"><b>1</b><strong>처음 그린 그림</strong><span>물건만 보면 잘 그렸습니다. 하지만 수채화로 그린 방에 올리면 사진을 오려 붙인 것처럼 떠 보입니다.</span></button></li>
+<li><button aria-pressed="false" data-s="2" type="button"><b>2</b><strong>수채화풍으로 다시 그린 그림</strong><span>방과 물건의 화풍을 맞추려고 처음부터 다시 그렸습니다. 붓 자국과 번진 물감이 방 그림과 이어집니다.</span></button></li>
+<li><button aria-pressed="false" data-s="3" type="button"><b>3</b><strong>빛과 그림자까지 맞춘 그림</strong><span>테두리에 남은 흰 점을 안쪽 색으로 바꾸고, 창문에서 드는 달빛 방향으로 음영을 넣었습니다. 탁자에는 그림자와 붉은 잉크 자국을 깔았습니다.</span></button></li>
+</ol>
+</div>
+</div>
+<figure class="shelf"><picture><source height="600" media="(max-width:760px)" srcset="img/art-shelf-m.webp" width="1080"/><img alt="나침반, 구슬, 반지, 성배, 책, 열쇠, 곰인형, 저울, 시계, 라디오, 모래시계, 바이올린, 사과 등 게임에 들어간 물건 그림 45개" height="456" loading="lazy" src="img/art-shelf.webp" width="2280"/></picture><figcaption>게임에 들어간 물건 104개 가운데 45개</figcaption></figure>
+<div class="wrap">
+<div class="how">
+<h3>한국어 문장을 LLM이 읽고 그립니다</h3>
+<p>그림 모델 Qwen-Image는 글을 읽는 자리에 LLM을 씁니다. 사나리와 같은 계열인 Qwen3-VL 8B입니다. 그래서 게임 데이터에 적어 둔 한국어 설명을 번역하지 않고 그대로 넣었습니다. 영어로는 화풍만 적었습니다.</p>
+<ul class="said">
+<li><img alt="초록 불꽃이 타는 마개 달린 유리병" height="360" loading="lazy" src="img/ai-say-jar.webp" width="360"/><p>“영혼을 가두는 유리병, 초록빛 도깨비불이 갇혀있는 밀폐 병”</p></li>
+<li><img alt="손잡이가 달린 낡은 라디오" height="360" loading="lazy" src="img/ai-say-radio.webp" width="360"/><p>“속삭이는 진공관 라디오, 외계 차원의 속삭임을 내보내는 낡은 라디오”</p></li>
+<li><img alt="렌즈가 큰 낡은 카메라" height="360" loading="lazy" src="img/ai-say-camera.webp" width="360"/><p>“영혼을 찍는 즉석카메라, 사진이 찍히면 영혼의 일부가 인화지에 갇히는 카메라”</p></li>
+<li><img alt="물감이 흘러내리는 황금빛 사과" height="360" loading="lazy" src="img/ai-say-apple.webp" width="360"/><p>“썩지 않는 황금빛 사과, 수백 년 동안 신선함을 유지하는 독사과”</p></li>
+</ul>
+<p class="tally">실제로 넣은 문장과 나온 그림입니다. 이렇게 그린 81장 가운데 <strong>72장</strong>에 문장 속 물건이 그대로 그려졌습니다. <a href="ai/#image">빗나간 그림까지 보기</a></p>
+<ol class="flow"><li>어떤 물건인지 글로 쓰기</li><li class="llm">LLM이 글을 읽음</li><li>그림 모델이 그림</li><li>테두리와 빛 보정</li><li>게임에 넣기</li></ol>
+</div>
+<ul class="art-pts">
+<li><h4>지우지 않고 처음부터 투명하게</h4><p>배경을 지우는 프로그램을 쓰면 물건 둘레에 흰 테두리가 남았습니다. 투명한 배경까지 한 번에 그리는 모델로 바꿔 지우는 단계를 없앴습니다.</p></li>
+<li><h4>도구에 없는 기능은 직접 추가</h4><p>이미지 생성 도구 ComfyUI의 코드를 고쳐, 글을 읽는 단계에 그림의 가로세로 크기와 참고 그림을 바로 넣을 수 있게 했습니다.</p></li>
+<li><h4>실패하면 다시, 그래도 안 되면 다음으로</h4><p>오류가 나거나 5분을 넘기면 시작값을 바꿔 세 번까지 다시 그립니다. 한 장이 막혀도 나머지 그림은 계속 나옵니다.</p></li>
+</ul>
+<div class="styles">
+<h3>같은 인물을 화풍만 바꿔 500장</h3>
+<p>모델과 추가 학습 파일(LoRA)⁠에 따라 그림이 어떻게 달라지는지 보려고, 직접 정한 인물 한 명을 모델 3종, LoRA 12종, 화풍 묶음 25개로 그려 비교했습니다. 아래는 먼저 그린 24장짜리 비교표입니다. 그림은 RTX 4070 PC에서 그렸습니다.</p>
+<figure class="mx">
+<div aria-hidden="true" class="cols"><span>파스텔</span><span>입체 음영</span><span>팝아트</span><span>일러스트</span></div>
+<div aria-hidden="true" class="rows"><span>WAI-Illustrious</span><span>Mistoon</span><span>JANKU</span></div>
+<picture><source height="1230" media="(max-width:760px)" srcset="img/art-styles-m.webp" width="818"/><img alt="금발에 초록 눈, 초록 앞치마를 입은 같은 인물을 모델 3종(WAI-Illustrious, Mistoon, JANKU)과 화풍 4종(파스텔, 입체 음영, 팝아트, 일러스트), LoRA 2가지로 그린 그림 24장" height="582" loading="lazy" src="img/art-styles.webp" width="1562"/></picture>
+<figcaption>가로줄은 모델, 세로줄은 화풍입니다. <span class="w">한 칸의 두 장 가운데 왼쪽은 화풍을 바꾸는 LoRA, 오른쪽은 선과 눈을 다듬는 LoRA를 썼습니다.</span><span class="n">한 칸의 두 장 가운데 위는 화풍을 바꾸는 LoRA, 아래는 선과 눈을 다듬는 LoRA를 썼습니다.</span></figcaption>
+</figure>
+<div class="two">
+<div><h4>그림 한 장으로 움직이는 그림</h4><p>그림 한 장에서 24장짜리 반복 동작을 만들어 게임용 시트로 묶었습니다. 테두리까지 AI에 맡기면 장마다 굵기가 달라 떨려 보여서, 테두리는 계산으로 똑같이 그렸습니다.</p></div>
+<div><h4>자세 대신 윤곽선으로 구도 잡기</h4><p>사람의 뼈대를 찾는 프로그램은 만화 그림에서 사람을 찾지 못했습니다. 밑그림의 윤곽선을 따라 그리게 바꿔 구도를 맞췄습니다.</p></div>
+</div>
+</div>
+</div>
+</section>
 <section id="projects">
 <div class="wrap">
 <h2>지금까지 만든 프로젝트</h2>
 <p class="lead">LLM⁠·AI 작업을 앞에 모았습니다. 팀 프로젝트는 제가 맡은 부분만 적었습니다. 화면을 누르면 크게 볼 수 있습니다.</p>
 <div class="filter-bar">
 <div aria-label="분야별 프로젝트 필터" class="filters" role="group">
-<button aria-pressed="true" data-filter="all" type="button">전체 보기 (18)</button>
-<button aria-pressed="false" data-filter="ai" type="button">LLM · AI (7)</button>
+<button aria-pressed="true" data-filter="all" type="button">전체 보기 (19)</button>
+<button aria-pressed="false" data-filter="ai" type="button">LLM · AI (8)</button>
 <button aria-pressed="false" data-filter="iot" type="button">IoT · 임베디드 (2)</button>
 <button aria-pressed="false" data-filter="app" type="button">앱 · 플랫폼 (4)</button>
-<button aria-pressed="false" data-filter="game" type="button">게임 · 엔진 · 모듈 (9)</button>
+<button aria-pressed="false" data-filter="game" type="button">게임 · 엔진 · 모듈 (10)</button>
 </div>
-<span aria-live="polite" class="filter-count" id="filter-status">전체 18개 프로젝트 표시 중</span>
+<span aria-live="polite" class="filter-count" id="filter-status">전체 19개 프로젝트 표시 중</span>
 </div>
 <div class="featured-list">
 <!-- Flagship 1: LTE CCTV -->
@@ -762,6 +1140,59 @@ p,li,dd,caption span{text-wrap:pretty}
 </tbody>
 </table>
 <div class="tags"><span>PyTorch</span><span>QLoRA · PEFT</span><span>llama.cpp (GGUF)</span><span>Qwen3-VL</span><span>Qwen3-TTS</span><span>CUDA Graph</span><span>FastAPI</span><span>Live2D</span></div>
+</article>
+<article class="p-card flagship" data-cat="iot ai" id="p-pi">
+<div class="flag-grid">
+<div>
+<div class="p-meta"><span class="ai-tag">LLM⁠·AI</span><span>2026.05 – 2026.12 · 1인 설계⁠·개발 (121 커밋)</span></div>
+<h3>SmartPiot <span class="sub">말로 움직이는 방. 라즈베리 파이와 ESP32로 만든 스마트홈</span></h3>
+<p class="p-desc">방 전등과 스탠드, 컴퓨터, 노트북, 선풍기, TV를 말과 휴대폰, 7인치 화면, 갤럭시 워치로 움직입니다. 라즈베리 파이 서버와 보드에 올리는 프로그램, Android 앱, 벽 스위치를 누르는 모터 장치까지 혼자 만들었습니다. 이 방에서 대답하는 목소리가 사나리입니다.</p>
+<p class="ai-go"><a href="#sanari">방에 직접 말 걸어 보기</a></p>
+<div class="p-links"><a class="link-cta" href="https://youtu.be/ukfWgdJFxoY">실제 방에서 찍은 영상 (0:18) ↗</a></div>
+</div>
+<div class="vis-stack">
+<div class="phones">
+<figure><img alt="방 전등과 스탠드를 켜고 끄는 휴대폰 앱 화면" height="922" loading="lazy" src="img/smartpiot-app-lights.webp" width="540"/><figcaption>전등과 스탠드</figcaption></figure>
+<figure><img alt="컴퓨터 전원 켜기, 안전 종료, 화면 잠금 같은 단축키가 있는 휴대폰 앱 화면" height="922" loading="lazy" src="img/smartpiot-app-pc.webp" width="540"/><figcaption>컴퓨터 전원과 단축키</figcaption></figure>
+<figure><img alt="선풍기와 TV 리모컨이 있는 휴대폰 앱 화면" height="922" loading="lazy" src="img/smartpiot-app-ir.webp" width="540"/><figcaption>선풍기와 TV 리모컨</figcaption></figure>
+</div>
+<div class="vis-row">
+<figure><img alt="방 전등, 스탠딩 조명, 취침 모드, 외출 모드, 귀가 모드, 선풍기 버튼이 있는 7인치 화면" height="480" loading="lazy" src="img/smartpiot-lights.jpg" width="800"/><figcaption>라즈베리 파이의 7인치 화면. 취침, 외출, 귀가를 한 번에</figcaption></figure>
+<figure><img alt="음성 명령을 듣는 중이라는 표시와 조명, 선풍기 대화 기록이 보이는 7인치 화면" height="480" loading="lazy" src="img/smartpiot-voice.jpg" width="800"/><figcaption>이름을 부르면 8초 동안 듣는 대화 화면</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="ai-note"><h4>LLM 하나가 막혀도 대화가 이어집니다</h4><p>규칙에 없는 말만 LLM에 보냅니다. 하나가 답하지 않으면 다음으로 넘어갑니다. LLM이 답 앞에 붙인 감정 표시에 맞춰 목소리를 고릅니다.</p><ol class="flow"><li>Gemini API</li><li>PC의 로컬 모델 (Ollama)</li><li>라즈베리 파이의 명령줄 도구</li></ol></div>
+<div class="why">
+<div><h4>불을 켜는 일은 LLM에 묻지 않습니다</h4><p>"불 켜 줘" 같은 말은 규칙으로 바로 처리합니다. 대화는 몇 초 기다릴 수 있어도 불은 말하자마자 켜져야 하기 때문입니다. 자주 하는 대답은 목소리도 미리 만들어 둡니다.</p></div>
+<div>
+<dl class="spans num">
+<div><dt>규칙으로 처리한 명령</dt><dd style="--a:.57;--b:1.39"><i></i><span>0.57~1.39초</span></dd></div>
+<div class="llm"><dt>LLM이 답한 대화</dt><dd style="--a:1.74;--b:9.61"><i></i><span>1.74~9.61초</span></dd></div>
+<div><dt>미리 만든 목소리</dt><dd style="--a:0;--b:.28"><i></i><span>0.28초</span></dd></div>
+<div><dt>새로 만든 목소리</dt><dd style="--a:1.8;--b:2.2"><i></i><span>1.8~2.2초</span></dd></div>
+</dl>
+<p class="src">막대 하나가 가장 빠른 값부터 느린 값까지입니다. 가로 전체가 10초이고, 2026년 11월 4일 시험 기록입니다.</p>
+</div>
+</div>
+<ul class="p-points">
+<li><strong>신호가 닿았는지 확인</strong> 컴퓨터와 노트북에는 와이파이를 거치지 않고 보드끼리 직접 신호를 보냅니다. 45ms 안에 받았다는 답이 없으면 세 번까지 다시 보냅니다.</li>
+<li><strong>두 번 보내도 되는 명령만 다시</strong> 휴대폰 앱은 막힌 길을 피해 세 가지 길로 차례로 보냅니다. 켜기와 끄기는 두 번 가도 결과가 같아 다시 보내지만, 누를 때마다 뒤집히는 명령은 다시 보내지 않습니다.</li>
+<li><strong>끊기면 스스로 복구</strong> 집 밖에서 들어오는 길은 작은 라즈베리 파이가 맡아 1분마다 직접 접속해 봅니다. 세 번 연속 실패하면 그 길만 다시 엽니다.</li>
+<li><strong>벽에 넣은 뒤에도 무선으로 수정</strong> 보드를 떼지 않고 브라우저에서 새 프로그램을 올립니다. 스탠드 보드는 따로 열어 준 3분 동안만 새 프로그램을 받습니다.</li>
+</ul>
+<table class="models" role="table">
+<caption>기기마다 움직이는 방법이 다릅니다</caption>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">기기</th><th role="columnheader" scope="col">보드</th><th role="columnheader" scope="col">움직이는 방법</th><th role="columnheader" scope="col">신호</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">방 전등</th><td data-l="보드" role="cell">ESP8266</td><td data-l="방법" role="cell">모터가 벽 스위치를 누르고, 누른 직후 힘을 뺌</td><td data-l="신호" role="cell">와이파이로 한 번 보내고 응답 확인</td></tr>
+<tr role="row"><th role="rowheader" scope="row">스탠드</th><td data-l="보드" role="cell">ESP-01S</td><td data-l="방법" role="cell">릴레이가 전원을 잇고 끊음</td><td data-l="신호" role="cell">와이파이로 보내고, 실패하면 보드끼리 직접</td></tr>
+<tr role="row"><th role="rowheader" scope="row">컴퓨터</th><td data-l="보드" role="cell">ESP32-C3</td><td data-l="방법" role="cell">릴레이가 본체의 전원 단추를 대신 누르고, 블루투스 키보드로 단축키를 누름</td><td data-l="신호" role="cell">보드끼리 직접 보내고 도착 확인</td></tr>
+<tr role="row"><th role="rowheader" scope="row">노트북</th><td data-l="보드" role="cell">ESP32-C3</td><td data-l="방법" role="cell">모터가 전원 단추를 누름. 이미 켜져 있으면 누르지 않음</td><td data-l="신호" role="cell">보드끼리 직접 보내고 도착 확인</td></tr>
+<tr role="row"><th role="rowheader" scope="row">선풍기, TV</th><td data-l="보드" role="cell">LOLIN D32</td><td data-l="방법" role="cell">리모컨 신호를 그대로 흉내 냄</td><td data-l="신호" role="cell">적외선</td></tr>
+</tbody>
+</table>
+<div class="tags"><span>Gemini API · Ollama</span><span>Python (FastAPI)</span><span>ESP32 · ESP8266 (C++)</span><span>ESP-NOW</span><span>NimBLE 블루투스 키보드</span><span>38kHz 적외선</span><span>GPT-SoVITS</span><span>Android · Wear OS</span><span>Tailscale VPN</span></div>
 </article>
 <article class="p-card flagship" data-cat="ai" id="p-comic">
 <div class="flag-grid">
@@ -827,73 +1258,6 @@ p,li,dd,caption span{text-wrap:pretty}
 
 </ul><div class="tags"><span>MCP</span>
 <span>JavaScript (ES Modules)</span><span>Electron · C# WebView2</span><span>Capacitor (Android)</span><span>Google Calendar &amp; Drive API</span><span>OAuth 2.0 PKCE</span>
-</div>
-</article>
-<article class="p-card flagship" data-cat="iot ai" id="p-pi">
-
-<div class="flag-grid">
-<div><div class="p-meta"><span class="ai-tag">LLM⁠·AI</span>
-<span class="badge b-iot">임베디드 · 엣지 AI 스마트홈</span>
-<span>2026.05 – 2026.11 · 1인 설계⁠·개발 (123 커밋)</span>
-<span class="b-vis">개인 비공개 (SmartPiot · SANARI_tts · YouSync)</span>
-</div>
-<h3>SmartPiot <span class="sub">초저지연 자가치유 스마트홈 &amp; LLM 음성 비서</span></h3>
-<p class="p-desc">상용 IoT의 클라우드 지연과 구독 의존을 없애기 위해 라즈베리 파이 중앙 허브부터 ESP32 무선 마스터, 물리 스위치⁠·노트북⁠·조명 엣지 노드, GPT-SoVITS 감정형 음성 합성 서버, 5TB 클라우드 음악 자동 동기화(YouSync), 갤럭시 워치 앱까지 직접 설계한 올인원 홈 생태계입니다.</p>
-
-
-<div class="p-links">
-<a class="link-cta" href="https://youtu.be/ukfWgdJFxoY">실기기 구동 영상 (0:18) ↗</a>
-</div>
-</div>
-<div class="vis-stack"><figure><img alt="배선과 보드 위에서 음성 대화 화면이 켜져 있는 SmartPiot 7인치 터치 화면" height="720" loading="lazy" src="img/smartpiot-device.jpg" width="1280"/><figcaption>실제로 쓰고 있는 7인치 터치 화면 (시연 영상 장면)</figcaption></figure>
-
-<div class="vis-row">
-<figure>
-<img alt="방 전등, 스탠딩 조명, 취침 모드, 외출 모드, 귀가 모드, 선풍기 버튼이 있는 SmartPiot 조명 제어 화면" height="480" loading="lazy" src="img/smartpiot-lights.jpg" width="800"/>
-<figcaption>조명과 생활 루틴 제어 (라즈베리 파이 화면)</figcaption>
-</figure>
-<figure>
-<img alt="음성 명령을 듣는 중이라는 표시와 조명, 선풍기 제어 대화 기록이 보이는 SmartPiot 음성 허브 화면" height="480" loading="lazy" src="img/smartpiot-voice.jpg" width="800"/>
-<figcaption>음성 비서 사나리의 실시간 대화</figcaption>
-</figure>
-</div>
-</div>
-</div><div class="ai-note"><h4>LLM 하나가 막혀도 대화가 이어집니다</h4><p>기기 명령은 규칙으로 바로 실행하고, 나머지 대화만 LLM에 보냅니다. 하나가 답하지 않으면 다음으로 넘어갑니다. LLM이 답 앞에 붙인 감정 표시에 맞춰 목소리를 고릅니다.</p><ol class="flow"><li>Gemini API</li><li>PC의 로컬 모델 (Ollama)</li><li>라즈베리 파이의 명령줄 도구</li></ol></div><ul class="p-points">
-<li><strong>TCP 소켓 고갈 돌파 (ESP-NOW Zero-Socket)</strong> MCU의 LWIP 동시 소켓 제한(4~8개)⁠으로 인한 프리징을 해결하려 TCP/IP를 거치지 않고 ESP-NOW 신호를 한 번에 뿌리는 방식으로 바꿔 제어 지연을 <strong>180ms에서 0.5ms 이하</strong>로 줄였습니다.</li>
-<li><strong>밀폐 스위치 발열⁠·소음 진압</strong> 벽면 스위치 내부 온도가 55.4°C까지 오르고 서보 고주파음이 나던 문제를 Wi-Fi 출력 11dBm 감쇄, FreeRTOS 모뎀 슬립, 동작 직후 PWM 분리⁠·0V 강제 접지로 해결해 <strong>30.2°C 상온⁠·완전 무소음(0dB)</strong>⁠을 달성했습니다.</li>
-<li><strong>브라운아웃 채터링 제거 &amp; 무선 Web-OTA</strong> 릴레이 코일 100mA 돌입전류로 인한 전압 강하 리셋을 규명해 3중 350ms 디바운스와 전원 커패시터로 오동작을 0%⁠로 잡았고, <code>1.96MB</code> 커스텀 파티션 분할과 4중 워치독으로 벽 매립 상태 10초 무선 업데이트와 무중단 운용을 구현했습니다.</li>
-<li><strong>제로갭 TTS &amp; 멀티 디바이스</strong> 상용구 WAV 사전 캐싱과 문장 청크 파이프라이닝, Web Audio 타임라인 스케줄링으로 음성 응답을 0.05~0.6초로 단축하고 Android 앱⁠·Wear OS 회전 베젤 타일⁠·BLE HID 노트북 제어까지 연결했습니다.</li>
-</ul><div aria-label="SmartPiot 아키텍처 및 실측 벤치마크" class="iot-panel">
-<h4>시스템 토폴로지 &amp; 실측 개선 지표</h4>
-<div class="arch-flow">
-<div class="arch-node"><strong>워치 · Android · 웹 · 음성</strong><span>Wear OS 타일 / PWA / STT</span></div>
-<div class="arch-arrow">↓ HTTPS · Tailscale Zero-Trust</div>
-<div class="arch-node"><strong>Raspberry Pi 3 중앙 허브</strong><span>FastAPI · NLU · YouSync 5TB</span></div>
-<div class="arch-arrow">↓ REST / 제로갭 GPT-SoVITS 음성합성</div>
-<div class="arch-node"><strong>LOLIN D32 하드웨어 마스터</strong><span>ESP-NOW 송신기 · 38kHz IR</span></div>
-<div class="arch-arrow">↓ 2.4GHz ESP-NOW 직결 (소켓 0개 · 0.5ms)</div>
-<div class="arch-node"><strong>ESP32-C3 / ESP-01 엣지 노드</strong><span>전등 서보 · 노트북 BLE HID · 릴레이</span></div>
-</div>
-<div class="metrics">
-<div class="m-row">
-<div class="m-head"><span>제어 지연 (180ms → 0.5ms)</span><b>⁠약 360배 단축</b></div>
-<div class="m-bar"><i style="width:97%"></i></div>
-</div>
-<div class="m-row">
-<div class="m-head"><span>매립 스위치 온도 (55.4°C → 30.2°C)</span><b>25.2°C 냉각 · 0dB</b></div>
-<div class="m-bar"><i style="width:88%"></i></div>
-</div>
-<div class="m-row">
-<div class="m-head"><span>릴레이 토글 채터링 (75% → 0.00%)</span><b>⁠오동작 완전 제거</b></div>
-<div class="m-bar"><i style="width:100%"></i></div>
-</div>
-<div class="m-row">
-<div class="m-head"><span>음성 비서 첫 응답 (3.2s → 0.05~0.6s)</span><b>⁠캐싱 · 청크 스트리밍</b></div>
-<div class="m-bar"><i style="width:92%"></i></div>
-</div>
-</div>
-</div><div class="tags"><span>Gemini API · Ollama</span>
-<span>Python (FastAPI)</span><span>ESP32 / ESP8266 (C/C++, FreeRTOS)</span><span>ESP-NOW</span><span>NimBLE Bluetooth HID</span><span>38kHz IR</span><span>GPT-SoVITS</span><span>Android &amp; Wear OS</span><span>Tailscale VPN</span>
 </div>
 </article>
 <article class="p-card flagship" data-cat="game" id="p-cow">
@@ -990,6 +1354,32 @@ p,li,dd,caption span{text-wrap:pretty}
 
 
 
+
+<article class="p-card wide-card" data-cat="game ai" id="p-room">
+<div class="split">
+<div class="vis-stack">
+<figure><img alt="달빛이 드는 어두운 오두막 방. 책장 앞에 두꺼운 책이 놓여 있고 오른쪽에 쇠 장식이 달린 나무 문이 있다" height="721" loading="lazy" src="img/art-library.webp" width="1280"/><figcaption>책장이 있는 방. 방과 책, 문까지 모두 AI로 그린 그림</figcaption></figure>
+<figure><img alt="가로 다섯 세로 다섯 칸 가방에 나침반과 성수병, 천사상 같은 물건이 들어 있고 오른쪽에 나침반 설명이 있는 화면" height="824" loading="lazy" src="img/art-bag.webp" width="1169"/><figcaption>크기가 다른 물건을 돌려 가며 맞춰 넣는 가방</figcaption></figure>
+</div>
+<div>
+<div class="p-meta"><span class="ai-tag">LLM⁠·AI</span>
+<span class="badge b-game">공포 게임 · Godot 4.7</span>
+<span>2026.11 · 1인 개발</span>
+<span class="b-vis">개인 비공개</span>
+</div>
+<h3>InfiniteRoom <span class="sub">같은 물건이 사람마다 다르게 반응하는 1인칭 공포 게임</span></h3>
+<p class="p-desc">끝없이 이어지는 방에서 탁자 위의 물건을 조사합니다. 시작할 때 적은 나이, 종교, 학력, 전과에 따라 같은 물건이 가만히 있기도 하고 달려들기도 합니다. <a href="#art">그림을 그린 과정</a>은 위에 따로 적었습니다.</p>
+<details open=""><summary>구현 내용 보기</summary><ul class="p-points">
+<li><strong>물건 100가지, 방 분위기 100가지:</strong> 물건마다 언제 반응하고 얼마나 다치는지를 데이터로 적었습니다. 방에 들어갈 때마다 물건과 분위기를 섞어 냅니다. 물건을 써서 체력을 얻으면 정신력을 잃는 식으로, 이득에는 대가가 따릅니다.</li>
+<li><strong>칸을 맞춰 넣는 가방:</strong> 가로 다섯, 세로 다섯 칸에 크기가 다른 물건을 끌어다 놓고 돌립니다. 빈칸이 줄도록 한 번에 정리하는 단추도 있습니다.</li>
+<li><strong>먼저 간 사람의 기록:</strong> 겪은 만큼만 도감에 적힙니다. 탐색자가 죽으면 그때까지 알아낸 것이 그 방에 남고, 다음 탐색자가 같은 방에 닿으면 이어받습니다.</li>
+</ul></details>
+</div>
+</div>
+<div class="tags">
+<span>Godot 4.7 (GDScript)</span><span>Qwen-Image</span><span>ComfyUI</span><span>Python 그림 보정</span>
+</div>
+</article>
 <article class="p-card wide-card" data-cat="ai" id="p-voice">
 <div class="split">
 <div class="vis-stack">
@@ -1307,9 +1697,11 @@ p,li,dd,caption span{text-wrap:pretty}
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">시기</th><th role="columnheader" scope="col">프로젝트</th><th role="columnheader" scope="col">형태</th><th role="columnheader" scope="col">맡은 일</th><th role="columnheader" scope="col">커밋</th></tr></thead>
 <tbody role="rowgroup">
 <tr class="ai-row" role="row"><td role="cell">2026.09 – 10</td><th role="rowheader" scope="row"><a href="#p-llm">사나리</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">로컬 LLM 비서, LLM과 음성 모델 학습, 음성 가속</td><td role="cell">비공개</td></tr>
+<tr class="ai-row" role="row"><td role="cell">2026.05 – 12</td><th role="rowheader" scope="row"><a href="#p-pi">SmartPiot</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">말로 움직이는 방. 서버, 보드 프로그램, LLM 음성 비서, 휴대폰과 워치 앱</td><td class="num" role="cell">121</td></tr>
+<tr class="ai-row" role="row"><td role="cell">2026.10 – 11</td><th role="rowheader" scope="row"><a href="#art">그림 생성 연구</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">게임 그림 152장 제작과 보정, 모델과 LoRA별 화풍 비교 500장</td><td role="cell">기록 없음</td></tr>
+<tr class="ai-row" role="row"><td role="cell">2026.11</td><th role="rowheader" scope="row"><a href="#p-room">InfiniteRoom</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">직접 만든 AI 그림을 넣은 1인칭 공포 게임</td><td role="cell">기록 없음</td></tr>
 <tr class="ai-row" role="row"><td role="cell">2026.10 – 11</td><th role="rowheader" scope="row"><a href="#p-comic">만화 번역 도구</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">글자 인식, LLM 번역, 한글 넣기</td><td role="cell">기록 없음</td></tr>
 <tr class="ai-row" role="row"><td role="cell">2026.10 – 12</td><th role="rowheader" scope="row"><a href="#p-lq">LifeQuest</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인, 배포 중</td><td role="cell">기획부터 PC⁠·Android 앱 배포, LLM이 할 일을 다루는 MCP 서버</td><td class="num" role="cell">81</td></tr>
-<tr class="ai-row" role="row"><td role="cell">2026.05 – 11</td><th role="rowheader" scope="row"><a href="#p-pi">SmartPiot</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">스마트홈 허브, 펌웨어, LLM 음성 비서, 음악 동기화</td><td class="num" role="cell">123</td></tr>
 <tr class="ai-row" role="row"><td role="cell">2026.10</td><th role="rowheader" scope="row"><a href="#p-voice">음성 데이터 검수 도구</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">녹음 자르기, 받아쓰기, 문장 검수</td><td role="cell">기록 없음</td></tr>
 <tr class="ai-row" role="row"><td role="cell">2026.10</td><th role="rowheader" scope="row"><a href="#p-jut">JuTTag</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">로컬 LLM이 댓글을 쓰는 게임, 1.5B 모델 LoRA 학습</td><td class="num" role="cell">4</td></tr>
 <tr class="ai-row" role="row"><td role="cell">2026.10</td><th role="rowheader" scope="row"><a href="#p-agy">AGYCTL</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">AI 코딩 에이전트를 말로 다루는 위젯</td><td class="num" role="cell">13</td></tr>
@@ -1361,12 +1753,12 @@ p,li,dd,caption span{text-wrap:pretty}
 </article>
 <article class="s-case">
 <div>
-<span class="domain">임베디드 전원 · 열 · 무선 계층</span>
-<h3>릴레이 토글만 누르면 두 번 튀고, 벽 속 스위치가 55.4°C까지 달아오른다</h3>
+<span class="domain">보드 전원 · 모터 · 무선</span>
+<h3>릴레이가 두 번 딸깍이고, 벽 스위치의 모터가 쉬지 않고 떨린다</h3>
 </div>
 <dl>
-<div><dt>원인</dt><dd>모바일 터치 중복 인입에 더해, 릴레이 코일 여자 순간 100mA 돌입전류가 3.3V 전압을 떨어뜨려 MCU가 브라운아웃 리셋되며 재부팅 복원으로 두 번째 클릭음을 냈습니다. 과열과 소음은 20dBm 최대 송신 출력과 서보 PWM 타이머 지터 때문이었습니다.</dd></div>
-<div><dt>해결</dt><dd><strong>UI⁠·허브⁠·노드 3중 350ms 디바운스와 470µF 전원 커패시터</strong>로 채터링을 0%⁠로 없애고, RF 출력을 <strong>11dBm으로 감쇄 + 동작 직후 서보 PWM 분리 및 GPIO 0V 강제 접지</strong>로 30.2°C⁠·0dB 무소음을 달성했습니다.</dd></div>
+<div><dt>원인</dt><dd>휴대폰에서 같은 터치가 두 번 들어오기도 했고, 릴레이가 붙는 순간 전압이 떨어져 보드가 다시 켜지면서 한 번 더 딸깍였습니다. 모터는 스위치를 누른 뒤에도 신호를 계속 받아 떨렸습니다.</dd></div>
+<div><dt>해결</dt><dd>화면과 허브, 릴레이 보드 <strong>세 곳에서 0.35초 안에 다시 온 신호를 버립니다</strong>. 모터는 스위치를 <strong>누른 직후 신호를 완전히 끊고</strong>, 보드의 무선 출력은 최대 20dBm에서 <strong>11dBm대로 낮췄습니다</strong>.</dd></div>
 </dl>
 </article>
 <article class="s-case">
@@ -1443,7 +1835,7 @@ p,li,dd,caption span{text-wrap:pretty}
 <h2>2020 – 2026 성장 기록</h2>
 <p class="lead">게임 속 동기화를 고민하던 경험이 하드웨어와 산업 현장의 연결 문제로, 다시 로컬 LLM을 직접 학습시키고 연결하는 일로 이어졌습니다.</p>
 <ol class="timeline">
-<li class="tl-item now"><span class="tl-year">2026 하반기</span> <span class="ai-tag">LLM⁠·AI</span><h3>로컬 LLM과 음성 모델을 직접 학습시키고 연결하기</h3><p>9B 언어 모델과 음성 모델을 내 PC에서 학습시키고, 화면을 읽고 목소리로 답하는 비서 사나리를 만들었습니다. 만화 번역 도구를 만들고, LifeQuest에는 LLM이 할 일을 다루는 MCP 서버를 붙였습니다. LTE CCTV 관제의 첫 버전과 집에서 쓰는 SmartPiot도 이때 작업했습니다.</p></li>
+<li class="tl-item now"><span class="tl-year">2026 하반기</span> <span class="ai-tag">LLM⁠·AI</span><h3>로컬 LLM과 음성 모델을 직접 학습시키고 연결하기</h3><p>9B 언어 모델과 음성 모델을 내 PC에서 학습시키고, 화면을 읽고 목소리로 답하는 비서 사나리를 만들었습니다. 사나리는 SmartPiot에서 제 방의 불과 컴퓨터도 움직입니다. 공포 게임 InfiniteRoom의 그림은 노트북에서 이미지 생성 모델로 그렸습니다. 만화 번역 도구를 만들고, LifeQuest에는 LLM이 할 일을 다루는 MCP 서버를 붙였습니다. LTE CCTV 관제의 첫 버전도 이때 만들었습니다.</p></li>
 <li class="tl-item"><span class="tl-year">2025.12 – 2026 중반</span><h3>Steam에 출시한 협동 게임</h3><p>Jumping Cow의 메인 프로그래머로 네 명이 함께 하는 멀티플레이와 네 개 언어 지원을 맡았습니다. 갈라지는 이야기를 쓰는 웹소설 플랫폼 Bivela의 편집기와 서버를 개발했고, 모아 둔 모듈 8개를 합친 Project-JYS도 만들었습니다.</p></li>
 <li class="tl-item"><span class="tl-year">2024 – 2025</span><h3>팀 게임과 재사용 모듈</h3><p>언리얼로 졸업작품 DUAT와 CoraLray를, 유니티로 Project-S를 팀과 만들었습니다. 대화, 인벤토리, 저장을 매번 다시 짜는 일이 반복돼 독립 모듈로 떼어 내기 시작했습니다.</p></li>
 <li class="tl-item"><span class="tl-year">2022</span><h3>VR과 네트워크 입문</h3><p>글로벌 게임잼에서 만든 Switch OFF와 한옥이 무대인 송소고택으로 VR 공포 게임 두 편을 만들었고, 청강문화산업대학교에서 만든 VR 게임 The Bunker를 AR/VR Festa에 출품했습니다. UDP로 두 사람을 잇는 CatRun으로 실시간 동기화를 처음 다뤘습니다.</p></li>
@@ -1456,12 +1848,12 @@ p,li,dd,caption span{text-wrap:pretty}
 <p class="lead">문제를 해결하기 위해 실제로 작성하고 배포⁠·운용해 본 기술들입니다.</p>
 <dl class="stack-dl">
 <div class="ai-row">
-<dt>LLM · 음성 AI</dt>
-<dd>PyTorch, LoRA · QLoRA 파인튜닝, Qwen3-VL, Qwen3-TTS, CUDA Graph, llama.cpp(GGUF), VLM⁠·OCR 데이터셋 파이프라인, GPT-SoVITS, Gemini API, Ollama, MCP 서버</dd>
+<dt>LLM · 음성 · 그림 AI</dt>
+<dd>PyTorch, LoRA · QLoRA 파인튜닝, Qwen3-VL, Qwen3-TTS, CUDA Graph, llama.cpp(GGUF), VLM⁠·OCR 데이터셋 파이프라인, GPT-SoVITS, Gemini API, Ollama, MCP 서버, ComfyUI, Qwen-Image, SDXL, ControlNet, Wan 2.2</dd>
 </div>
 <div>
 <dt>임베디드 · IoT</dt>
-<dd>ESP32 / ESP8266 (C/C++, FreeRTOS, ESP-NOW, NimBLE BLE HID, 38kHz IR, 커스텀 파티션 Web-OTA), Raspberry Pi</dd>
+<dd>ESP32 / ESP8266 (C/C++, FreeRTOS, ESP-NOW, NimBLE BLE HID, 38kHz IR, Web-OTA), Raspberry Pi</dd>
 </div>
 <div>
 <dt>영상 · 현장 통신</dt>
@@ -1509,18 +1901,24 @@ btns.forEach(btn=>btn.addEventListener('click',()=>{
  btns.forEach(b=>b.setAttribute('aria-pressed',b===btn));
  statusEl.textContent=`${names[f]} ${shown}개 프로젝트 표시 중`;
 }));
-
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,cow=document.getElementById('cow'),pause=document.getElementById('pause'),again=document.getElementById('again'),chans=document.querySelectorAll('.channels button');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,pause=document.getElementById('pause'),again=document.getElementById('again'),chans=document.querySelectorAll('.channels button'),MOVES=['feed-llm','feed-art','feed-comic'];
 let wants=!still;
-const sync=()=>{const on=!document.getElementById('feed-cow').hidden;pause.hidden=!on;again.hidden=!document.querySelector('#feed-llm:not([hidden]),#feed-comic:not([hidden])')||still;pause.textContent=wants?'영상 멈추기':'영상 재생';if(on&&wants)cow.play().catch(()=>{wants=false;pause.textContent='영상 재생'});else cow.pause()};
+const shown=()=>document.querySelector('.feed:not([hidden])');
+const sync=()=>{const f=shown(),v=f.querySelector('video'),say=()=>pause.textContent=wants?'영상 멈추기':'영상 재생';pause.hidden=!v;again.hidden=still||!MOVES.includes(f.id);say();
+ document.querySelectorAll('.feed video').forEach(x=>{if(x!==v||!wants)x.pause()});if(v&&wants)v.play().catch(()=>{if(shown()===f){wants=false;say()}})};
 pause.addEventListener('click',()=>{wants=!wants;sync()});
+// 실제 방 영상의 자막. 시각은 영상을 한 장면씩 넘기며 잰 값이다. 노란색은 방과 사나리의 반응
+const CUE=[[0,'이름을 부르길 기다리는 중'],[1.6,'이름을 부르자 깨어남'],[2.25,'사나리가 듣는 중'],[5.45,'“방 불 켜 줘”'],[6.16,'방이 밝아짐',1],[6.8,'“네! 방 전등을 켰어요.”',1],[9.35,'이름을 부르길 기다리는 중'],[11.15,'이름을 부르자 깨어남'],[11.65,'사나리가 듣는 중'],[13.62,'“방 불 꺼 줘”'],[14.03,'방이 어두워짐',1],[14.95,'“전등을 껐습니다.”',1],[16.75,'이름을 부르길 기다리는 중']];
+document.querySelectorAll('video[data-cue]').forEach(v=>{const o=v.parentElement.querySelector('.cue');let k=-1;
+ const f=()=>{let i=CUE.length-1;while(i&&v.currentTime<CUE[i][0]-.02)i--;if(i!==k){k=i;o.textContent=CUE[i][1];o.classList.toggle('hot',!!CUE[i][2])}if(!v.paused&&!v.ended)requestAnimationFrame(f)};
+ for(const e of ['play','seeked'])v.addEventListener(e,f);f()});
 // LLM 화면: 기록된 1.45초 동안 화면을 훑은 뒤 대답을 보여 준다. 만화 화면은 원본에서 번역으로 넘어간다
 const llm=document.getElementById('feed-llm'),clock=llm.querySelector('.watch b');let n=0,raf=0;
 const cut=el=>[...el.childNodes].forEach(c=>{if(c.nodeType!==3)return cut(c);const f=document.createDocumentFragment();c.textContent.split(/(?<=\s)/).forEach(w=>{const s=document.createElement('span');s.className='w';s.style.setProperty('--n',n++);s.textContent=w;f.append(s)});c.replaceWith(f)});
 cut(llm.querySelector('.a'));
 const play=async()=>{
  if(still)return;
- const f=document.querySelector('.feed:not([hidden])');if(f.id!=='feed-llm'&&f.id!=='feed-comic')return;
+ const f=shown();if(!MOVES.includes(f.id))return;
  // 휴대폰에서 숨긴 그림은 불러오지 않으므로 보이는 그림만 기다린다. 기다리는 사이 다른 화면으로 바꿨으면 그만둔다
  f.classList.remove('run');cancelAnimationFrame(raf);await Promise.all([...f.querySelectorAll('img')].filter(i=>i.offsetWidth).map(i=>i.decode().catch(()=>{})));
  if(f.hidden)return;void f.offsetWidth;f.classList.add('run');if(f!==llm)return;
@@ -1558,6 +1956,80 @@ const grid=document.querySelector('.card-grid'),all=document.querySelector('[dat
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{grid.hidden=!grid.querySelector('.p-card:not([hidden])')}));
 // 필터로 숨긴 카드로 가는 링크를 누르면 전체 보기로 되돌린 뒤 이동한다
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p-"]');if(a&&document.getElementById(a.hash.slice(1))?.hidden)all.click()});
+
+// ===== 사나리의 방 =====
+// 규칙과 대답은 실제 서버 코드에서 뽑았다(sanari/rules.py). 그림만 움직이고 실제 기기와는 연결하지 않는다
+{
+const RULES=[[[],"[기본] 네, 말씀하세요!","wake_ack"],[["잘래","자러갈래","취침","잘시간","불다꺼","자러감"],"[차분] 방 불과 스탠드를 모두 껐습니다. 좋은 꿈 꾸세요.","routine_sleep"],[["나갈게","외출","나갔다올게","다꺼","모두꺼","전부꺼"],"[차분] 모든 전등과 가전을 껐습니다. 조심히 다녀오세요!","routine_leave"],[["나왔어","들어왔어","집도착","집이야","귀가"],"[기쁨] 어서오세요! 방 전등과 스탠드를 켜두었어요. 환영해요!","routine_welcome"],[["스탠드켜","스탠드불켜","침대조명켜","스탠드좀켜","스탠드불좀켜"],"[기쁨] 스탠드 조명을 켰습니다.","stand_on"],[["스탠드꺼","스탠드불꺼","침대조명꺼","스탠드좀꺼","스탠드불좀꺼"],"[차분] 스탠드 조명을 껐습니다.","stand_off"],[["스탠드토글","스탠드눌러","스탠드스위치"],"[기본] 스탠드 조명을 전환했습니다.","stand_toggle"],[["노트북켜","노트북깨워","노트북전원","노트북웨이크","랩탑켜"],"[기쁨] 노트북 전원 스위치를 작동시켰습니다.","laptop_wake"],[["노트북꺼","노트북종료","노트북끄기","랩탑꺼","랩탑종료"],"[차분] 노트북에 안전 종료 신호를 전송했습니다.","laptop_shutdown"],[["노트북바탕화면","노트북창내려"],"[기쁨] 노트북을 바탕화면으로 전환했습니다.","laptop_win_d"],[["노트북잠궈","노트북잠금","노트북화면잠금"],"[차분] 노트북 화면을 잠갔습니다.","laptop_win_l"],[["노트북창닫기","노트북창닫아"],"[기본] 노트북의 활성 창을 닫았습니다.","laptop_alt_f4"],[["불켜","전등켜","조명켜","불을켜","전등을켜","조명을켜","라이트켜","불좀켜","방환하게","방이환하게"],"[기쁨] 네! 방 전등을 켰어요.","light_on"],[["불꺼","전등꺼","조명꺼","불을꺼","전등을꺼","조명을꺼","소등","불좀꺼","어둡게해줘"],"[차분] 전등을 껐습니다.","light_off"],[["불토글","전등토글","불스위치","불눌러"],"[기본] 방 전등 스위치를 전환했습니다.","light_toggle"],[["컴퓨터켜","본체켜","데스크탑켜","pc켜","pc1켜","컴퓨터좀켜","컴퓨터부팅","컴퓨터전원켜","컴터켜","피시켜","게임할래","컴퓨터할래"],"[기쁨] 컴퓨터(PC 1) 전원을 켰습니다!","pc1_wake"],[["컴퓨터종료","컴퓨터꺼","컴퓨터끄기","본체꺼","데스크탑꺼","pc꺼","pc종료","피시종료","pc1종료","컴터꺼","컴퓨터안전종료"],"[차분] 컴퓨터에 안전 종료 신호를 전송했습니다.","pc1_shutdown"],[["컴퓨터절전","본체절전","pc절전","피시절전","절전모드"],"[차분] 컴퓨터를 절전 모드로 전환했습니다.","pc1_sleep"],[["바탕화면","모든창내려","모든창최소화"],"[기쁨] 컴퓨터 화면을 바탕화면으로 전환했습니다.","pc1_win_d"],[["창닫기","프로그램종료","알트f4","altf4","창닫아"],"[기본] 활성화된 창을 닫았습니다 (Alt+F4).","pc1_alt_f4"],[["화면잠궈","화면잠금","컴퓨터잠궈","컴퓨터잠금","pc잠궈","pc잠금"],"[차분] 컴퓨터 화면을 잠갔습니다.","pc1_win_l"],[["태스크매니저","작업관리"],"[기본] 작업 관리자를 실행했습니다 (Ctrl+Shift+Esc).","task_manager"],[["내컴퓨터","내피시","내pc","탐색기"],"[기본] 파일 탐색기를 열었습니다 (Win+E).","file_explorer"],[["캡처","스니핑툴"],"[기본] 화면 캡처 도구를 실행했습니다 (Win+Shift+S).","screen_capture"],[["컴퓨터재부팅","컴퓨터다시시작","본체재부팅","pc재부팅"],"[기본] 컴퓨터를 다시 시작합니다.","pc1_restart"],[["선풍기켜","선풍기틀어","선풍기좀켜","더워선풍기","바람틀어","바람켜","바람쐬고싶어"],"[기쁨] 선풍기를 켰습니다.","fan_on"],[["선풍기꺼","선풍기정지","선풍기멈춰","바람꺼","선풍기중지"],"[차분] 선풍기를 껐습니다.","fan_off"],[["선풍기회전","바람회전","선풍기돌려","회전해줘"],"[기본] 선풍기 회전을 전환했습니다.","fan_rotation"],[["tv켜","텔레비전켜","티비켜","tv꺼","텔레비전꺼","티비꺼","티비전원","tv전원"],"[기본] TV 전원 신호를 보냈습니다.","tv_power"],[["음소거","뮤트","소리꺼줘"],"[기본] TV를 음소거했습니다.","tv_mute"],[["볼륨올려","음량올려","소리키워"],"[기본] TV 볼륨을 올렸습니다.","tv_vol_up"],[["볼륨내려","음량내려","소리줄여"],"[기본] TV 볼륨을 내렸습니다.","tv_vol_down"]],NAMES=["야 사나리야","하이 나리야","하이 사나리","헤이 나리야","헤이 사나리","헤이 사날이","야 나리야","야 나비야","야 사나리","하이 나리","하이나리야","하이사나리","헤이 나리","헤이나리야","헤이사나리","헤이사날이","사나라야","사나리씨","사나리야","사나이야","사날이씨","사날이야","산아리야","산알이야","샤나리야","싸나리야","야 나리","야 나비","차나리야","하이나리","헤이나리","나니야","나리씨","나리아","나리야","나비씨","나비야","난이야","날이씨","날이아","날이야","누리야","다리야","라리야","마리야","사나라","사나리","사나이","사날이","산아리","산알이","샤나리","싸나리","아리야","차나리","나니","나리","나비","날이","라리","마리","아리"],home=document.getElementById('sanari'),ans=document.getElementById('ans'),trace=document.getElementById('trace'),box=document.getElementById('say-in');
+const SIG={wifi:'와이파이로 한 번 보내고 응답까지 확인합니다.',now:'보드끼리 직접 보냅니다. 도착 확인이 없으면 세 번까지 다시 보냅니다.',ir:'리모컨과 같은 적외선을 쏩니다.',both:'전등에는 와이파이로, 선풍기와 TV에는 적외선으로 보냅니다.'};
+const key='블루투스 키보드가 단축키를 대신 누릅니다.';
+// 동작 이름: [바뀌는 기기, 신호, 움직이는 것]
+const ACT={
+ light_on:[{light:1},'wifi','모터가 벽 스위치를 누릅니다.'],light_off:[{light:0},'wifi','모터가 벽 스위치를 반대로 누릅니다.'],light_toggle:[{light:2},'wifi','모터가 벽 스위치를 누릅니다.'],
+ stand_on:[{stand:1},'wifi','릴레이가 스탠드 전원을 잇습니다.'],stand_off:[{stand:0},'wifi','릴레이가 스탠드 전원을 끊습니다.'],stand_toggle:[{stand:2},'wifi','릴레이가 스탠드 전원을 바꿉니다.'],
+ pc1_wake:[{pc:1},'now','릴레이가 본체의 전원 단추를 대신 누릅니다.'],pc1_shutdown:[{pc:0,lap:0},'now',key],pc1_sleep:[{pc:0},'now',key],pc1_win_l:[{pc:3},'now',key],pc1_restart:[{pc:1},'now',key],
+ pc1_win_d:[{pc:4},'now',key],pc1_alt_f4:[{pc:4},'now',key],task_manager:[{pc:4},'now',key],file_explorer:[{pc:4},'now',key],screen_capture:[{pc:4},'now',key],
+ laptop_wake:[{lap:1},'now','모터가 노트북 전원 단추를 누릅니다. 이미 켜져 있으면 누르지 않습니다.'],laptop_shutdown:[{lap:0},'now',key],laptop_win_d:[{lap:4},'now',key],laptop_win_l:[{lap:4},'now',key],laptop_alt_f4:[{lap:4},'now',key],
+ fan_on:[{fan:1},'ir','선풍기가 리모컨 신호로 알고 켜집니다.'],fan_off:[{fan:0},'ir','선풍기가 리모컨 신호로 알고 꺼집니다.'],fan_rotation:[{fan:4},'ir','선풍기 회전이 바뀝니다.'],
+ tv_power:[{tv:2},'ir','TV 전원이 바뀝니다. 리모컨처럼 켜기와 끄기가 같은 신호입니다.'],tv_mute:[{tv:4},'ir','TV 소리가 꺼집니다.'],tv_vol_up:[{tv:4},'ir','TV 소리가 커집니다.'],tv_vol_down:[{tv:4},'ir','TV 소리가 작아집니다.'],
+ routine_sleep:[{light:0,stand:0},'wifi','전등과 스탠드가 함께 꺼집니다.'],routine_leave:[{light:0,stand:0,fan:0,tv:0},'both','전등과 스탠드, 선풍기, TV를 한꺼번에 끕니다.'],routine_welcome:[{light:1,stand:1},'wifi','전등과 스탠드가 함께 켜집니다.'],
+ wake_ack:[{},0,'8초 동안 다음 말을 기다립니다.']};
+const on={light:0,stand:0,pc:0,lap:0,fan:0,tv:0},esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let turn=0;
+const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms)),cls=(c,v)=>home.classList.toggle(c,!!v);
+const show=()=>{for(const k in on)cls('on-'+k,on[k]);cls('locked',on.pc===3);document.querySelectorAll('.phrases [data-d]').forEach(b=>{const v=on[b.dataset.d];b.textContent=b.dataset.d==='pc'&&v===3?'컴퓨터 꺼 줘':b.dataset[v?0:1]})};
+// 이름을 찾아 떼어 낸다. 음성 인식이 잘못 적은 이름도 같은 이름으로 본다
+const name=t=>{for(const w of NAMES){const i=t.indexOf(w);if(i<0)continue;const rest=(t.slice(0,i).replace(/^(야|헤이|하이|저기)\s*$/,'')+' '+t.slice(i+w.length).replace(/^[,!.~\s]*(야|아)?(?=[,!.~\s]|$)[,!.~\s]*/,'')).trim();return [w,rest]}return ['',t]};
+const line=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+const talk=async text=>{
+ const my=++turn,said=text.trim();if(!said)return;
+ const [w,cmd]=name(said),flat=cmd.toLowerCase().replace(/[\s,.!?~]/g,''),hit=flat?null:'wake_ack';
+ const rule=hit?RULES.find(r=>r[2]===hit):RULES.find(r=>r[0].some(x=>flat.includes(x))),known=/^사나리(야)?$|^나리(야)?$/;
+ const heard=!w?'이름 없이 글로 적은 말은 바로 명령으로 받습니다.':known.test(w)?`"${w}"라고 부른 것을 들었습니다.`:`"${w}"도 사나리로 알아듣습니다. 음성 인식이 이름을 자주 이렇게 적습니다.`;
+ cls('talking',1);document.querySelectorAll('.sig .go').forEach(p=>p.classList.remove('go'));
+ trace.innerHTML=line('이름',heard);ans.textContent='…';await wait(320);if(my!==turn)return;
+ if(!rule){
+  trace.innerHTML+=line('판단',`<b>규칙에 없는 말이라 LLM에 묻습니다.</b>`)+line('순서','Gemini, PC의 로컬 모델, 파이의 명령줄 도구 차례로 묻고, 앞에서 답하면 멈춥니다.')+line('대답','짧게 답하고, 앞에 붙인 감정 표시로 목소리를 고릅니다.')+line('시간','LLM이 답한 대화는 <b class="num">1.74~9.61초</b> 걸렸습니다.');
+  ans.textContent='여기서부터는 LLM이 답합니다. 이 페이지에는 LLM을 연결하지 않았습니다.';cls('talking',0);return;
+ }
+ const [words,reply,act]=rule,[set,sig,move]=ACT[act],found=words.find(x=>flat.includes(x))||'';
+ trace.innerHTML+=line('판단',hit?'이름만 불렀으니 대답하고 기다립니다.':`<b>"${esc(found)}"</b>라는 규칙에 맞아 LLM 없이 처리합니다.`);
+ const ds=Object.keys(set);
+ if(ds.length){const go=k=>document.querySelector(`.sig [data-p=${k}]`).classList.add('go');go('link');await wait(260);if(my!==turn)return;cls('sending',1);ds.forEach(go);trace.innerHTML+=line('신호',SIG[sig]);await wait(420);if(my!==turn)return;ds.forEach(k=>cls('hit-'+k,1))}
+ for(const k of ds){const v=set[k];if(v===2)on[k]=on[k]?0:1;else if(v===4)on[k]=on[k]||0;else on[k]=v}
+ await wait(ds.length?140:0);if(my!==turn)return;
+ show();trace.innerHTML+=line('동작',move)+(ds.length?line('시간','실제 방에서는 <b class="num">0.57~1.39초</b> 걸렸습니다.'):'');
+ const m=reply.match(/^\[(.+?)\]\s*(.+)$/);ans.innerHTML=`${esc(m[2])} <i>${m[1]} 목소리</i>`;
+ await wait(900);if(my!==turn)return;cls('talking',0);cls('sending',0);ds.forEach(k=>cls('hit-'+k,0));document.querySelectorAll('.sig .go').forEach(p=>p.classList.remove('go'));
+};
+document.getElementById('talk').addEventListener('submit',e=>{e.preventDefault();talk(box.value||box.placeholder);box.value=''});
+document.querySelectorAll('.phrases button').forEach(b=>b.addEventListener('click',()=>talk(b.textContent)));
+show();
+// 실제 방 영상: 숫자를 누르면 그 순간부터 보여 주고, 대답이 끝나면 멈춘다. 다른 곳으로 옮기면 멈추지 않는다
+const film=document.querySelector('.real video');let from=0,till=0;
+document.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>{[from,till]=b.dataset.t.split(',').map(Number);film.parentElement.classList.add('on');film.controls=true;film.currentTime=from;film.play().catch(()=>{})}));
+film.addEventListener('seeking',()=>{if(Math.abs(film.currentTime-from)>.4)till=0});
+film.addEventListener('timeupdate',()=>{if(till&&film.currentTime>=till){till=0;film.pause()}});
+}
+
+// ===== 그림 생성 =====
+// 탁자 위 그림을 1, 2, 3 차례로 한 번 넘겨 보여 준다. 단계를 누르면 멈추고, 움직임 줄이기에서는 완성된 그림만 보여 준다
+{
+const desk=document.getElementById('desk'),pics=[...desk.querySelectorAll('.frame img')],steps=[...desk.querySelectorAll('.steps button')],items=[...desk.querySelectorAll('[data-i]')];
+let timer=0,watch;
+const go=n=>{desk.dataset.s=n;steps.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===n));pics.forEach((p,i)=>{if(i+1===n)p.removeAttribute('aria-hidden');else p.setAttribute('aria-hidden','true')})};
+const run=()=>{clearTimeout(timer);if(still)return go(3);go(1);timer=setTimeout(()=>{go(2);timer=setTimeout(()=>go(3),2200)},1800)};
+steps.forEach(b=>b.addEventListener('click',()=>{clearTimeout(timer);watch?.disconnect();go(+b.dataset.s)}));
+items.forEach(b=>b.addEventListener('click',async()=>{
+ watch?.disconnect(); const old=items.find(x=>x.getAttribute('aria-pressed')==='true');if(old===b)return run();
+ clearTimeout(timer);items.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ // 새 그림 세 장을 다 받은 뒤에 한꺼번에 바꾼다
+ const next=await Promise.all([1,2,3].map(async n=>{const i=new Image;i.src=`img/art-${b.dataset.i}-${n}.webp`;await i.decode().catch(()=>{});return i.src}));
+ if(b.getAttribute('aria-pressed')!=='true')return;
+ pics.forEach((p,i)=>{p.src=next[i];p.alt=p.alt.replace(old.textContent,b.textContent)});run();
+}));
+if(still)go(3);else{watch=new IntersectionObserver(e=>{if(e[0].isIntersecting){watch.disconnect();run()}},{threshold:.6});watch.observe(desk.querySelector('.frame'))}
+}
 </script>
 </body>
 </html>
