@@ -457,7 +457,7 @@ logits[0, P-1 : P+T]</code></pre>
 <section id="comic">
  <div class="wrap">
   <h2>만화를 읽고, 옮기고, 다시 그립니다</h2>
-  <p class="lead">말풍선을 찾아 글자를 읽고, LLM으로 번역하고, 원래 글자를 지운 자리에 한글을 넣는 도구입니다. 평소에는 그림까지 함께 보는 Gemini를 쓰지만, 아래는 인터넷 없이 로컬 모델 EXAONE 3.5 2.4B만으로 돌린 첫 결과입니다. 잘된 것을 고르지 않고 그대로 실었습니다.</p>
+  <p class="lead">말풍선을 찾아 글자를 읽고, LLM으로 번역하고, 원래 글자를 지운 자리에 한글을 넣는 도구입니다. 평소에는 그림까지 함께 보는 Gemini를 쓰지만, 아래는 인터넷 없이 로컬 모델 EXAONE 3.5 2.4B를 4비트로 줄여 6GB 노트북에서 돌린 첫 결과입니다. 잘된 것을 고르지 않고 그대로 실었습니다.</p>
   <div class="switch" role="group" aria-label="원본 언어" style="margin-top:34px" id="langs"><button type="button" data-l="en" aria-pressed="true">영어</button><button type="button" data-l="zh" aria-pressed="false">중국어</button><button type="button" data-l="ja" aria-pressed="false">일본어</button></div>
   <div class="comic">
    <figure><div class="wipe" id="wipe"><img class="dst" src="../img/ai-comic-en-2.webp" width="840" height="1125" loading="lazy" alt="말풍선이 한글로 바뀐 만화 한 쪽"><img class="src" src="../img/ai-comic-en-1.webp" width="840" height="1125" loading="lazy" alt="번역하기 전의 만화 한 쪽"><div class="bar"></div><span class="l">원본</span><span class="r">번역</span><input type="range" min="0" max="100" value="50" aria-label="원본과 번역의 경계 옮기기"></div><figcaption>가운데 선을 좌우로 밀어 비교해 보세요. 시험용 그림은 이미지 생성 모델로 만들었습니다.</figcaption></figure>
@@ -481,7 +481,7 @@ logits[0, P-1 : P+T]</code></pre>
     </tbody>
    </table>
    <div><h3>LLM은 시킨 형식을 어깁니다</h3><p>JSON만 답하고 코드 블록 표시는 붙이지 말라고 적었는데도, 중국어 쪽에서는 10번 모두 붙였습니다. 도구가 표시를 걷어 내고 문장 수까지 맞는지 확인해, 그중 9번을 살렸습니다. 나머지 한 번은 따옴표와 괄호의 순서가 뒤바뀌어 쓰지 못했습니다. 이럴 때는 다른 번역기로 넘어갑니다.</p>
-   <p class="soft">6GB 노트북에서 한 쪽에 12~14초가 걸렸고, 그중 10~13초가 번역입니다. 글자 인식의 오류율은 3.4%(379자 중 13자)였습니다.</p></div>
+   <p class="soft">같은 노트북에서 한 쪽에 12~14초가 걸렸고, 그중 10~13초가 번역입니다. 글자 인식의 오류율은 3.4%(379자 중 13자)였습니다.</p></div>
   </div>
  </div>
 </section>
