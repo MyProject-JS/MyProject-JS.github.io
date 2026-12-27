@@ -4,9 +4,13 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>MyProject-JS | 엔지니어링 포트폴리오 (2020–2026)</title>
+<title>MyProject-JS | LLM·AI 엔지니어링 포트폴리오 (2020–2026)</title>
 <meta content="로컬 LLM과 음성 모델 학습부터 유니티·언리얼 멀티플레이 게임, 크로스플랫폼 앱, 윈도우 저수준 도구, ESP32 스마트홈, 산업용 LTE CCTV 관제까지 직접 만들고 연결한 개발 기록." name="description"/>
-<meta content="MyProject-JS | 엔지니어링 포트폴리오" property="og:title"/>
+<meta content="MyProject-JS | LLM·AI 엔지니어링 포트폴리오" property="og:title"/>
+<meta content="https://myproject-js.github.io/portfolio/img/og-main.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
 <meta content="로컬 LLM과 게임, 앱, 하드웨어까지. 막힌 구간을 직접 뚫어 온 2020–2026 프로젝트 기록." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://myproject-js.github.io/portfolio/" property="og:url"/>
@@ -307,12 +311,11 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 .card-grid .vis-row:empty{display:none}
 #p-cora .vis-row .zoom,#p-songso .vis-row .zoom{aspect-ratio:16/9}
 #p-voice .vis-stack img{outline:1px solid var(--line);outline-offset:-1px}
-/* 카드 배치: 보통 카드는 절반, 그림 없는 카드 셋은 한 줄에 나란히, wide-card는 한 줄 전체 */
+/* 카드 배치: 보통 카드는 절반, wide-card는 한 줄 전체 */
 .card-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:row dense}
 .card-grid>.p-card{grid-column:span 3}
 .card-grid>.p-card.wide-card{grid-column:1/-1}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;align-items:start}
-@media(min-width:1100px){.card-grid:not(:has(>.p-card[hidden]))>:is(#p-jut,#p-kvm,#p-agy){grid-column:span 2}}
 .vis-stack .clip{display:grid}
 .clip>video,.clip>.play{grid-area:1/1;min-width:0}
 .clip>.play{position:relative;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
@@ -371,22 +374,208 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
  .plist td:nth-child(3){grid-area:3/2;text-align:right}
 }
 
-/* ===== v4: LLM·AI 페이지로 가는 띠 ===== */
-.ai-band{padding-block:clamp(48px,6vw,80px) 0}
-.ai-box{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px clamp(28px,4vw,60px);align-items:center;padding:clamp(24px,3.6vw,46px);background:var(--sign);border-radius:6px}
-.ai-box h2{font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.28}
-.ai-box p{margin:12px 0 22px;line-height:1.65}
-.ai-box .btn::after{content:"";position:absolute;inset:0;border-radius:6px}
-.ai-box:hover .btn{background:var(--white);color:var(--ink)}
-.ai-box .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.ai-box figure{margin:0}
-.ai-box svg{display:block;width:100%;height:clamp(130px,16vw,190px);overflow:visible}
-.ai-box path{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.ai-box path.d{stroke-width:6}
-.ai-box figcaption{text-wrap:balance;margin-top:14px;padding:0;border:0;background:none;font-size:.9rem;line-height:1.5;color:var(--ink)}
+/* ===== v5: LLM을 맨 앞에 ===== */
+/* 웹 글꼴이 오기 전에 쓰는 맑은 고딕은 Pretendard보다 넓어 줄 수가 달라진다. 폭을 맞춰 화면이 튀지 않게 한다 */
+@font-face{font-family:Pretendard;src:local("Malgun Gothic");size-adjust:87%}
+.ai-tag{display:inline-block;padding:3px 9px;border-radius:4px;background:var(--sign);color:var(--ink);font-size:.84rem;font-weight:800;line-height:1.35;white-space:nowrap}
 .ai-go{margin-top:14px}
 .ai-go a{font-weight:800;text-decoration-color:var(--sign);text-decoration-thickness:4px;text-underline-offset:5px}
-@media(max-width:860px){.ai-box{grid-template-columns:minmax(0,1fr)}.ai-box path{stroke-width:1.5}.ai-box path.d{stroke-width:3.4}}
+.num{font-variant-numeric:tabular-nums}
+
+/* 첫 화면: 큰 화면의 높이를 고정해 채널을 바꿔도 자리가 밀리지 않게 한다 */
+.hero-top{grid-template-columns:minmax(0,1.86fr) minmax(0,1fr);gap:20px 40px}
+.hero-actions{gap:10px}.hero-actions .btn{padding-inline:15px}
+h1{font-size:clamp(2rem,4.75vw,3.95rem)}
+header{background:linear-gradient(var(--sign) calc(100% - 230px),var(--ink) 0)}
+.wall{box-shadow:0 0 0 1px #37424a}
+.screen{aspect-ratio:auto;height:510px;background:#0d1113}
+.channels{grid-template-rows:repeat(6,minmax(0,1fr));height:510px}
+.screen:has(#feed-comic:not([hidden])) .osd{display:none}
+.pause[hidden]{display:none}
+#feed-llm{display:grid;grid-template-rows:auto 1fr auto;color:var(--white)}
+#feed-llm[hidden]{display:none}
+.see{height:212px;overflow:hidden;border-bottom:3px solid var(--sign)}
+.see>div{position:relative}
+.see img{height:auto}
+.hit{position:absolute;border:3px solid var(--sign);border-radius:5px}
+.h1{left:2.7%;top:51%;width:33.6%;height:16%}
+.h2{left:53.7%;top:35%;width:22%;height:15%}
+.beam{position:absolute;inset:0;border-left:3px solid var(--sign);box-shadow:-46px 0 46px 10px rgba(255,207,26,.32);opacity:0}
+.chat{padding:18px 26px 0;align-self:center}
+.chat .q{color:#b8c3c7;font-size:.98rem;line-height:1.5}
+.chat .q b{margin-right:6px;color:var(--white)}
+.chat .watch{height:37px;margin-top:8px;color:#b8c3c7;font-size:.98rem;line-height:1.3}
+.chat .watch b{display:inline-block;min-width:3.6em;color:var(--sign);font:400 1.9rem/1.2 "Gasoek One",Pretendard,sans-serif}
+.chat .a{margin-top:6px;font-size:1.3rem;font-weight:600;line-height:1.5}
+.chat mark{background:none;color:var(--sign)}
+#feed-llm .cap{position:static;padding:14px 26px 22px;background:none}
+#feed-llm .cap p{max-width:none;color:#b8c3c7}
+.run .beam{animation:beam 1.45s .5s linear}
+.run .h1{animation:show .15s 1s backwards}
+.run .h2{animation:show .15s 1.6s backwards}
+.run .w{animation:type 1ms calc(1.98s + var(--n)*34ms) backwards}
+@keyframes beam{0%{transform:none;opacity:1}99%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+@keyframes type{from{color:transparent}}
+@keyframes show{from{opacity:0}}
+@keyframes pan{0%,44%{transform:none}72%,100%{transform:translateX(-43.8%)}}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;height:100%}
+.pages div{position:relative;overflow:hidden;background:var(--white)}
+.pages img{position:absolute;inset:0;object-position:top}
+.pages i{position:absolute;inset:0;border-left:5px solid var(--sign);opacity:0}
+.run .pages .ko{animation:wipe 1.7s .5s cubic-bezier(.4,.1,.3,1) backwards}
+.run .pages i{animation:edge 1.7s .5s cubic-bezier(.4,.1,.3,1)}
+.run .pages div:nth-child(2) *{animation-delay:.9s}.run .pages div:nth-child(3) *{animation-delay:1.3s}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes edge{0%{transform:none;opacity:1}98%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+#feed-comic .cap{background:linear-gradient(transparent,rgba(10,14,16,.95) 52%)}
+
+/* LLM 구역 */
+.ai{background:var(--ink);color:var(--white);padding-top:clamp(56px,6.5vw,84px);scroll-margin-top:0}
+.ai .lead,.ai p{color:#b8c3c7}
+.ai h3{font-size:1.3rem;line-height:1.42}
+.train{margin-top:clamp(34px,4vw,52px)}
+.train figcaption{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 56px;align-items:end;border-top:3px solid var(--sign);padding-top:20px}
+.train figcaption p{margin-top:8px;max-width:40em}
+.ba{display:flex;gap:40px;justify-content:flex-end}
+.ba dt{font-weight:700;color:#b8c3c7}
+.ba dd{font:400 clamp(2.6rem,5vw,3.9rem)/1.1 "Gasoek One",Pretendard,sans-serif}
+.ba div+div dd{color:var(--sign)}
+.plot{position:relative;height:clamp(220px,27vw,310px);margin:34px 0 0 26px;touch-action:pan-y;cursor:crosshair}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot path{fill:none;stroke:var(--sign);stroke-linecap:round;vector-effect:non-scaling-stroke}
+.plot .stem{stroke-width:3.5}.plot .da{stroke-width:9}.plot .db{stroke:var(--white);stroke-width:9}.plot .db2{stroke:var(--ink);stroke-width:4}
+.plot .grid{position:absolute;inset:auto 0;border-top:1px solid #37424a}
+.plot .grid span{position:absolute;left:-26px;top:-.8em;font-size:.86rem;line-height:1.6;color:#b8c3c7}
+.cur{position:absolute;inset:-8px auto -8px 0;width:max(1.4%,11px);transform:translateX(-50%);background:rgba(255,255,255,.2);border-radius:3px;pointer-events:none}
+.cur[hidden]{display:none}.cur.val{background:none}
+.cur b{position:absolute;left:50%;transform:translate(-50%,-50%);padding:1px 7px;background:var(--white);color:var(--ink);border-radius:4px;font-size:.92rem;line-height:1.5}
+.cur b:first-child{margin-top:-24px}.cur b+b{margin-top:24px;background:var(--sign)}
+.ai .say{margin-top:22px;min-height:1.75em;font-weight:600;color:var(--white)}
+.ai-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(26px,3.4vw,44px);margin-top:clamp(48px,6vw,76px)}
+.ai-three article{display:grid;grid-template-rows:auto 1fr auto;gap:18px;border-top:3px solid var(--sign);padding-top:18px}
+@supports(grid-template-rows:subgrid){.ai-three article{grid-row:span 3;grid-template-rows:subgrid}}
+.viz{align-self:center}
+.mem{display:grid;gap:16px}
+.mem dt{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;font-weight:700}
+.mem dd{display:flex;gap:2px;height:46px;background:#2a3338;border-radius:4px;overflow:hidden}
+.mem dd span{display:flex;align-items:center;padding-inline:10px;white-space:nowrap;overflow:hidden;background:#dfe5e4;color:var(--ink);font-size:.88rem;font-weight:700}
+.mem dd .v{background:var(--sign)}.mem dd .r{padding:0;background:#6b777c}
+.sound>div{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline}
+.sound>div+div{margin-top:12px}
+.sound b{font:400 1.9rem/1.2 "Gasoek One",Pretendard,sans-serif}
+.sound div+div b{color:var(--sign)}
+.sound span{color:#b8c3c7;font-size:.92rem;line-height:1.4}
+.sound svg{grid-column:1/-1;display:block;width:100%;margin-top:6px;border-bottom:1px solid #6b777c;overflow:visible}
+.sound path{fill:none;stroke:var(--white);stroke-width:4;stroke-dasharray:2 1;vector-effect:non-scaling-stroke}
+.sound div+div path{stroke:var(--sign)}
+.tools p{margin-top:12px;font-size:.92rem;font-weight:700;color:var(--white)}
+.tools p:first-child{margin-top:0}
+.tools ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tools li{padding:4px 11px;border-radius:4px;background:#dfe5e4;color:var(--ink);font-size:.92rem;font-weight:700;line-height:1.5}
+.tools .w li{background:var(--sign)}
+.tools .x li{padding:2px 9px;border:2px dashed #7f8c92;background:none;color:#c9d2d5;text-decoration:line-through;text-decoration-thickness:2px}
+.ai-more{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:clamp(40px,5vw,60px)}
+.ai .btn{background:var(--sign);border-color:var(--sign);color:var(--ink)}
+.ai .btn:hover{background:var(--white);border-color:var(--white)}
+.ai a:focus-visible{outline-color:var(--white)}
+
+/* 만화 번역 카드 */
+#p-comic .flag-grid{grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr;row-gap:0}
+#p-comic .flag-grid>*{order:0}
+#p-comic .flag-grid>div{grid-column:2}
+#p-comic .wipe-fig{grid-column:1;grid-row:1/3}
+#p-comic .p-points{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:26px;padding-top:22px}
+.langs{display:flex;gap:8px;margin-bottom:12px}
+.langs button{font-family:inherit;font-size:.94rem;font-weight:700;line-height:1.2;padding:10px 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--white);color:var(--ink);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--sign)}
+.wipe{--p:50%;position:relative;border:3px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--white)}
+.wipe img{display:block;width:100%;height:auto}
+.wipe .src{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.wipe .bar{position:absolute;inset:0 auto 0 var(--p);width:4px;margin-left:-2px;background:var(--sign);box-shadow:0 0 0 1.5px var(--ink);pointer-events:none}
+.wipe .bar::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px;border-radius:50%;border:3px solid var(--ink);background:var(--sign) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314191c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.wipe:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.wipe span{position:absolute;bottom:10px;padding:2px 10px;border-radius:4px;background:var(--ink);color:var(--white);font-weight:700;font-size:.9rem;pointer-events:none}
+.wipe .l{left:10px}.wipe .r{right:10px}
+.wipe-fig figcaption{margin-top:9px;font-size:.86rem;color:var(--soft)}
+
+/* LLM을 쓰는 카드: 노란 칸에 LLM이 하는 일을 먼저 적고, 순서가 있는 일은 화살표로 잇는다 */
+.ai-note{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 36px;align-items:center;margin-top:34px;padding:22px 26px;border-radius:4px;background:var(--sign)}
+.ai-note h4{font-size:1.24rem;font-weight:800;line-height:1.4}
+.ai-note p{line-height:1.65}
+.ai-note .flow{grid-column:1/-1;margin-top:12px}
+.flagship .ai-note+.p-points{margin-top:26px;padding-top:0;border-top:0}
+.flow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;margin-top:18px;list-style:none}
+.flow li{display:grid;place-items:center;min-height:62px;margin-right:-11px;padding:8px 18px 8px 24px;background:var(--sign);color:var(--ink);font-size:.92rem;font-weight:800;line-height:1.35;text-align:center;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
+.flow li:first-child{padding-left:14px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+.flow li:last-child{margin-right:0;padding-right:12px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,12px 50%)}
+.ai-note .flow li{min-height:46px;background:var(--ink);color:var(--white)}
+@media(max-width:1100px){.card-grid:has(>#p-s:not([hidden])) #p-kvm{grid-column:1/-1}}
+@media(min-width:1101px){.card-grid>:is(#p-vr,#p-mod,#p-songso){grid-column:span 2}}
+p,li,dd,caption span{text-wrap:pretty}
+.lead,.train figcaption p,.ai-note p{text-wrap:balance}
+.flagship .p-meta>*{vertical-align:middle}
+.flagship .b-live{padding:3px 9px;font-size:.84rem;line-height:1.35}
+
+/* 나머지 구역에서도 LLM 줄을 노란색으로 표시한다 */
+.s-case .domain .ai-tag{margin-right:4px}
+.talk-list .ai-tag{margin-bottom:6px}
+.tl-item.now::before{background:var(--ink);outline:4px solid var(--sign);border:0;left:-27px;width:8px;height:8px;top:8px}
+.stack-dl .ai-row{padding:16px 18px;border:0;border-radius:4px;background:var(--sign)}
+.stack-dl .ai-row dd{color:var(--ink);font-weight:600}
+.stack-dl .ai-row+div{border-top:0}
+.plist .ai-tag{margin-left:6px;font-size:.78rem;padding:2px 7px}
+.plist .ai-row+tr:not(.ai-row)>*{border-top:3px solid var(--ink)}
+@media(max-width:980px){
+ .ai-three{grid-template-columns:minmax(0,1fr)}
+ .ai-three article{grid-row:auto;grid-template:auto auto/repeat(2,minmax(0,1fr));gap:18px 36px;align-items:center}
+ .ai-three h3{grid-column:1/-1}
+}
+@media(max-width:640px){
+ nav[aria-label]>div{flex:1 0 100%}
+ .ai-three article{grid-template:none/minmax(0,1fr)}
+}
+@media(max-width:860px){
+ .hero-top{grid-template-columns:minmax(0,1fr)}
+ header{background:linear-gradient(var(--sign) calc(100% - 420px),var(--ink) 0)}
+ .screen{height:540px}
+ .channels{height:auto;grid-template-rows:none}
+ .channels button:last-child{grid-column:auto}
+ .see{height:auto}
+ .chat{align-self:start;padding:16px 16px 0}
+ .chat .q{font-size:.92rem}
+ .chat .a{font-size:1.06rem}
+ .chat .watch{height:32px}
+ .chat .watch b{font-size:1.6rem}
+ #feed-llm .cap{padding:10px 16px 16px;gap:8px}
+ .pages{grid-template-columns:minmax(0,1fr)}
+ .pages div+div{display:none}
+ .train figcaption,.ai-note{grid-template-columns:minmax(0,1fr)}
+ .ai-note{padding:20px 18px}
+ .ba{justify-content:flex-start}
+ .plot .stem{stroke-width:1.6}.plot .da{stroke-width:4}.plot .db{stroke-width:4.4}.plot .db2{stroke-width:1.8}
+ #p-comic .flag-grid,#p-comic .p-points{grid-template-columns:minmax(0,1fr)}
+ #p-comic .flag-grid{grid-template-rows:none;row-gap:22px}
+ #p-comic .flag-grid>div,#p-comic .wipe-fig{grid-column:auto;grid-row:auto}
+ #p-comic .p-points{margin-top:0}
+ .plist .ai-row+tr:not(.ai-row){border-top:3px solid var(--ink)}
+ .plist .ai-row+tr:not(.ai-row)>*{border-top:0}
+}
+@media(max-width:560px),(min-width:861px) and (max-width:1180px){
+ .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-actions .btn{justify-content:center}
+ .hero-actions .btn-primary{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .see{aspect-ratio:2.8}
+ .see>div{width:178%}
+ .run .see>div{animation:pan 1.45s .5s cubic-bezier(.5,0,.3,1) both}
+ .flow{grid-auto-flow:row;grid-auto-columns:auto;gap:0}
+ .flow li,.flow li:first-child{min-height:0;margin:0 0 -5px;padding:11px 14px 19px;clip-path:polygon(0 0,calc(50% - 11px) 0,50% 9px,calc(50% + 11px) 0,100% 0,100% calc(100% - 9px),calc(50% + 11px) calc(100% - 9px),50% 100%,calc(50% - 11px) calc(100% - 9px),0 calc(100% - 9px))}
+ .flow li:first-child{clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(50% + 11px) calc(100% - 9px),50% 100%,calc(50% - 11px) calc(100% - 9px),0 calc(100% - 9px))}
+ .flow li:last-child{margin:0;padding:15px 14px 11px;clip-path:polygon(0 0,calc(50% - 11px) 0,50% 9px,calc(50% + 11px) 0,100% 0,100% 100%,0 100%)}
+}
+@media(prefers-reduced-motion:reduce){.run *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -394,7 +583,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <div class="wrap">
 <nav aria-label="주 메뉴">
 <a class="brand" href="https://github.com/MyProject-JS">MyProject-JS</a>
-<div><a href="ai/">LLM·AI</a>
+<div><a href="#ai">LLM·AI</a>
 
 <a href="#projects">프로젝트</a>
 <a href="#solving">문제 해결</a>
@@ -405,11 +594,11 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </nav>
 <div class="hero">
 <div class="hero-top">
-<h1>화면부터 하드웨어까지,<br/>막힌 구간을 직접 뚫습니다</h1>
+<h1>LLM부터 하드웨어까지,<br/>막힌 구간을 직접 뚫습니다</h1>
 <div class="hero-side">
-<p>로컬 LLM과 음성 모델을 직접 학습시키고, 멀티플레이 게임과 크로스플랫폼 앱, ESP32 스마트홈, 산업용 LTE CCTV 관제까지 만들었습니다. 필요한 도구가 없으면 프로토콜과 펌웨어까지 직접 내려가 해결합니다.</p>
+<p>로컬 LLM과 음성 모델을 직접 학습시키고, 화면을 읽고 목소리로 답하는 비서를 만들었습니다. 게임과 앱, 스마트홈, 산업용 CCTV 관제도 만들었습니다.</p>
 <div class="hero-actions">
-<a class="btn btn-primary" href="ai/">LLM·AI 작업 보기</a>
+<a class="btn btn-primary" href="#ai">LLM·AI 작업 보기</a>
 <a class="btn btn-ghost" href="#projects">프로젝트 보기</a>
 <a class="btn btn-ghost" href="https://github.com/MyProject-JS">GitHub</a>
 </div>
@@ -417,13 +606,26 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </div>
 <div aria-label="대표 프로젝트 모니터" class="wall" role="group">
 <div class="screen">
-<div class="feed" id="feed-cow">
-<video aria-label="카메라를 바라보던 소가 농장을 달리고 도심 위로 뛰어오르는 Jumping Cow 플레이 장면" height="382" id="cow" loop="" muted="" playsinline="" poster="img/jumpingcow-loop.jpg" src="img/jumpingcow-loop.mp4" width="680"></video>
-<div class="cap"><div><strong>Jumping Cow</strong><p>최대 네 명이 소 한 마리를 나눠 조종하는 협동 게임. 2026년 11월 Steam 출시</p></div><a href="#p-cow">자세히 보기</a></div>
+<div class="feed" id="feed-llm">
+<div class="see"><div><img alt="왼쪽에 ZeroDivisionError 코드 오류, 오른쪽에 체력 17/2500인 게임 상태창이 있는 시험 화면" height="213" src="img/sanari-screen.jpg" width="748"/><i class="hit h1"></i><i class="hit h2"></i><i class="beam"></i></div></div>
+<div class="chat">
+<p class="q"><b>질문</b> 지금 내 모니터 왼쪽 코드 에러명이랑 오른쪽 내 캐릭터 남은 HP 숫자 정확히 읽고 한마디 해봐!</p>
+<p class="watch"><b class="num">1.45초</b> 만에 읽고 답했습니다</p>
+<p class="a">왼쪽 코드는 <mark>ZeroDivisionError</mark> 터져서 0으로 나누기 버그 났고, 오른쪽 캐릭터는 <mark>HP가 2500 중에 17</mark>밖에 안 남아서 지금 한 대만 스쳐도 죽기 직전이잖아! 코딩이든 보스전이든 둘 중 하나만 똑바로 해!</p>
 </div>
-<div class="feed" hidden="" id="feed-llm">
-<img alt="대화를 검수하고 답변을 교정하는 사나리 스튜디오 화면" height="1020" src="img/sanari-studio.jpg" width="1600"/>
-<div class="cap"><div><strong>로컬 LLM 사나리</strong><p>클라우드 없이 그래픽카드 한 장에서 화면을 읽고 목소리로 답하는 AI 비서. 9B 모델을 직접 파인튜닝</p></div><a href="#p-llm">자세히 보기</a></div>
+<div class="cap"><div><strong>로컬 LLM 사나리</strong><p>그래픽카드 한 장으로 화면을 읽고 목소리로 답하는 AI 비서. 시험에서 나온 실제 대답입니다</p></div><a href="#p-llm">자세히 보기</a></div>
+</div>
+<div class="feed" hidden="" id="feed-comic">
+<div class="pages">
+<div><img alt="일본어 만화 한 쪽" height="1125" loading="lazy" src="img/ai-comic-ja-1.webp" width="840"/><img alt="같은 쪽을 한글로 바꾼 결과" class="ko" height="1125" loading="lazy" src="img/ai-comic-ja-2.webp" width="840"/><i></i></div>
+<div><img alt="영어 만화 한 쪽" height="1125" loading="lazy" src="img/ai-comic-en-1.webp" width="840"/><img alt="같은 쪽을 한글로 바꾼 결과" class="ko" height="1125" loading="lazy" src="img/ai-comic-en-2.webp" width="840"/><i></i></div>
+<div><img alt="중국어 만화 한 쪽" height="1125" loading="lazy" src="img/ai-comic-zh-1.webp" width="840"/><img alt="같은 쪽을 한글로 바꾼 결과" class="ko" height="1125" loading="lazy" src="img/ai-comic-zh-2.webp" width="840"/><i></i></div>
+</div>
+<div class="cap"><div><strong>만화 번역 도구</strong><p>글자를 읽고, LLM으로 옮기고, 그림 위에 한글을 다시 씁니다. 인터넷 없이 노트북에서 돌린 결과입니다</p></div><a href="#p-comic">자세히 보기</a></div>
+</div>
+<div class="feed" hidden="" id="feed-cow">
+<video aria-label="카메라를 바라보던 소가 농장을 달리고 도심 위로 뛰어오르는 Jumping Cow 플레이 장면" height="382" id="cow" loop="" muted="" playsinline="" poster="img/jumpingcow-loop.jpg" preload="none" src="img/jumpingcow-loop.mp4" width="680"></video>
+<div class="cap"><div><strong>Jumping Cow</strong><p>최대 네 명이 소 한 마리를 나눠 조종하는 협동 게임. 2026년 11월 Steam 출시</p></div><a href="#p-cow">자세히 보기</a></div>
 </div>
 <div class="feed" hidden="" id="feed-cctv">
 <img alt="기판과 렌즈 모듈이 보이도록 분해한 회전형 CCTV 카메라" height="515" src="img/teardown.jpg" width="547"/>
@@ -438,11 +640,13 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <div class="cap"><div><strong>LifeQuest</strong><p>할 일을 게임처럼 관리하는 앱. Windows와 Android에 배포 중</p></div><a href="#p-lq">자세히 보기</a></div>
 </div>
 <time aria-hidden="true" class="osd"></time>
-<button class="pause" id="pause" type="button">영상 멈추기</button>
+<button class="pause" hidden="" id="pause" type="button">영상 멈추기</button>
+<button class="pause" id="again" type="button">다시 보기</button>
 </div>
 <div class="channels">
-<button aria-pressed="true" data-feed="cow" type="button"><img alt="" height="382" src="img/jumpingcow-loop.jpg" width="680"/><span>Jumping Cow</span></button>
-<button aria-pressed="false" data-feed="llm" type="button"><img alt="" height="1020" src="img/sanari-studio.jpg" width="1600"/><span>로컬 LLM 사나리</span></button>
+<button aria-pressed="true" data-feed="llm" type="button"><img alt="" height="200" src="img/ai-thumb-llm.webp" width="432"/><span>로컬 LLM 사나리</span></button>
+<button aria-pressed="false" data-feed="comic" type="button"><img alt="" height="200" src="img/ai-thumb-comic.webp" width="432"/><span>LLM 만화 번역</span></button>
+<button aria-pressed="false" data-feed="cow" type="button"><img alt="" height="382" src="img/jumpingcow-loop.jpg" width="680"/><span>Jumping Cow</span></button>
 <button aria-pressed="false" data-feed="cctv" type="button"><img alt="" height="515" src="img/teardown.jpg" width="547"/><span>LTE CCTV 관제</span></button>
 <button aria-pressed="false" data-feed="pi" type="button"><img alt="" height="720" src="img/smartpiot-device.jpg" width="1280"/><span>SmartPiot</span></button>
 <button aria-pressed="false" data-feed="lq" type="button"><img alt="" height="700" src="img/lifequest-calendar.jpg" width="1120"/><span>LifeQuest</span></button>
@@ -452,29 +656,69 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </div>
 </header>
 <main>
-<section class="ai-band" id="ai">
+<section class="ai" id="ai">
 <div class="wrap">
-<div class="ai-box">
-<div><h2>LLM을 내 PC에 올리고, 고치고, 잽니다</h2>
-<p>로컬 LLM 비서, 음성 모델 학습, LLM에 앱 연결, 만화 번역까지 AI 작업만 따로 깊게 정리했습니다.</p>
-<a class="btn btn-primary" href="ai/">LLM·AI 작업 보기</a></div>
-<figure><svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 100 100"><path d="M0.5 41.32V62.97M1.5 7.22V52.87M2.5 14.98V43.8M3.5 19.61V69.79M4.5 18.7V49.81M5.5 34.17V60.42M6.5 29.96V59.85M7.5 45.01V71.02M8.5 32.28V58.3M9.5 42.26V63.47M10.5 61.86V82.67M11.5 28.59V55.39M12.5 28.62V72.81M13.5 33.87V70.65M14.5 50.11V75.08M15.5 26.84V60.51M16.5 37.02V75.54M17.5 25.52V67.02M18.5 17.52V52.84M19.5 40.67V57.5M20.5 41.27V63.23M21.5 24.35V60.56M22.5 37.75V67.06M23.5 9.17V40.67M24.5 52.17V73.3M25.5 46.98V74.09M26.5 41.18V70.73M27.5 17.64V48.61M28.5 39.73V73.66M29.5 34.29V54.62M30.5 26.59V65.57M31.5 28.83V56.37M32.5 39.52V53.52M33.5 32.4V69.95M34.5 50.07V73.13M35.5 57.42V82.33M36.5 26.59V65.57M37.5 44.75V66.01M38.5 39.77V60.88M39.5 44.77V93.31M40.5 11.17V70.23M41.5 12.71V47.64M42.5 52.95V70.67M43.5 37.93V76.31M44.5 43.4V75.52M45.5 24.87V44.12M46.5 18.99V51.34M47.5 57.9V67.58M48.5 26.34V72.3M49.5 38.9V72.32M50.5 34.58V69.98M51.5 27.88V54.99M52.5 43.51V71.1M53.5 55.48V81.6M54.5 49.63V67.88M55.5 18.34V40.87M56.5 41.77V65.77M57.5 28.37V60.88M58.5 41.72V71.18M59.5 46.84V71.37M60.5 24.75V56.05M61.5 44.87V68.49M62.5 48.34V70.37M63.5 31.32V59.95M64.5 39.54V71.99M65.5 33.47V66.55M66.5 27.86V71.12M67.5 28.7V59.59M68.5 52.8V69.16M69.5 59.4V86.78M70.5 44.85V75.32M71.5 20.64V54.83M72.5 48.13V62.69M73.5 50.22V74.1M74.5 49.37V68.08M75.5 35.88V56.67M76.5 33.12V61.45M77.5 40.32V71.37M78.5 53.55V70.64M79.5 50.61V74.67M80.5 24.18V71.97M81.5 31.17V82.66M82.5 15.58V62.18M83.5 36.61V80.1M84.5 42.23V73.9M85.5 44.33V77.34M86.5 30.01V73.06M87.5 41.0V67.19M88.5 51.08V73.06M89.5 45.07V74.59M90.5 31.01V67.06M91.5 32.08V59.08M92.5 30.93V67.87M93.5 49.59V74.4M94.5 39.06V66.66M95.5 40.18V56.31M96.5 58.4V75.36M97.5 43.87V67.76M98.5 41.74V65.95M99.5 58.94V80.99"></path><path class="d" d="M0.5 62.97h.01M1.5 52.87h.01M2.5 43.8h.01M3.5 69.79h.01M4.5 49.81h.01M5.5 60.42h.01M6.5 59.85h.01M7.5 71.02h.01M8.5 58.3h.01M9.5 63.47h.01M10.5 82.67h.01M11.5 55.39h.01M12.5 72.81h.01M13.5 70.65h.01M14.5 75.08h.01M15.5 60.51h.01M16.5 75.54h.01M17.5 67.02h.01M18.5 52.84h.01M19.5 57.5h.01M20.5 63.23h.01M21.5 60.56h.01M22.5 67.06h.01M23.5 40.67h.01M24.5 73.3h.01M25.5 74.09h.01M26.5 70.73h.01M27.5 48.61h.01M28.5 73.66h.01M29.5 54.62h.01M30.5 65.57h.01M31.5 56.37h.01M32.5 53.52h.01M33.5 69.95h.01M34.5 73.13h.01M35.5 82.33h.01M36.5 65.57h.01M37.5 66.01h.01M38.5 60.88h.01M39.5 93.31h.01M40.5 70.23h.01M41.5 47.64h.01M42.5 70.67h.01M43.5 76.31h.01M44.5 75.52h.01M45.5 44.12h.01M46.5 51.34h.01M47.5 67.58h.01M48.5 72.3h.01M49.5 72.32h.01M50.5 69.98h.01M51.5 54.99h.01M52.5 71.1h.01M53.5 81.6h.01M54.5 67.88h.01M55.5 40.87h.01M56.5 65.77h.01M57.5 60.88h.01M58.5 71.18h.01M59.5 71.37h.01M60.5 56.05h.01M61.5 68.49h.01M62.5 70.37h.01M63.5 59.95h.01M64.5 71.99h.01M65.5 66.55h.01M66.5 71.12h.01M67.5 59.59h.01M68.5 69.16h.01M69.5 86.78h.01M70.5 75.32h.01M71.5 54.83h.01M72.5 62.69h.01M73.5 74.1h.01M74.5 68.08h.01M75.5 56.67h.01M76.5 61.45h.01M77.5 71.37h.01M78.5 70.64h.01M79.5 74.67h.01M80.5 71.97h.01M81.5 82.66h.01M82.5 62.18h.01M83.5 80.1h.01M84.5 73.9h.01M85.5 77.34h.01M86.5 73.06h.01M87.5 67.19h.01M88.5 73.06h.01M89.5 74.59h.01M90.5 67.06h.01M91.5 59.08h.01M92.5 67.87h.01M93.5 74.4h.01M94.5 66.66h.01M95.5 56.31h.01M96.5 75.36h.01M97.5 67.76h.01M98.5 65.95h.01M99.5 80.99h.01"></path></svg><figcaption>처음 듣는 음성 100개의 손실. 위가 학습 전, 점이 학습 후</figcaption></figure>
+<h2>LLM을 내 PC에 올리고, 고치고, 잽니다</h2>
+<p class="lead">모델을 직접 학습시키고, 그래픽카드 한 장에 들어가게 맞추고, 정말 나아졌는지 숫자로 확인했습니다. 모두 혼자 한 작업입니다.</p>
+<figure class="train">
+<figcaption>
+<div>
+<h3>기계음의 원인을 학습 코드에서 찾아 고쳤습니다</h3>
+<p>음성 언어 모델 Qwen3-TTS에 목소리를 학습시키자 기계음이 났습니다. 정답이 80ms 밀려 있던 것을 찾아 바로잡고 다시 학습시킨 뒤, 처음 듣는 음성 100개로 쟀습니다. 100개 모두 손실이 줄었습니다.</p>
 </div>
+<dl class="ba num"><div><dt>학습 전 손실</dt><dd>2.17</dd></div><div><dt>학습 후 손실</dt><dd>1.34</dd></div></dl>
+</figcaption>
+<div class="plot" data-v="[[2.04,1.44,41.32,62.97],[3.0,1.72,7.22,52.87],[2.78,1.97,14.98,43.8],[2.65,1.25,19.61,69.79],[2.68,1.81,18.7,49.81],[2.24,1.51,34.17,60.42],[2.36,1.52,29.96,59.85],[1.94,1.21,45.01,71.02],[2.3,1.57,32.28,58.3],[2.02,1.42,42.26,63.47],[1.47,0.89,61.86,82.67],[2.4,1.65,28.59,55.39],[2.4,1.16,28.62,72.81],[2.25,1.22,33.87,70.65],[1.8,1.1,50.11,75.08],[2.45,1.51,26.84,60.51],[2.16,1.09,37.02,75.54],[2.49,1.32,25.52,67.02],[2.71,1.72,17.52,52.84],[2.06,1.59,40.67,57.5],[2.04,1.43,41.27,63.23],[2.52,1.5,24.35,60.56],[2.14,1.32,37.75,67.06],[2.94,2.06,9.17,40.67],[1.74,1.15,52.17,73.3],[1.88,1.13,46.98,74.09],[2.05,1.22,41.18,70.73],[2.71,1.84,17.64,48.61],[2.09,1.14,39.73,73.66],[2.24,1.67,34.29,54.62],[2.46,1.36,26.59,65.57],[2.39,1.62,28.83,56.37],[2.09,1.7,39.52,53.52],[2.29,1.24,32.4,69.95],[1.8,1.15,50.07,73.13],[1.59,0.89,57.42,82.33],[2.46,1.36,26.59,65.57],[1.95,1.35,44.75,66.01],[2.09,1.5,39.77,60.88],[1.95,0.59,44.77,93.31],[2.89,1.23,11.17,70.23],[2.84,1.87,12.71,47.64],[1.72,1.22,52.95,70.67],[2.14,1.06,37.93,76.31],[1.98,1.09,43.4,75.52],[2.5,1.96,24.87,44.12],[2.67,1.76,18.99,51.34],[1.58,1.31,57.9,67.58],[2.46,1.18,26.34,72.3],[2.11,1.17,38.9,72.32],[2.23,1.24,34.58,69.98],[2.42,1.66,27.88,54.99],[1.98,1.21,43.51,71.1],[1.65,0.92,55.48,81.6],[1.81,1.3,49.63,67.88],[2.69,2.06,18.34,40.87],[2.03,1.36,41.77,65.77],[2.41,1.5,28.37,60.88],[2.03,1.21,41.72,71.18],[1.89,1.2,46.84,71.37],[2.51,1.63,24.75,56.05],[1.94,1.28,44.87,68.49],[1.85,1.23,48.34,70.37],[2.32,1.52,31.32,59.95],[2.09,1.18,39.54,71.99],[2.26,1.34,33.47,66.55],[2.42,1.21,27.86,71.12],[2.4,1.53,28.7,59.59],[1.72,1.26,52.8,69.16],[1.54,0.77,59.4,86.78],[1.94,1.09,44.85,75.32],[2.62,1.66,20.64,54.83],[1.85,1.44,48.13,62.69],[1.79,1.13,50.22,74.1],[1.82,1.29,49.37,68.08],[2.2,1.61,35.88,56.67],[2.27,1.48,33.12,61.45],[2.07,1.2,40.32,71.37],[1.7,1.22,53.55,70.64],[1.78,1.11,50.61,74.67],[2.52,1.18,24.18,71.97],[2.33,0.89,31.17,82.66],[2.76,1.46,15.58,62.18],[2.17,0.96,36.61,80.1],[2.02,1.13,42.23,73.9],[1.96,1.03,44.33,77.34],[2.36,1.15,30.01,73.06],[2.05,1.32,41.0,67.19],[1.77,1.15,51.08,73.06],[1.94,1.11,45.07,74.59],[2.33,1.32,31.01,67.06],[2.3,1.55,32.08,59.08],[2.33,1.3,30.93,67.87],[1.81,1.12,49.59,74.4],[2.11,1.33,39.06,66.66],[2.08,1.62,40.18,56.31],[1.56,1.09,58.4,75.36],[1.97,1.3,43.87,67.76],[2.03,1.35,41.74,65.95],[1.55,0.93,58.94,80.99]]" id="plot"><div class="grid" style="top:7.14%"><span>3</span></div><div class="grid" style="top:42.86%"><span>2</span></div><div class="grid" style="top:78.57%"><span>1</span></div><div class="cur" hidden=""></div><svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 100 100"><path class="stem" d="M0.5 41.32V62.97M1.5 7.22V52.87M2.5 14.98V43.8M3.5 19.61V69.79M4.5 18.7V49.81M5.5 34.17V60.42M6.5 29.96V59.85M7.5 45.01V71.02M8.5 32.28V58.3M9.5 42.26V63.47M10.5 61.86V82.67M11.5 28.59V55.39M12.5 28.62V72.81M13.5 33.87V70.65M14.5 50.11V75.08M15.5 26.84V60.51M16.5 37.02V75.54M17.5 25.52V67.02M18.5 17.52V52.84M19.5 40.67V57.5M20.5 41.27V63.23M21.5 24.35V60.56M22.5 37.75V67.06M23.5 9.17V40.67M24.5 52.17V73.3M25.5 46.98V74.09M26.5 41.18V70.73M27.5 17.64V48.61M28.5 39.73V73.66M29.5 34.29V54.62M30.5 26.59V65.57M31.5 28.83V56.37M32.5 39.52V53.52M33.5 32.4V69.95M34.5 50.07V73.13M35.5 57.42V82.33M36.5 26.59V65.57M37.5 44.75V66.01M38.5 39.77V60.88M39.5 44.77V93.31M40.5 11.17V70.23M41.5 12.71V47.64M42.5 52.95V70.67M43.5 37.93V76.31M44.5 43.4V75.52M45.5 24.87V44.12M46.5 18.99V51.34M47.5 57.9V67.58M48.5 26.34V72.3M49.5 38.9V72.32M50.5 34.58V69.98M51.5 27.88V54.99M52.5 43.51V71.1M53.5 55.48V81.6M54.5 49.63V67.88M55.5 18.34V40.87M56.5 41.77V65.77M57.5 28.37V60.88M58.5 41.72V71.18M59.5 46.84V71.37M60.5 24.75V56.05M61.5 44.87V68.49M62.5 48.34V70.37M63.5 31.32V59.95M64.5 39.54V71.99M65.5 33.47V66.55M66.5 27.86V71.12M67.5 28.7V59.59M68.5 52.8V69.16M69.5 59.4V86.78M70.5 44.85V75.32M71.5 20.64V54.83M72.5 48.13V62.69M73.5 50.22V74.1M74.5 49.37V68.08M75.5 35.88V56.67M76.5 33.12V61.45M77.5 40.32V71.37M78.5 53.55V70.64M79.5 50.61V74.67M80.5 24.18V71.97M81.5 31.17V82.66M82.5 15.58V62.18M83.5 36.61V80.1M84.5 42.23V73.9M85.5 44.33V77.34M86.5 30.01V73.06M87.5 41.0V67.19M88.5 51.08V73.06M89.5 45.07V74.59M90.5 31.01V67.06M91.5 32.08V59.08M92.5 30.93V67.87M93.5 49.59V74.4M94.5 39.06V66.66M95.5 40.18V56.31M96.5 58.4V75.36M97.5 43.87V67.76M98.5 41.74V65.95M99.5 58.94V80.99"></path><path class="da" d="M0.5 62.97h.01M1.5 52.87h.01M2.5 43.8h.01M3.5 69.79h.01M4.5 49.81h.01M5.5 60.42h.01M6.5 59.85h.01M7.5 71.02h.01M8.5 58.3h.01M9.5 63.47h.01M10.5 82.67h.01M11.5 55.39h.01M12.5 72.81h.01M13.5 70.65h.01M14.5 75.08h.01M15.5 60.51h.01M16.5 75.54h.01M17.5 67.02h.01M18.5 52.84h.01M19.5 57.5h.01M20.5 63.23h.01M21.5 60.56h.01M22.5 67.06h.01M23.5 40.67h.01M24.5 73.3h.01M25.5 74.09h.01M26.5 70.73h.01M27.5 48.61h.01M28.5 73.66h.01M29.5 54.62h.01M30.5 65.57h.01M31.5 56.37h.01M32.5 53.52h.01M33.5 69.95h.01M34.5 73.13h.01M35.5 82.33h.01M36.5 65.57h.01M37.5 66.01h.01M38.5 60.88h.01M39.5 93.31h.01M40.5 70.23h.01M41.5 47.64h.01M42.5 70.67h.01M43.5 76.31h.01M44.5 75.52h.01M45.5 44.12h.01M46.5 51.34h.01M47.5 67.58h.01M48.5 72.3h.01M49.5 72.32h.01M50.5 69.98h.01M51.5 54.99h.01M52.5 71.1h.01M53.5 81.6h.01M54.5 67.88h.01M55.5 40.87h.01M56.5 65.77h.01M57.5 60.88h.01M58.5 71.18h.01M59.5 71.37h.01M60.5 56.05h.01M61.5 68.49h.01M62.5 70.37h.01M63.5 59.95h.01M64.5 71.99h.01M65.5 66.55h.01M66.5 71.12h.01M67.5 59.59h.01M68.5 69.16h.01M69.5 86.78h.01M70.5 75.32h.01M71.5 54.83h.01M72.5 62.69h.01M73.5 74.1h.01M74.5 68.08h.01M75.5 56.67h.01M76.5 61.45h.01M77.5 71.37h.01M78.5 70.64h.01M79.5 74.67h.01M80.5 71.97h.01M81.5 82.66h.01M82.5 62.18h.01M83.5 80.1h.01M84.5 73.9h.01M85.5 77.34h.01M86.5 73.06h.01M87.5 67.19h.01M88.5 73.06h.01M89.5 74.59h.01M90.5 67.06h.01M91.5 59.08h.01M92.5 67.87h.01M93.5 74.4h.01M94.5 66.66h.01M95.5 56.31h.01M96.5 75.36h.01M97.5 67.76h.01M98.5 65.95h.01M99.5 80.99h.01"></path></svg><svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 100 100"><path class="db" d="M0.5 41.32h.01M1.5 7.22h.01M2.5 14.98h.01M3.5 19.61h.01M4.5 18.7h.01M5.5 34.17h.01M6.5 29.96h.01M7.5 45.01h.01M8.5 32.28h.01M9.5 42.26h.01M10.5 61.86h.01M11.5 28.59h.01M12.5 28.62h.01M13.5 33.87h.01M14.5 50.11h.01M15.5 26.84h.01M16.5 37.02h.01M17.5 25.52h.01M18.5 17.52h.01M19.5 40.67h.01M20.5 41.27h.01M21.5 24.35h.01M22.5 37.75h.01M23.5 9.17h.01M24.5 52.17h.01M25.5 46.98h.01M26.5 41.18h.01M27.5 17.64h.01M28.5 39.73h.01M29.5 34.29h.01M30.5 26.59h.01M31.5 28.83h.01M32.5 39.52h.01M33.5 32.4h.01M34.5 50.07h.01M35.5 57.42h.01M36.5 26.59h.01M37.5 44.75h.01M38.5 39.77h.01M39.5 44.77h.01M40.5 11.17h.01M41.5 12.71h.01M42.5 52.95h.01M43.5 37.93h.01M44.5 43.4h.01M45.5 24.87h.01M46.5 18.99h.01M47.5 57.9h.01M48.5 26.34h.01M49.5 38.9h.01M50.5 34.58h.01M51.5 27.88h.01M52.5 43.51h.01M53.5 55.48h.01M54.5 49.63h.01M55.5 18.34h.01M56.5 41.77h.01M57.5 28.37h.01M58.5 41.72h.01M59.5 46.84h.01M60.5 24.75h.01M61.5 44.87h.01M62.5 48.34h.01M63.5 31.32h.01M64.5 39.54h.01M65.5 33.47h.01M66.5 27.86h.01M67.5 28.7h.01M68.5 52.8h.01M69.5 59.4h.01M70.5 44.85h.01M71.5 20.64h.01M72.5 48.13h.01M73.5 50.22h.01M74.5 49.37h.01M75.5 35.88h.01M76.5 33.12h.01M77.5 40.32h.01M78.5 53.55h.01M79.5 50.61h.01M80.5 24.18h.01M81.5 31.17h.01M82.5 15.58h.01M83.5 36.61h.01M84.5 42.23h.01M85.5 44.33h.01M86.5 30.01h.01M87.5 41.0h.01M88.5 51.08h.01M89.5 45.07h.01M90.5 31.01h.01M91.5 32.08h.01M92.5 30.93h.01M93.5 49.59h.01M94.5 39.06h.01M95.5 40.18h.01M96.5 58.4h.01M97.5 43.87h.01M98.5 41.74h.01M99.5 58.94h.01"></path><path class="db2" d="M0.5 41.32h.01M1.5 7.22h.01M2.5 14.98h.01M3.5 19.61h.01M4.5 18.7h.01M5.5 34.17h.01M6.5 29.96h.01M7.5 45.01h.01M8.5 32.28h.01M9.5 42.26h.01M10.5 61.86h.01M11.5 28.59h.01M12.5 28.62h.01M13.5 33.87h.01M14.5 50.11h.01M15.5 26.84h.01M16.5 37.02h.01M17.5 25.52h.01M18.5 17.52h.01M19.5 40.67h.01M20.5 41.27h.01M21.5 24.35h.01M22.5 37.75h.01M23.5 9.17h.01M24.5 52.17h.01M25.5 46.98h.01M26.5 41.18h.01M27.5 17.64h.01M28.5 39.73h.01M29.5 34.29h.01M30.5 26.59h.01M31.5 28.83h.01M32.5 39.52h.01M33.5 32.4h.01M34.5 50.07h.01M35.5 57.42h.01M36.5 26.59h.01M37.5 44.75h.01M38.5 39.77h.01M39.5 44.77h.01M40.5 11.17h.01M41.5 12.71h.01M42.5 52.95h.01M43.5 37.93h.01M44.5 43.4h.01M45.5 24.87h.01M46.5 18.99h.01M47.5 57.9h.01M48.5 26.34h.01M49.5 38.9h.01M50.5 34.58h.01M51.5 27.88h.01M52.5 43.51h.01M53.5 55.48h.01M54.5 49.63h.01M55.5 18.34h.01M56.5 41.77h.01M57.5 28.37h.01M58.5 41.72h.01M59.5 46.84h.01M60.5 24.75h.01M61.5 44.87h.01M62.5 48.34h.01M63.5 31.32h.01M64.5 39.54h.01M65.5 33.47h.01M66.5 27.86h.01M67.5 28.7h.01M68.5 52.8h.01M69.5 59.4h.01M70.5 44.85h.01M71.5 20.64h.01M72.5 48.13h.01M73.5 50.22h.01M74.5 49.37h.01M75.5 35.88h.01M76.5 33.12h.01M77.5 40.32h.01M78.5 53.55h.01M79.5 50.61h.01M80.5 24.18h.01M81.5 31.17h.01M82.5 15.58h.01M83.5 36.61h.01M84.5 42.23h.01M85.5 44.33h.01M86.5 30.01h.01M87.5 41.0h.01M88.5 51.08h.01M89.5 45.07h.01M90.5 31.01h.01M91.5 32.08h.01M92.5 30.93h.01M93.5 49.59h.01M94.5 39.06h.01M95.5 40.18h.01M96.5 58.4h.01M97.5 43.87h.01M98.5 41.74h.01M99.5 58.94h.01"></path></svg><div class="cur val" hidden=""><b></b><b></b></div></div>
+<p class="say num" id="say">세로선 하나가 음성 하나입니다. 빈 점이 학습 전, 노란 점이 학습 후이고 낮을수록 좋습니다.</p>
+</figure>
+<div class="ai-three">
+<article>
+<h3>언어 모델과 음성 모델을 12GB 한 장에</h3>
+<div class="viz">
+<dl class="mem num">
+<div><dt><span>고치기 전</span><span>11,662MB</span></dt><dd><span style="width:45.36%">언어 모델</span><span class="v" style="width:43.83%">음성 모델 5,383</span><span class="r" style="width:5.76%"></span></dd></div>
+<div><dt><span>고친 뒤</span><span>10,708MB</span></dt><dd><span style="width:45.36%">언어 모델</span><span class="v" style="width:36.06%">음성 모델 4,429</span><span class="r" style="width:5.76%"></span></dd></div>
+</dl>
+</div>
+<p>음성 모델이 쓰고 돌려주지 않던 메모리 954MB를 찾아 반납하게 했습니다. 화면을 읽는 8B 모델과 음성 모델이 그래픽카드 한 장에서 함께 돌아갑니다.</p>
+</article>
+<article>
+<h3>노트북에서 0.2초 만에 첫 소리</h3>
+<div class="viz sound num">
+<div><b>342ms</b><span>첫 조각을 줄이기 전, 65문장</span><svg aria-hidden="true" preserveaspectratio="none" style="height:36px" viewbox="0 0 700 36"><path d="M285 36V28M295 36V4M305 36V1M315 36V25M325 36V31M345 36V22M355 36V28M365 36V25M375 36V31M385 36V34M435 36V34M475 36V34M485 36V34M495 36V34M505 36V34M515 36V31M525 36V31M535 36V34M565 36V31M575 36V31M585 36V34M615 36V34M635 36V34M665 36V34"></path></svg></div>
+<div><b>205ms</b><span>절반으로 줄인 뒤, 54문장</span><svg aria-hidden="true" preserveaspectratio="none" style="height:99px" viewbox="0 0 700 99"><path d="M195 99V91M205 99V1M225 99V97M235 99V94M255 99V97M275 99V94M285 99V97M295 99V94M405 99V97M455 99V91M465 99V97M485 99V97M505 99V97M525 99V97M575 99V97"></path></svg></div>
+</div>
+<p>층 103개를 CUDA Graph 하나로 묶고 첫 조각을 절반으로 줄였습니다. 6GB 노트북에서 기다림이 없던 문장의 중앙값이고, 칸 하나가 문장 하나입니다.</p>
+</article>
+<article>
+<h3>LLM에게 앱을 맡기되, 지우지는 못하게</h3>
+<div class="viz tools">
+<p>읽기 6개</p>
+<ul><li>한눈에 보기</li><li>할 일</li><li>통계</li><li>폴더</li><li>검색</li><li>요청 상태</li></ul>
+<p>쓰기 2개</p>
+<ul class="w"><li>추가</li><li>완료 표시</li></ul>
+<p>만들지 않은 것</p>
+<ul class="x"><li>고치기</li><li>지우기</li></ul>
+</div>
+<p>직접 만든 할 일 앱에 MCP 서버를 붙였습니다. LLM은 틀릴 수 있으니 되돌리기 어려운 일은 도구로 만들지 않았습니다.</p>
+</article>
+</div>
+<p class="ai-more"><a class="btn" href="ai/">측정 과정까지 자세히 보기</a><span>학습 코드, 전체 측정값, 확인하지 못한 것까지 적었습니다.</span></p>
 </div>
 </section>
 <section id="projects">
 <div class="wrap">
 <h2>지금까지 만든 프로젝트</h2>
-<p class="lead">팀 프로젝트는 제가 맡은 부분만 적었습니다. 화면을 누르면 크게 볼 수 있습니다.</p>
+<p class="lead">LLM⁠·AI 작업을 앞에 모았습니다. 팀 프로젝트는 제가 맡은 부분만 적었습니다. 화면을 누르면 크게 볼 수 있습니다.</p>
 <div class="filter-bar">
 <div aria-label="분야별 프로젝트 필터" class="filters" role="group">
-<button aria-pressed="true" data-filter="all" type="button">전체 보기 (17)</button>
-<button aria-pressed="false" data-filter="ai" type="button">LLM · AI (6)</button>
+<button aria-pressed="true" data-filter="all" type="button">전체 보기 (18)</button>
+<button aria-pressed="false" data-filter="ai" type="button">LLM · AI (7)</button>
 <button aria-pressed="false" data-filter="iot" type="button">IoT · 임베디드 (2)</button>
 <button aria-pressed="false" data-filter="app" type="button">앱 · 플랫폼 (4)</button>
 <button aria-pressed="false" data-filter="game" type="button">게임 · 엔진 · 모듈 (9)</button>
 </div>
-<span aria-live="polite" class="filter-count" id="filter-status">전체 17개 프로젝트 표시 중</span>
+<span aria-live="polite" class="filter-count" id="filter-status">전체 18개 프로젝트 표시 중</span>
 </div>
 <div class="featured-list">
 <!-- Flagship 1: LTE CCTV -->
@@ -485,50 +729,10 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 
 <!-- Flagship: Jumping Cow (Project-F-SWNET) -->
 
-<article class="p-card flagship" data-cat="game" id="p-cow">
-
-<div class="flag-grid">
-<div><div class="p-meta">
-<span class="badge b-game">멀티플레이 게임 · Unity 6</span>
-<span>2025.12 – 2026.12 · 메인 프로그래머 (209/294 커밋, 팀 내 최다)</span>
-<span class="b-vis b-live">Steam 출시 (2026.11.22)</span>
-</div>
-<h3>Jumping Cow <span class="sub">Steam 1~4인 역할 분담 협동 물리 액션 게임</span></h3>
-<p class="p-desc">1~4명의 플레이어가 W·A·S·D 이동 키를 나눠 맡아 소 한 마리를 함께 조작하며 물리 장애물 코스를 돌파하는 멀티플레이 게임입니다. 개발 저장소 이름은 <code>Project-F-SWNET</code>입니다.</p>
-
-
-<div class="p-links">
-<a class="link-cta" href="https://store.steampowered.com/app/5519340/Jumping_Cow/">Steam 상점 페이지 ↗</a>
-</div>
-</div>
-<div class="vis-stack">
-<figure>
-<img alt="도심 도로를 달리는 소와 화면 오른쪽 아래의 W·A·S·D 역할 표시가 보이는 Jumping Cow 플레이 화면" height="630" loading="lazy" src="img/jumpingcow-run.jpg" width="1120"/>
-<figcaption>플레이어마다 맡은 방향키가 화면에 표시됩니다 (Steam 상점 공식 이미지)</figcaption>
-</figure>
-<div class="vis-row">
-<figure>
-<img alt="스케이트보드를 탄 소가 커다란 빨간 버튼 옆을 지나는 Jumping Cow 플레이 화면" height="506" loading="lazy" src="img/jumpingcow-role.jpg" width="900"/>
-<figcaption>스케이트보드 구간</figcaption>
-</figure>
-<figure>
-<img alt="흔들리는 대형 도끼날 함정 앞에 선 소가 보이는 Jumping Cow 플레이 화면" height="506" loading="lazy" src="img/jumpingcow-trap.jpg" width="900"/>
-<figcaption>물리 함정 기믹</figcaption>
-</figure>
-</div>
-</div>
-</div><ul class="p-points">
-<li><strong>Steam P2P 로비 &amp; 3D 공간 음성채팅</strong> <code>Steamworks.NET</code>과 <code>Netcode for GameObjects</code>를 결합해 글로벌 로비 검색, 비밀번호·초대코드 방, 공정한 역할 룰렛 배정, 거리 감쇄와 개별 음소거가 적용된 3D 공간 보이스챗을 구축했습니다.</li>
-<li><strong>URP 가림 실루엣 셰이더 &amp; 물리 기믹</strong> 지형 뒤에 캐릭터가 가려져도 외곽선을 투시하는 URP 렌더러 피처·셰이더를 작성하고, 이동 기준점을 형제 컨테이너로 분리한 탄성 타이어·로컬 축 회전 톱날·4단계 압사 해머·UV 동기화 컨베이어 벨트를 구현했습니다.</li>
-<li><strong>한·영·일·중 4개 국어 현지화</strong> 전체 NPC 대사·말풍선·컷씬·UI를 다국어화하고, 빌드 시 깨지던 중국어 멀티 아틀라스 오류를 단일 SDF 폰트 아틀라스 재베이킹과 Fallback 체인으로 해결했습니다.</li>
-</ul><div class="tags">
-<span>Unity 6 (URP)</span><span>C#</span><span>Netcode for GameObjects</span><span>Steamworks.NET</span><span>HLSL Shader</span><span>KR/EN/JA/ZH SDF</span>
-</div>
-</article>
 <article class="p-card flagship" data-cat="ai" id="p-llm">
 <div class="flag-grid">
 <div>
-<div class="p-meta"><span>2026.09 – 2026.10 · 1인 연구·개발</span></div>
+<div class="p-meta"><span class="ai-tag">LLM⁠·AI</span><span>2026.09 – 2026.10 · 1인 연구⁠·개발</span></div>
 <h3>사나리 <span class="sub">그래픽카드 한 장에서 돌아가는 로컬 LLM 비서</span></h3>
 <p class="p-desc">클라우드 API 없이 RTX 4070(12GB) 한 장으로 화면을 읽고, 대화를 기억하고, 목소리로 답하는 AI 비서입니다. 모델 비교와 파인튜닝, 음성 가속, 답변을 고치는 도구까지 혼자 연구하고 만들었습니다. 24초 걸리던 응답을 0.8~1.3초로 줄였습니다.</p>
 <p class="ai-go"><a href="ai/">측정 과정과 결과 자세히 보기</a></p>
@@ -559,56 +763,40 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </table>
 <div class="tags"><span>PyTorch</span><span>QLoRA · PEFT</span><span>llama.cpp (GGUF)</span><span>Qwen3-VL</span><span>Qwen3-TTS</span><span>CUDA Graph</span><span>FastAPI</span><span>Live2D</span></div>
 </article>
-<article class="p-card flagship" data-cat="iot" id="p-cctv">
-
+<article class="p-card flagship" data-cat="ai" id="p-comic">
 <div class="flag-grid">
-<div><div class="p-meta">
-<span class="badge b-iot">산업용 IoT · 관제 플랫폼</span>
-<span>2026.12 · 팀 프로젝트</span>
-<span class="b-vis">업무용 비공개 저장소</span>
+<div>
+<div class="p-meta"><span class="ai-tag">LLM⁠·AI</span><span>2026.10 – 2026.11 · 1인 개발</span></div>
+<h3>만화 번역 도구 <span class="sub">글자를 읽고, LLM으로 옮기고, 그림 위에 다시 쓰기</span></h3>
+<p class="p-desc">말풍선을 찾아 글자를 읽고, LLM으로 번역하고, 원래 글자를 지운 자리에 한글을 넣습니다. 이 그림은 인터넷 없이 로컬 모델 EXAONE 3.5 2.4B를 4비트로 줄여 6GB 노트북에서 돌린 첫 결과이고, 한 쪽에 12~14초가 걸렸습니다. 잘된 것을 고르지 않고 그대로 실었습니다.</p>
+<p class="ai-go"><a href="ai/#comic">줄마다 어디서 틀렸는지 보기</a></p>
 </div>
-<h3>LTE CCTV 관제 <span class="sub">산업 현장용 통합 관제 플랫폼</span></h3>
-<p class="p-desc">유선 인터넷과 고정 IP가 없는 공사 현장에서 카메라가 서버를 먼저 찾아 연결되는 관제 플랫폼입니다. 출고 자동화 도구부터 관제 서버, 웹 콘솔(PWA), 안드로이드 앱, 테스트의 첫 버전을 구축하고 이후 기종별 제어 드라이버 확장과 해외 제조사 기술 협의를 맡았습니다.</p>
-
-
-<div class="p-links">
-<a class="link-cta" href="lte-cctv/">상세 케이스 스터디 보기 (구조 비교 · 트러블슈팅 · 글로벌 협업) →</a>
-</div>
-</div>
-<div class="vis-stack">
-<figure>
-<img alt="접속 확인부터 대장 기록까지 5단계가 자동 완료된 출고 도구 화면" height="238" src="img/provision.jpg" width="936"/>
-<figcaption>5단계 원클릭 카메라 출고 도구 (데모 화면)</figcaption>
+<figure class="wipe-fig">
+<div aria-label="원본 언어" class="langs" id="langs" role="group"><button aria-pressed="true" data-l="ja" type="button">일본어</button><button aria-pressed="false" data-l="en" type="button">영어</button><button aria-pressed="false" data-l="zh" type="button">중국어</button></div>
+<div class="wipe" id="wipe"><img alt="말풍선이 한글로 바뀐 만화 한 쪽" class="dst" height="1125" loading="lazy" src="img/ai-comic-ja-2.webp" width="840"/><img alt="번역하기 전의 만화 한 쪽" class="src" height="1125" loading="lazy" src="img/ai-comic-ja-1.webp" width="840"/><div class="bar"></div><span class="l">원본</span><span class="r">번역</span><input aria-label="원본과 번역의 경계 옮기기" max="100" min="0" type="range" value="50"/></div>
+<figcaption>가운데 선을 좌우로 밀어 비교해 보세요. 시험용 그림은 이미지 생성 모델로 만들었습니다.</figcaption>
 </figure>
-<div class="vis-row">
-<figure>
-<img alt="내부 기판과 줌 렌즈 모듈 확인을 위해 분해한 회전형 카메라" height="515" loading="lazy" src="img/teardown.jpg" width="547"/>
-<figcaption>하드웨어·모터 구조 직접 분해 검증</figcaption>
-</figure>
-<figure>
-<img alt="QR 스캔으로 기기를 계정에 연결하는 모바일 등록 화면" height="646" loading="lazy" src="img/claim.jpg" width="800"/>
-<figcaption>고객용 QR 기기 등록</figcaption>
-</figure>
+<div>
+<ul class="p-points">
+<li><strong>장면을 보고 번역하는 LLM</strong> 평소에는 말풍선마다 번호를 붙인 그림을 Gemini에 함께 보냅니다. 누가 어떤 표정으로 하는 말인지 보고 옮기고, 외침이나 독백 같은 성격까지 받아 글꼴을 바꿉니다.</li>
+<li><strong>LLM이 형식을 어겨도 살리기</strong> JSON만 답하라고 해도 중국어 쪽에서는 로컬 모델이 10번 모두 코드 블록 표시를 붙였습니다. 표시를 걷어 내고 문장 수를 맞춰 보아 9번을 살렸습니다.</li>
+<li><strong>틀린 곳을 단계별로 세기</strong> 로컬 모델로 옮긴 19줄 가운데 7줄이 틀렸습니다. 4줄은 글자 인식에서, 4줄은 번역에서 시작됐고 한 줄은 둘 다입니다.</li>
+<li><strong>지우고 다시 쓰기</strong> 말풍선 안은 배경색으로 채우고 그림 위의 글자는 LaMa로 지운 뒤, 말풍선 모양에 맞춰 한글 줄을 나눠 넣습니다.</li>
+</ul>
+<div class="tags"><span>EXAONE 3.5</span><span>Gemini</span><span>Manga-OCR</span><span>PaddleOCR</span><span>LaMa</span><span>PyTorch</span></div>
 </div>
-</div>
-</div><ul class="p-points">
-<li><strong>통신사 인바운드 차단 우회</strong> 카메라가 GB28181 규격으로 서버에 먼저 등록하고, 누군가 볼 때만 WebRTC(WHEP)로 영상을 보냅니다. 고정 IP나 포트포워딩이 필요 없고, 보지 않을 때는 영상 데이터가 나가지 않는 구조입니다. 일반 LTE 유심에서의 운용은 아직 확인이 필요합니다.</li>
-<li><strong>5단계 자동 출고 도구 (20분 → 1분, 발표자료 기준)</strong> 내장 DHCP로 초기화된 카메라까지 자동 탐색해 영상 최적화·서버 등록·기기별 비밀번호·QR 라벨·출고 대장을 한 번에 처리합니다.</li>
-<li><strong>현장 장애 방어 및 해외 제조사 협업</strong> 15초 무수신 좀비 세션 정리, 무선 유실 대비 1.5초 PTZ 자동 정지, 펌웨어 보안 검수기를 만들고 중국 제조사와 위챗으로 직접 협의해 펌웨어와 한국어 UI 1,229개 항목을 교정했습니다.</li>
-</ul><div class="tags">
-<span>Node.js / TypeScript</span><span>MediaMTX</span><span>GB28181</span><span>ONVIF / RTSP</span><span>WebRTC (WHEP)</span><span>SQLite</span><span>PWA &amp; Android</span><span>Docker · GCP</span>
 </div>
 </article>
 <article class="p-card flagship" data-cat="app ai" id="p-lq">
 
 <div class="flag-grid">
-<div><div class="p-meta">
+<div><div class="p-meta"><span class="ai-tag">LLM⁠·AI</span><span class="b-vis b-live">라이브 배포 중</span>
 <span class="badge b-app">크로스플랫폼 앱 · MCP 연동</span>
-<span>2026.10 – 2026.12 · 1인 기획·개발·운영 (81 커밋 · Android v1.1.65)</span>
-<span class="b-vis b-live">라이브 배포 중</span>
+<span>2026.10 – 2026.12 · 1인 기획⁠·개발⁠·운영 (81 커밋 · Android v1.1.65)</span>
+
 </div>
 <h3>LifeQuest <span class="sub">할 일을 RPG처럼 즐기는 크로스플랫폼 위젯 &amp; 앱</span></h3>
-<p class="p-desc">일일·주간·월간 무한 계층 체크리스트에 경험치 레벨업, 다마고치 펫 교감(커스텀 스프라이트 자동 인식), 32종 동료·36종 현실 보상 가챠를 결합한 생산성 애플리케이션입니다. Windows 데스크톱 위젯과 Android 앱을 실시간 동기화하며 지속 배포하고 있습니다.</p>
+<p class="p-desc">일일⁠·주간⁠·월간 무한 계층 체크리스트에 경험치 레벨업, 다마고치 펫 교감(커스텀 스프라이트 자동 인식), 32종 동료⁠·36종 현실 보상 가챠를 결합한 생산성 애플리케이션입니다. Windows 데스크톱 위젯과 Android 앱을 실시간 동기화하며 지속 배포하고 있습니다.</p>
 
 
 <div class="p-links">
@@ -633,24 +821,24 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </figure>
 </div>
 </div>
-</div><ul class="p-points">
-<li><strong>데스크톱 &amp; 모바일 네이티브 경험</strong> Windows에서는 최상위 고정·투명도 슬라이더·트레이 자동 시작을 지원하는 독립 위젯(Electron 및 WebView2 네이티브 호스트)으로, 모바일에서는 Safe Area와 터치 UX를 다듬은 Android 앱(Capacitor)으로 동작합니다.</li>
-<li><strong>Google Calendar · Drive 양방향 동기화</strong> 캘린더 일정을 세부 퀘스트로 가져오거나 할 일 완료 시 캘린더 일정 제목을 <code>[완료 ✔]</code>로 즉시 갱신하며, 데스크톱 OAuth PKCE(S256) 인증과 저장 시각(<code>savedAtMs</code>) 기준 병합으로 기기 간 세이브 덮어쓰기를 방지했습니다.</li>
-<li><strong>AI 에이전트 연동 (MCP 서버)</strong> 앱 내부에 MCP 인터페이스를 추가해 AI 비서가 사용자의 오늘 퀘스트와 달성 기록을 직접 읽고 새 할 일을 추가·완료 체크할 수 있습니다.</li>
-</ul><div class="tags">
-<span>JavaScript (ES Modules)</span><span>Electron · C# WebView2</span><span>Capacitor (Android)</span><span>Google Calendar &amp; Drive API</span><span>OAuth 2.0 PKCE</span><span>MCP</span>
+</div><div class="ai-note"><h4>LLM이 할 일을 읽고 추가합니다</h4><p>앱에 MCP 서버를 붙여, AI 비서가 할 일과 달성 기록을 읽고 새 할 일을 추가하고 끝낸 일에 완료 표시를 합니다. 되돌리기 어려운 고치기와 지우기는 도구로 만들지 않았습니다.</p></div><ul class="p-points">
+<li><strong>데스크톱 &amp; 모바일 네이티브 경험</strong> Windows에서는 최상위 고정⁠·투명도 슬라이더⁠·트레이 자동 시작을 지원하는 독립 위젯(Electron 및 WebView2 네이티브 호스트)⁠으로, 모바일에서는 Safe Area와 터치 UX를 다듬은 Android 앱(Capacitor)⁠으로 동작합니다.</li>
+<li><strong>Google Calendar · Drive 양방향 동기화</strong> 캘린더 일정을 세부 퀘스트로 가져오거나 할 일 완료 시 캘린더 일정 제목을 <code>[완료 ✔]</code>⁠로 즉시 갱신하며, 데스크톱 OAuth PKCE(S256) 인증과 저장 시각(<code>savedAtMs</code>) 기준 병합으로 기기 간 세이브 덮어쓰기를 방지했습니다.</li>
+
+</ul><div class="tags"><span>MCP</span>
+<span>JavaScript (ES Modules)</span><span>Electron · C# WebView2</span><span>Capacitor (Android)</span><span>Google Calendar &amp; Drive API</span><span>OAuth 2.0 PKCE</span>
 </div>
 </article>
 <article class="p-card flagship" data-cat="iot ai" id="p-pi">
 
 <div class="flag-grid">
-<div><div class="p-meta">
+<div><div class="p-meta"><span class="ai-tag">LLM⁠·AI</span>
 <span class="badge b-iot">임베디드 · 엣지 AI 스마트홈</span>
-<span>2026.05 – 2026.11 · 1인 설계·개발 (123 커밋)</span>
+<span>2026.05 – 2026.11 · 1인 설계⁠·개발 (123 커밋)</span>
 <span class="b-vis">개인 비공개 (SmartPiot · SANARI_tts · YouSync)</span>
 </div>
-<h3>SmartPiot <span class="sub">초저지연 자가치유 스마트홈 &amp; 커스텀 음성 비서</span></h3>
-<p class="p-desc">상용 IoT의 클라우드 지연과 구독 의존을 없애기 위해 라즈베리 파이 중앙 허브부터 ESP32 무선 마스터, 물리 스위치·노트북·조명 엣지 노드, GPT-SoVITS 감정형 음성 합성 서버, 5TB 클라우드 음악 자동 동기화(YouSync), 갤럭시 워치 앱까지 직접 설계한 올인원 홈 생태계입니다.</p>
+<h3>SmartPiot <span class="sub">초저지연 자가치유 스마트홈 &amp; LLM 음성 비서</span></h3>
+<p class="p-desc">상용 IoT의 클라우드 지연과 구독 의존을 없애기 위해 라즈베리 파이 중앙 허브부터 ESP32 무선 마스터, 물리 스위치⁠·노트북⁠·조명 엣지 노드, GPT-SoVITS 감정형 음성 합성 서버, 5TB 클라우드 음악 자동 동기화(YouSync), 갤럭시 워치 앱까지 직접 설계한 올인원 홈 생태계입니다.</p>
 
 
 <div class="p-links">
@@ -670,11 +858,11 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </figure>
 </div>
 </div>
-</div><ul class="p-points">
-<li><strong>TCP 소켓 고갈 돌파 (ESP-NOW Zero-Socket)</strong> MCU의 LWIP 동시 소켓 제한(4~8개)으로 인한 프리징을 해결하려 TCP/IP를 거치지 않고 ESP-NOW 신호를 한 번에 뿌리는 방식으로 바꿔 제어 지연을 <strong>180ms에서 0.5ms 이하</strong>로 줄였습니다.</li>
-<li><strong>밀폐 스위치 발열·소음 진압</strong> 벽면 스위치 내부 온도가 55.4°C까지 오르고 서보 고주파음이 나던 문제를 Wi-Fi 출력 11dBm 감쇄, FreeRTOS 모뎀 슬립, 동작 직후 PWM 분리·0V 강제 접지로 해결해 <strong>30.2°C 상온·완전 무소음(0dB)</strong>을 달성했습니다.</li>
-<li><strong>브라운아웃 채터링 제거 &amp; 무선 Web-OTA</strong> 릴레이 코일 100mA 돌입전류로 인한 전압 강하 리셋을 규명해 3중 350ms 디바운스와 전원 커패시터로 오동작을 0%로 잡았고, <code>1.96MB</code> 커스텀 파티션 분할과 4중 워치독으로 벽 매립 상태 10초 무선 업데이트와 무중단 운용을 구현했습니다.</li>
-<li><strong>제로갭 TTS &amp; 멀티 디바이스</strong> 상용구 WAV 사전 캐싱과 문장 청크 파이프라이닝, Web Audio 타임라인 스케줄링으로 음성 응답을 0.05~0.6초로 단축하고 Android 앱·Wear OS 회전 베젤 타일·BLE HID 노트북 제어까지 연결했습니다.</li>
+</div><div class="ai-note"><h4>LLM 하나가 막혀도 대화가 이어집니다</h4><p>기기 명령은 규칙으로 바로 실행하고, 나머지 대화만 LLM에 보냅니다. 하나가 답하지 않으면 다음으로 넘어갑니다. LLM이 답 앞에 붙인 감정 표시에 맞춰 목소리를 고릅니다.</p><ol class="flow"><li>Gemini API</li><li>PC의 로컬 모델 (Ollama)</li><li>라즈베리 파이의 명령줄 도구</li></ol></div><ul class="p-points">
+<li><strong>TCP 소켓 고갈 돌파 (ESP-NOW Zero-Socket)</strong> MCU의 LWIP 동시 소켓 제한(4~8개)⁠으로 인한 프리징을 해결하려 TCP/IP를 거치지 않고 ESP-NOW 신호를 한 번에 뿌리는 방식으로 바꿔 제어 지연을 <strong>180ms에서 0.5ms 이하</strong>로 줄였습니다.</li>
+<li><strong>밀폐 스위치 발열⁠·소음 진압</strong> 벽면 스위치 내부 온도가 55.4°C까지 오르고 서보 고주파음이 나던 문제를 Wi-Fi 출력 11dBm 감쇄, FreeRTOS 모뎀 슬립, 동작 직후 PWM 분리⁠·0V 강제 접지로 해결해 <strong>30.2°C 상온⁠·완전 무소음(0dB)</strong>⁠을 달성했습니다.</li>
+<li><strong>브라운아웃 채터링 제거 &amp; 무선 Web-OTA</strong> 릴레이 코일 100mA 돌입전류로 인한 전압 강하 리셋을 규명해 3중 350ms 디바운스와 전원 커패시터로 오동작을 0%⁠로 잡았고, <code>1.96MB</code> 커스텀 파티션 분할과 4중 워치독으로 벽 매립 상태 10초 무선 업데이트와 무중단 운용을 구현했습니다.</li>
+<li><strong>제로갭 TTS &amp; 멀티 디바이스</strong> 상용구 WAV 사전 캐싱과 문장 청크 파이프라이닝, Web Audio 타임라인 스케줄링으로 음성 응답을 0.05~0.6초로 단축하고 Android 앱⁠·Wear OS 회전 베젤 타일⁠·BLE HID 노트북 제어까지 연결했습니다.</li>
 </ul><div aria-label="SmartPiot 아키텍처 및 실측 벤치마크" class="iot-panel">
 <h4>시스템 토폴로지 &amp; 실측 개선 지표</h4>
 <div class="arch-flow">
@@ -688,7 +876,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </div>
 <div class="metrics">
 <div class="m-row">
-<div class="m-head"><span>제어 지연 (180ms → 0.5ms)</span><b>약 360배 단축</b></div>
+<div class="m-head"><span>제어 지연 (180ms → 0.5ms)</span><b>⁠약 360배 단축</b></div>
 <div class="m-bar"><i style="width:97%"></i></div>
 </div>
 <div class="m-row">
@@ -696,21 +884,181 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <div class="m-bar"><i style="width:88%"></i></div>
 </div>
 <div class="m-row">
-<div class="m-head"><span>릴레이 토글 채터링 (75% → 0.00%)</span><b>오동작 완전 제거</b></div>
+<div class="m-head"><span>릴레이 토글 채터링 (75% → 0.00%)</span><b>⁠오동작 완전 제거</b></div>
 <div class="m-bar"><i style="width:100%"></i></div>
 </div>
 <div class="m-row">
-<div class="m-head"><span>음성 비서 첫 응답 (3.2s → 0.05~0.6s)</span><b>캐싱 · 청크 스트리밍</b></div>
+<div class="m-head"><span>음성 비서 첫 응답 (3.2s → 0.05~0.6s)</span><b>⁠캐싱 · 청크 스트리밍</b></div>
 <div class="m-bar"><i style="width:92%"></i></div>
 </div>
 </div>
-</div><div class="tags">
+</div><div class="tags"><span>Gemini API · Ollama</span>
 <span>Python (FastAPI)</span><span>ESP32 / ESP8266 (C/C++, FreeRTOS)</span><span>ESP-NOW</span><span>NimBLE Bluetooth HID</span><span>38kHz IR</span><span>GPT-SoVITS</span><span>Android &amp; Wear OS</span><span>Tailscale VPN</span>
+</div>
+</article>
+<article class="p-card flagship" data-cat="game" id="p-cow">
+
+<div class="flag-grid">
+<div><div class="p-meta"><span class="b-vis b-live">Steam 출시 (2026.11.22)</span>
+<span class="badge b-game">멀티플레이 게임 · Unity 6</span>
+<span>2025.12 – 2026.12 · 메인 프로그래머 (209/294 커밋, 팀 내 최다)</span>
+
+</div>
+<h3>Jumping Cow <span class="sub">Steam 1~4인 역할 분담 협동 물리 액션 게임</span></h3>
+<p class="p-desc">1~4명의 플레이어가 W⁠·A⁠·S⁠·D 이동 키를 나눠 맡아 소 한 마리를 함께 조작하며 물리 장애물 코스를 돌파하는 멀티플레이 게임입니다. 개발 저장소 이름은 <code>Project-F-SWNET</code>입니다.</p>
+
+
+<div class="p-links">
+<a class="link-cta" href="https://store.steampowered.com/app/5519340/Jumping_Cow/">Steam 상점 페이지 ↗</a>
+</div>
+</div>
+<div class="vis-stack">
+<figure>
+<img alt="도심 도로를 달리는 소와 화면 오른쪽 아래의 W·A·S·D 역할 표시가 보이는 Jumping Cow 플레이 화면" height="630" loading="lazy" src="img/jumpingcow-run.jpg" width="1120"/>
+<figcaption>플레이어마다 맡은 방향키가 화면에 표시됩니다 (Steam 상점 공식 이미지)</figcaption>
+</figure>
+<div class="vis-row">
+<figure>
+<img alt="스케이트보드를 탄 소가 커다란 빨간 버튼 옆을 지나는 Jumping Cow 플레이 화면" height="506" loading="lazy" src="img/jumpingcow-role.jpg" width="900"/>
+<figcaption>스케이트보드 구간</figcaption>
+</figure>
+<figure>
+<img alt="흔들리는 대형 도끼날 함정 앞에 선 소가 보이는 Jumping Cow 플레이 화면" height="506" loading="lazy" src="img/jumpingcow-trap.jpg" width="900"/>
+<figcaption>물리 함정 기믹</figcaption>
+</figure>
+</div>
+</div>
+</div><ul class="p-points">
+<li><strong>Steam P2P 로비 &amp; 3D 공간 음성채팅</strong> <code>Steamworks.NET</code>과 <code>Netcode for GameObjects</code>를 결합해 글로벌 로비 검색, 비밀번호⁠·초대코드 방, 공정한 역할 룰렛 배정, 거리 감쇄와 개별 음소거가 적용된 3D 공간 보이스챗을 구축했습니다.</li>
+<li><strong>URP 가림 실루엣 셰이더 &amp; 물리 기믹</strong> 지형 뒤에 캐릭터가 가려져도 외곽선을 투시하는 URP 렌더러 피처⁠·셰이더를 작성하고, 이동 기준점을 형제 컨테이너로 분리한 탄성 타이어⁠·로컬 축 회전 톱날⁠·4단계 압사 해머⁠·UV 동기화 컨베이어 벨트를 구현했습니다.</li>
+<li><strong>한⁠·영⁠·일⁠·중 4개 국어 현지화</strong> 전체 NPC 대사⁠·말풍선⁠·컷씬⁠·UI를 다국어화하고, 빌드 시 깨지던 중국어 멀티 아틀라스 오류를 단일 SDF 폰트 아틀라스 재베이킹과 Fallback 체인으로 해결했습니다.</li>
+</ul><div class="tags">
+<span>Unity 6 (URP)</span><span>C#</span><span>Netcode for GameObjects</span><span>Steamworks.NET</span><span>HLSL Shader</span><span>KR/EN/JA/ZH SDF</span>
+</div>
+</article>
+<article class="p-card flagship" data-cat="iot" id="p-cctv">
+
+<div class="flag-grid">
+<div><div class="p-meta">
+<span class="badge b-iot">산업용 IoT · 관제 플랫폼</span>
+<span>2026.12 · 팀 프로젝트</span>
+<span class="b-vis">업무용 비공개 저장소</span>
+</div>
+<h3>LTE CCTV 관제 <span class="sub">산업 현장용 통합 관제 플랫폼</span></h3>
+<p class="p-desc">유선 인터넷과 고정 IP가 없는 공사 현장에서 카메라가 서버를 먼저 찾아 연결되는 관제 플랫폼입니다. 출고 자동화 도구부터 관제 서버, 웹 콘솔(PWA), 안드로이드 앱, 테스트의 첫 버전을 구축하고 이후 기종별 제어 드라이버 확장과 해외 제조사 기술 협의를 맡았습니다.</p>
+
+
+<div class="p-links">
+<a class="link-cta" href="lte-cctv/">상세 케이스 스터디 보기 (구조 비교 · 트러블슈팅 · 글로벌 협업) →</a>
+</div>
+</div>
+<div class="vis-stack">
+<figure>
+<img alt="접속 확인부터 대장 기록까지 5단계가 자동 완료된 출고 도구 화면" height="238" src="img/provision.jpg" width="936"/>
+<figcaption>5단계 원클릭 카메라 출고 도구 (데모 화면)</figcaption>
+</figure>
+<div class="vis-row">
+<figure>
+<img alt="내부 기판과 줌 렌즈 모듈 확인을 위해 분해한 회전형 카메라" height="515" loading="lazy" src="img/teardown.jpg" width="547"/>
+<figcaption>하드웨어⁠·모터 구조 직접 분해 검증</figcaption>
+</figure>
+<figure>
+<img alt="QR 스캔으로 기기를 계정에 연결하는 모바일 등록 화면" height="646" loading="lazy" src="img/claim.jpg" width="800"/>
+<figcaption>고객용 QR 기기 등록</figcaption>
+</figure>
+</div>
+</div>
+</div><ul class="p-points">
+<li><strong>통신사 인바운드 차단 우회</strong> 카메라가 GB28181 규격으로 서버에 먼저 등록하고, 누군가 볼 때만 WebRTC(WHEP)⁠로 영상을 보냅니다. 고정 IP나 포트포워딩이 필요 없고, 보지 않을 때는 영상 데이터가 나가지 않는 구조입니다. 일반 LTE 유심에서의 운용은 아직 확인이 필요합니다.</li>
+<li><strong>5단계 자동 출고 도구 (20분 → 1분, 발표자료 기준)</strong> 내장 DHCP로 초기화된 카메라까지 자동 탐색해 영상 최적화⁠·서버 등록⁠·기기별 비밀번호⁠·QR 라벨⁠·출고 대장을 한 번에 처리합니다.</li>
+<li><strong>현장 장애 방어 및 해외 제조사 협업</strong> 15초 무수신 좀비 세션 정리, 무선 유실 대비 1.5초 PTZ 자동 정지, 펌웨어 보안 검수기를 만들고 중국 제조사와 위챗으로 직접 협의해 펌웨어와 한국어 UI 1,229개 항목을 교정했습니다.</li>
+</ul><div class="tags">
+<span>Node.js / TypeScript</span><span>MediaMTX</span><span>GB28181</span><span>ONVIF / RTSP</span><span>WebRTC (WHEP)</span><span>SQLite</span><span>PWA &amp; Android</span><span>Docker · GCP</span>
 </div>
 </article>
 </div>
 <!-- Secondary Cards Grid -->
-<div class="card-grid"><article class="p-card wide-card" data-cat="app" id="p-bivela">
+<div class="card-grid">
+
+
+
+
+
+
+
+
+
+
+
+<article class="p-card wide-card" data-cat="ai" id="p-voice">
+<div class="split">
+<div class="vis-stack">
+<figure><img alt="문제 종류 세 가지를 골라 13개 중 3개 문장만 남긴 화면. 왼쪽에는 소리 파형과 고칠 문장, 오른쪽에는 문장마다 이상한 이유가 적힌 목록이 있다" height="800" loading="lazy" src="img/voice-inspect.jpg" width="1472"/><figcaption>이상한 문장만 모아 듣고 고치는 화면 (예시 음성)</figcaption></figure>
+<figure><img alt="녹음 폴더와 모델을 고르고 실행한 화면. 아래 기록에 두 파일을 문장으로 나눠 13개를 만들었다고 적혀 있다" height="800" loading="lazy" src="img/voice-prep.jpg" width="1472"/><figcaption>긴 녹음을 문장으로 나누고 받아쓰는 화면 (예시 음성)</figcaption></figure>
+</div>
+<div>
+<div class="p-meta"><span class="ai-tag">LLM⁠·AI</span>
+<span class="badge b-app">AI 학습 데이터 도구 · Python</span>
+<span>2026.10 · 1인 개발</span>
+<span class="b-vis">개인 비공개</span>
+</div>
+<h3>음성 데이터 검수 도구 <span class="sub">긴 녹음을 문장으로 나누고 이상한 문장만 골라 고치기</span></h3>
+<p class="p-desc">목소리 모델을 학습시키려면 녹음을 문장마다 자르고, 받아쓴 글이 맞는지 하나씩 들어 봐야 합니다. 사나리의 목소리 데이터를 다듬으려고 이 과정을 화면 하나로 묶었습니다.</p>
+<details open=""><summary>구현 내용 보기</summary><ul class="p-points">
+<li><strong>자르고 받아쓰기:</strong> 조용한 곳을 찾아 문장으로 나누고, 10초가 넘는 조각은 한 번 더 나눕니다. 글은 Whisper가 받아씁니다. 조용한 곳을 찾는 코드는 공개된 Slicer2 방식을 따랐습니다.</li>
+<li><strong>이상한 문장만 모아 보기:</strong> 하지 않은 말을 Whisper가 지어낸 문장, 중간에 끊긴 문장, 너무 짧거나 긴 문장을 이유와 함께 보여 줍니다. 듣고 고쳐 저장하면 다음 문장으로 넘어갑니다.</li>
+<li><strong>되돌릴 수 있는 정리:</strong> 못 쓰는 음성은 지우지 않고 휴지통 폴더로 옮깁니다. 앞뒤의 빈 소리는 버튼 하나로 잘라 냅니다.</li>
+<li><strong>감정별 데이터와 통계:</strong> 감정마다 나눈 음성을 따로 검수합니다. 문장 수와 평균 길이를 확인한 뒤 학습용과 검증용으로 나눠 내보냅니다.</li>
+</ul></details>
+</div>
+</div>
+<div class="tags">
+<span>Python</span><span>Whisper</span><span>PyTorch</span><span>librosa</span><span>Gradio</span>
+</div>
+</article>
+<article class="p-card" data-cat="game ai" id="p-jut">
+<div>
+<div class="p-meta"><span class="ai-tag">LLM⁠·AI</span>
+<span class="badge b-game">시뮬레이션 게임 · 로컬 LLM 파이프라인</span>
+<span>2026.10 · 1인 개발</span>
+<span class="b-vis">개인 비공개 (JuTTag)</span>
+</div>
+<h3>JuTTag <span class="sub">로컬 LLM이 댓글을 쓰는 게시판 심사 게임</span></h3>
+<p class="p-desc"><em>Papers, Please</em>처럼 글을 하나씩 심사하는 게시판 관리자 게임입니다. 게임 속 이용자의 댓글은 직접 학습시킨 로컬 LLM이 실시간으로 씁니다.</p>
+<ol class="flow"><li>글과 댓글 고르기</li><li>1.5B 모델 LoRA 학습</li><li>GGUF로 변환</li><li>게임 안에서 댓글 쓰기</li></ol>
+<details open=""><summary>구현 내용 보기</summary><ul class="p-points">
+<li><strong>게임 안에서 도는 로컬 LLM:</strong> 게임을 켜면 <code>llama.cpp</code> 서버가 함께 켜집니다. 글을 보는 동안 4~6초마다 새 댓글이 달리고, 플레이어가 댓글을 달면 그 말에 답합니다. 답이 비면 준비해 둔 문장으로 대신합니다.</li>
+<li><strong>게시판마다 다른 말투 학습:</strong> Qwen2.5 1.5B를 게시판 세 곳의 글로 각각 LoRA 학습시켰습니다. 의미 없는 짧은 댓글은 거르고 손실은 댓글 부분에만 줍니다. 게시판을 바꾸면 모델도 바뀝니다.</li>
+<li><strong>그림과 PDF도 학습용 글로:</strong> 기존 수집기가 <code>[이미지]</code>⁠로 버리던 그림과 PDF를 비전 모델(Gemini Flash · 로컬 Qwen2.5-VL)⁠과 EasyOCR로 읽어 글로 되살리는 도구를 만들었습니다.</li>
+<li><strong>자체 두벌식 한글 오토마타 &amp; 프로시저럴 오디오:</strong> Windows IME의 한글 앞글자 유실 버그를 우회하려고 초⁠·중⁠·종성 및 겹받침 연음 분해까지 처리하는 한글 조합기(<code>KoreanAutomata</code>)⁠를 엔진 내부에 직접 구현하고, 외부 음원 없이 <code>AudioStreamWAV</code> 버퍼를 실시간 합성해 스탬프⁠·경고음을 생성했습니다.</li>
+<li><strong>서류 심사 UI:</strong> 영역 클램핑⁠·Z-index 자동 정렬 드래그 서류 시스템, 운영 수칙 기반 처분(통과⁠·삭제⁠·차단)⁠과 오심 경고장, 헤드리스 검증 환경을 구축했습니다.</li>
+</ul></details>
+</div>
+<div class="tags">
+<span>Qwen2.5 LoRA</span><span>llama.cpp (GGUF)</span><span>Alpaca · ChatML SFT</span><span>Python VLM · EasyOCR</span><span>Godot 4.7 (GDScript 2.0)</span><span>⁠자체 한글 오토마타</span><span>Procedural WAV Audio</span>
+</div>
+</article>
+<article class="p-card" data-cat="app ai" id="p-agy">
+<div>
+<div class="p-meta"><span class="ai-tag">LLM⁠·AI</span>
+<span class="badge b-app">AI 생산성 · 오디오 DSP</span>
+<span>2026.10 · 1인 개발 (13 커밋)</span>
+<span class="b-vis">비공개 (AGYCTL)</span>
+</div>
+<h3>AGYCTL <span class="sub">AI 코딩 에이전트 여러 개를 말로 부리는 위젯</span></h3>
+<p class="p-desc">여러 AI 코딩 에이전트 창을 띄워 두고 호출어("나리야")⁠로 음성 명령을 보내며, 여러 창에서 동시에 도착하는 답변을 겹침 없이 브리핑받는 데스크톱 위젯입니다.</p>
+<ol class="flow"><li>“나리야” 하고 말하기</li><li>AI 창에 명령 입력</li><li>여러 창의 답을 줄 세우기</li><li>창 이름을 말하고 읽기</li></ol>
+<details open=""><summary>구현 내용 보기</summary><ul class="p-points">
+<li><strong>다중 세션 FIFO 대기열 &amp; 출처 안내:</strong> 여러 채팅창의 응답을 순서대로 쌓아 어느 작업창의 답변인지 먼저 알려 주고, 음성 단축어(스킵⁠·반복⁠·클립보드 복사)⁠로 제어합니다.</li>
+<li><strong>FFT 음성 주파수 판별 말 끊기(Barge-in):</strong> 단순 볼륨이 아니라 <strong>200~3500Hz 인간 음성 대역 에너지 비중(55% 이상)⁠과 200ms 연속 발화</strong>를 실시간 분석해, 키보드 타건⁠·마우스 클릭 소음에는 반응하지 않고 사람이 말한다고 판정한 직후 AI 낭독을 멈춥니다.</li>
+<li><strong>LAN 다중 PC 자동 탐색 &amp; 원클릭 OTA:</strong> 같은 네트워크의 원격 PC 에이전트를 1초 안에 자동 감지해 음성 명령을 보내고, 메인 PC에서 버튼 하나로 원격 코드를 즉시 동기화합니다.</li>
+</ul></details>
+</div>
+<div class="tags">
+<span>Python</span><span>PyQt (WM_NCHITTEST)</span><span>FFT Audio Analysis</span><span>STT / FIFO TTS Queue</span><span>LAN Discovery · OTA</span>
+</div>
+</article>
+<article class="p-card wide-card" data-cat="app" id="p-bivela">
 <div class="split">
 <div class="vis-stack">
 <figure class="clip"><video aria-label="이야기 편집기 실행 영상. 프롤로그의 선택지에서 선을 끌어 챕터 2에 잇고, 두 챕터를 서로 다른 결말로 연결한 뒤 필요 없는 선을 지우는 장면" controls="" height="800" loop="" muted="" playsinline="" poster="img/bv-nodes.jpg" preload="none" src="img/bv-nodes.mp4" width="1280"></video><figcaption>선을 끌어 이야기 갈래를 만드는 12초 (직접 쓴 예시 이야기)</figcaption></figure>
@@ -752,7 +1100,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <span class="b-vis">팀 비공개 (XVikingProject)</span>
 </div>
 <h3>DUAT <span class="sub">이집트 신전에서 도끼를 던지고 불러들이며 싸우는 졸업작품</span></h3>
-<p class="p-desc">도끼 시제품을 먼저 만들어 제안서에 넣고 팀을 모았습니다. 플레이어와 카메라, 무기, 부서지는 오브젝트의 C++ 코드를 맡았고, 소스에 추가된 줄의 70%를 썼습니다. 몬스터와 보스 AI는 다른 팀원이 만들었습니다.</p>
+<p class="p-desc">도끼 시제품을 먼저 만들어 제안서에 넣고 팀을 모았습니다. 플레이어와 카메라, 무기, 부서지는 오브젝트의 C++ 코드를 맡았고, 소스에 추가된 줄의 70%⁠를 썼습니다. 몬스터와 보스 AI는 다른 팀원이 만들었습니다.</p>
 <details open=""><summary>구현 내용 보기</summary><ul class="p-points">
 <li><strong>상태별로 나눈 플레이어:</strong> 조준, 던지기, 받기, 공격, 회피, 피격을 각각 C++ 클래스로 나누고, 입력이 들어오면 지금 상태에서 할 수 있는 동작으로만 넘어가게 했습니다.</li>
 <li><strong>던지고 불러들이는 도끼:</strong> 던진 도끼는 벽이나 몬스터 몸에 박힙니다. 불러들이면 거리에 맞춰 휜 곡선을 그리며 손으로 돌아옵니다(<code>ThrowingWeapon</code>).</li>
@@ -782,6 +1130,61 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </div>
 <div class="tags">
 <span>Unity 6 (C#)</span><span>UniTask</span><span>ScriptableObject</span><span>대화 · 인벤토리 · 상점 UI</span>
+</div>
+</article>
+<article class="p-card" data-cat="app" id="p-kvm">
+<div>
+<div class="p-meta">
+<span class="badge b-app">윈도우 시스템 도구 · C#</span>
+<span>2026.10 – 2026.12 · 1인 개발</span>
+<span class="b-vis">비공개 2종</span>
+</div>
+<h3>ConnectKVM &amp; MwBLBridge <span class="sub">멀티 PC 저수준 입력⁠·경계 브리지</span></h3>
+<p class="p-desc">다중 PC⁠·비대칭 모니터 환경에서 기존 원격 마우스 도구가 멈추거나 경계가 꼬이는 문제를 해결하려고 직접 만든 윈도우 시스템 유틸리티 두 가지입니다.</p>
+<details><summary>구현 내용 보기</summary><ul class="p-points">
+<li><strong>ConnectKVM:</strong> 단일 <code>.exe</code> 실행만으로 UAC 자동 승격⁠·방화벽 등록을 처리하고, Windows UIPI 보안 격리를 통과해 작업관리자⁠·권한 확인 창까지 조작합니다. 통신 스레드와 분리한 <strong>125 FPS 커서 렌더러</strong>와 해상도(FHD/QHD/4K) 비율 정규화 추적으로 끊김을 없앴습니다.</li>
+<li><strong>MwBLBridge:</strong> Mouse without Borders가 지원하지 않는 <strong>ㄱ자 4모니터(메인 3대 + 서버 1대)</strong> 경계를 UDP 좌표 통신으로 대신 판정합니다. 전환 순간 커서 튀는 현상을 은닉하고, 감시 프로세스(Supervisor)⁠가 워커 장애 시 커서를 되살려 자동 복구합니다.</li>
+</ul></details>
+<div aria-label="MwBLBridge ㄱ자 모니터 배치도" class="mon-box">
+<div class="mon-grid">
+<div class="mon">3번 모니터 →</div>
+<div class="mon srv">서버 PC (좌⁠·하단 진입)</div>
+<div class="mon">1번 모니터</div>
+<div class="mon">2번 모니터 ↑ (우측 차단)</div>
+</div>
+<p class="mon-caption">지정한 두 경계(3번 우측, 2번 상단)⁠에서만 PC 간 포인터가 매끄럽게 넘어갑니다.</p>
+</div>
+</div>
+<div class="tags">
+<span>C# (.NET)</span><span>Win32 API / UIPI</span><span>TCP · UDP Low-Latency</span><span>125 FPS Overlay</span><span>Supervisor Process</span>
+</div>
+</article>
+<article class="p-card wide-card" data-cat="game" id="p-cora">
+<div class="split">
+<div class="vis-stack">
+<figure class="clip"><video aria-label="CoraLray 실행 영상. 시작 메뉴에서 소리와 화면 설정을 열고, 보스가 띄운 보석을 피하다 게임 오버가 되고, 다시 도전해 클리어 기록과 순위를 보는 장면" controls="" height="720" loop="" muted="" playsinline="" poster="img/cora-menu.jpg" preload="none" src="img/cora-play.mp4" width="1280"></video><figcaption>메뉴에서 클리어까지 19초. 캐릭터와 배경은 팀 작업</figcaption></figure>
+<div class="vis-row">
+<figure><img alt="보름달이 뜬 밤, 가오리 보스가 하늘에 보석 여섯 개를 한 줄로 띄우고 주인공이 왼쪽 아래에서 올려다보는 장면" height="720" loading="lazy" src="img/cora-gems.jpg" width="1280"/><figcaption>보석을 띄운 뒤 하나씩 쏘는 보스 공격</figcaption></figure>
+<figure><img alt="게임 클리어 화면. 왼쪽에는 1위 112초가 적힌 순위표, 오른쪽에는 주인공 그림과 이번 기록 112초가 있다" height="720" loading="lazy" src="img/cora-clear.jpg" width="1280"/><figcaption>클리어 시간과 순위를 보여 주는 화면</figcaption></figure>
+</div>
+</div>
+<div>
+<div class="p-meta">
+<span class="badge b-game">3인칭 액션 게임 · Unreal 5</span>
+<span>2024.10 – 12 · 열 명 안팎의 팀, 화면과 보스 공격 일부 (39/235 커밋)</span>
+<span class="b-vis">팀 비공개 (Project15)</span>
+</div>
+<h3>CoraLray <span class="sub">보름달 아래에서 거대한 가오리 보스와 싸우는 액션 게임</span></h3>
+<p class="p-desc">시작 메뉴와 설정, 일시정지, 게임 오버, 클리어, 순위 화면을 만들었습니다. 보스가 보석을 띄워 쏘는 공격 두 가지는 팀원과 함께 C++로 작성했습니다. 캐릭터와 배경, 체력 표시, 나머지 보스 공격은 다른 팀원이 만들었습니다.</p>
+<details open=""><summary>구현 내용 보기</summary><ul class="p-points">
+<li><strong>끊기지 않는 화면 흐름:</strong> 게임 오버와 클리어 화면에서 바로 다시 도전하거나 메뉴로 돌아갈 수 있고, 일시정지하면 게임이 멈춥니다. 시작 컷씬을 건너뛰는 단추와 처음에 나오는 조작 안내도 만들었습니다.</li>
+<li><strong>소리와 화면 설정:</strong> 전체, 배경 음악, 효과음 음량을 따로 조절하고, 값은 저장 파일에 남겨 다시 불러옵니다. 창 모드와 해상도는 적용 단추를 누르면 바뀝니다.</li>
+<li><strong>보석을 쏘는 보스 공격:</strong> <code>CrystalDust</code>는 보석 여섯 개를 한 줄로 띄운 뒤 1.5초마다 하나씩 쏘고, <code>StarDust</code>는 보스 양옆에서 번갈아 열 개를 쏩니다. 보스 AI가 두 공격을 고르면 실행되는 Behavior Tree 노드는 직접 작성했습니다.</li>
+</ul></details>
+</div>
+</div>
+<div class="tags">
+<span>Unreal Engine 5</span><span>UMG Widget Blueprint</span><span>C++</span><span>Behavior Tree</span><span>SaveGame</span>
 </div>
 </article>
 <article class="p-card" data-cat="game" id="p-vr">
@@ -814,34 +1217,6 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <span>Unity XR</span><span>C#</span><span>VR 손 상호작용</span><span>튜토리얼 · 자막 UI</span>
 </div>
 </article>
-<article class="p-card wide-card" data-cat="game" id="p-cora">
-<div class="split">
-<div class="vis-stack">
-<figure class="clip"><video aria-label="CoraLray 실행 영상. 시작 메뉴에서 소리와 화면 설정을 열고, 보스가 띄운 보석을 피하다 게임 오버가 되고, 다시 도전해 클리어 기록과 순위를 보는 장면" controls="" height="720" loop="" muted="" playsinline="" poster="img/cora-menu.jpg" preload="none" src="img/cora-play.mp4" width="1280"></video><figcaption>메뉴에서 클리어까지 19초. 캐릭터와 배경은 팀 작업</figcaption></figure>
-<div class="vis-row">
-<figure><img alt="보름달이 뜬 밤, 가오리 보스가 하늘에 보석 여섯 개를 한 줄로 띄우고 주인공이 왼쪽 아래에서 올려다보는 장면" height="720" loading="lazy" src="img/cora-gems.jpg" width="1280"/><figcaption>보석을 띄운 뒤 하나씩 쏘는 보스 공격</figcaption></figure>
-<figure><img alt="게임 클리어 화면. 왼쪽에는 1위 112초가 적힌 순위표, 오른쪽에는 주인공 그림과 이번 기록 112초가 있다" height="720" loading="lazy" src="img/cora-clear.jpg" width="1280"/><figcaption>클리어 시간과 순위를 보여 주는 화면</figcaption></figure>
-</div>
-</div>
-<div>
-<div class="p-meta">
-<span class="badge b-game">3인칭 액션 게임 · Unreal 5</span>
-<span>2024.10 – 12 · 열 명 안팎의 팀, 화면과 보스 공격 일부 (39/235 커밋)</span>
-<span class="b-vis">팀 비공개 (Project15)</span>
-</div>
-<h3>CoraLray <span class="sub">보름달 아래에서 거대한 가오리 보스와 싸우는 액션 게임</span></h3>
-<p class="p-desc">시작 메뉴와 설정, 일시정지, 게임 오버, 클리어, 순위 화면을 만들었습니다. 보스가 보석을 띄워 쏘는 공격 두 가지는 팀원과 함께 C++로 작성했습니다. 캐릭터와 배경, 체력 표시, 나머지 보스 공격은 다른 팀원이 만들었습니다.</p>
-<details open=""><summary>구현 내용 보기</summary><ul class="p-points">
-<li><strong>끊기지 않는 화면 흐름:</strong> 게임 오버와 클리어 화면에서 바로 다시 도전하거나 메뉴로 돌아갈 수 있고, 일시정지하면 게임이 멈춥니다. 시작 컷씬을 건너뛰는 단추와 처음에 나오는 조작 안내도 만들었습니다.</li>
-<li><strong>소리와 화면 설정:</strong> 전체, 배경 음악, 효과음 음량을 따로 조절하고, 값은 저장 파일에 남겨 다시 불러옵니다. 창 모드와 해상도는 적용 단추를 누르면 바뀝니다.</li>
-<li><strong>보석을 쏘는 보스 공격:</strong> <code>CrystalDust</code>는 보석 여섯 개를 한 줄로 띄운 뒤 1.5초마다 하나씩 쏘고, <code>StarDust</code>는 보스 양옆에서 번갈아 열 개를 쏩니다. 보스 AI가 두 공격을 고르면 실행되는 Behavior Tree 노드는 직접 작성했습니다.</li>
-</ul></details>
-</div>
-</div>
-<div class="tags">
-<span>Unreal Engine 5</span><span>UMG Widget Blueprint</span><span>C++</span><span>Behavior Tree</span><span>SaveGame</span>
-</div>
-</article>
 <article class="p-card" data-cat="game" id="p-mod">
 <div>
 <div class="vis-stack">
@@ -857,9 +1232,9 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <p class="p-desc">새 게임을 시작할 때마다 같은 시스템을 다시 짜는 일을 없애려고 2년 넘게 다듬은 모듈입니다. Project-S, Project-JYS, RaisingPick에 옮겨 썼습니다.</p>
 <details><summary>구현 내용 보기</summary><ul class="p-points">
 <li><strong>대화 모듈 (<code>module_VisualNovel</code>):</strong> 메모장에 <code>캐릭터:표시이름:대사:표정:효과</code> 형식으로 적으면 게임 데이터로 바꿔 줍니다. 분기는 노드를 이어 편집하고, 자동 재생, 넘기기, 지난 대사 보기를 지원합니다. 코딩을 모르는 팀원이 따라 할 수 있는 안내서도 썼습니다.</li>
-<li><strong>인벤토리 모듈 (<code>module_ItemInventory</code>):</strong> 같은 아이템 데이터를 격자, 2D 배치, 무한 목록, 원형 휠로 보여 줍니다. 화면만 갈아 끼우면 다른 장르에도 맞습니다. 아이템 분류 클래스는 공개 예제 <a href="https://github.com/rito15/Unity-RPG-Inventory">Unity-RPG-Inventory</a>(MIT)를 바탕으로 했고, 네 가지 화면과 장착, 저장은 직접 만들었습니다.</li>
+<li><strong>인벤토리 모듈 (<code>module_ItemInventory</code>):</strong> 같은 아이템 데이터를 격자, 2D 배치, 무한 목록, 원형 휠로 보여 줍니다. 화면만 갈아 끼우면 다른 장르에도 맞습니다. 아이템 분류 클래스는 공개 예제 <a href="https://github.com/rito15/Unity-RPG-Inventory">Unity-RPG-Inventory</a>(MIT)⁠를 바탕으로 했고, 네 가지 화면과 장착, 저장은 직접 만들었습니다.</li>
 <li><strong>저장 모듈 (<code>module_DataControl</code>):</strong> 저장과 불러오기를 게임 코드에서 떼어 냈습니다. RaisingPick이 이 모듈로 저장합니다.</li>
-<li><strong>실전 결합:</strong> 탐색 어드벤처 <code>Project-JYS</code>(팀 작업, 22/29 커밋)에 데이터, 탐색, 생존, HUD, 팝업, 설정까지 모듈 8개를 합쳤습니다.</li>
+<li><strong>실전 결합:</strong> 탐색 어드벤처 <code>Project-JYS</code>(팀 작업, 22/29 커밋)⁠에 데이터, 탐색, 생존, HUD, 팝업, 설정까지 모듈 8개를 합쳤습니다.</li>
 </ul></details>
 <div class="p-links">
 <a class="link-sub" href="https://github.com/MyProject-JS/Project-RaisingPick">적용 저장소 (Project-RaisingPick) ↗</a>
@@ -895,97 +1270,6 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <span>Unity (C#)</span><span>Oculus Integration</span><span>VR 손 상호작용</span>
 </div>
 </article>
-<article class="p-card wide-card" data-cat="ai" id="p-voice">
-<div class="split">
-<div class="vis-stack">
-<figure><img alt="문제 종류 세 가지를 골라 13개 중 3개 문장만 남긴 화면. 왼쪽에는 소리 파형과 고칠 문장, 오른쪽에는 문장마다 이상한 이유가 적힌 목록이 있다" height="800" loading="lazy" src="img/voice-inspect.jpg" width="1472"/><figcaption>이상한 문장만 모아 듣고 고치는 화면 (예시 음성)</figcaption></figure>
-<figure><img alt="녹음 폴더와 모델을 고르고 실행한 화면. 아래 기록에 두 파일을 문장으로 나눠 13개를 만들었다고 적혀 있다" height="800" loading="lazy" src="img/voice-prep.jpg" width="1472"/><figcaption>긴 녹음을 문장으로 나누고 받아쓰는 화면 (예시 음성)</figcaption></figure>
-</div>
-<div>
-<div class="p-meta">
-<span class="badge b-app">AI 학습 데이터 도구 · Python</span>
-<span>2026.10 · 1인 개발</span>
-<span class="b-vis">개인 비공개</span>
-</div>
-<h3>음성 데이터 검수 도구 <span class="sub">긴 녹음을 문장으로 나누고 이상한 문장만 골라 고치기</span></h3>
-<p class="p-desc">목소리 모델을 학습시키려면 녹음을 문장마다 자르고, 받아쓴 글이 맞는지 하나씩 들어 봐야 합니다. 사나리의 목소리 데이터를 다듬으려고 이 과정을 화면 하나로 묶었습니다.</p>
-<details open=""><summary>구현 내용 보기</summary><ul class="p-points">
-<li><strong>자르고 받아쓰기:</strong> 조용한 곳을 찾아 문장으로 나누고, 10초가 넘는 조각은 한 번 더 나눕니다. 글은 Whisper가 받아씁니다. 조용한 곳을 찾는 코드는 공개된 Slicer2 방식을 따랐습니다.</li>
-<li><strong>이상한 문장만 모아 보기:</strong> 하지 않은 말을 Whisper가 지어낸 문장, 중간에 끊긴 문장, 너무 짧거나 긴 문장을 이유와 함께 보여 줍니다. 듣고 고쳐 저장하면 다음 문장으로 넘어갑니다.</li>
-<li><strong>되돌릴 수 있는 정리:</strong> 못 쓰는 음성은 지우지 않고 휴지통 폴더로 옮깁니다. 앞뒤의 빈 소리는 버튼 하나로 잘라 냅니다.</li>
-<li><strong>감정별 데이터와 통계:</strong> 감정마다 나눈 음성을 따로 검수합니다. 문장 수와 평균 길이를 확인한 뒤 학습용과 검증용으로 나눠 내보냅니다.</li>
-</ul></details>
-</div>
-</div>
-<div class="tags">
-<span>Python</span><span>Whisper</span><span>PyTorch</span><span>librosa</span><span>Gradio</span>
-</div>
-</article>
-<article class="p-card" data-cat="game ai" id="p-jut">
-<div>
-<div class="p-meta">
-<span class="badge b-game">시뮬레이션 게임 · 로컬 LLM 파이프라인</span>
-<span>2026.10 · 1인 개발</span>
-<span class="b-vis">개인 비공개 (JuTTag)</span>
-</div>
-<h3>JuTTag <span class="sub">커뮤니티 모더레이터 심사 시뮬레이션 &amp; 멀티모달 LLM 파이프라인</span></h3>
-<p class="p-desc"><em>Papers, Please</em> 스타일의 서류 심사 메커니즘을 온라인 커뮤니티 운영에 접목한 Godot 4 시뮬레이션 게임과, 게임 속 게시판 생태계·챗봇을 구동하기 위해 함께 만든 멀티모달 AI 데이터셋·로컬 LLM 파이프라인입니다.</p>
-<details><summary>구현 내용 보기</summary><ul class="p-points">
-<li><strong>멀티모달(VLM·OCR) 데이터셋 인핸서 &amp; GGUF 변환:</strong> 기존 수집기가 <code>[이미지]</code>로 버리던 본문 이미지·캡처·PDF 문서를 비전 모델(Gemini Flash · 로컬 Qwen2.5-VL)과 EasyOCR로 해석해 상황·자막 문맥으로 복원하고, 사전학습·Alpaca·ChatML 정제부터 <code>llama.cpp</code> 기반 GGUF 로컬 모델 변환까지 자동화했습니다.</li>
-<li><strong>자체 두벌식 한글 오토마타 &amp; 프로시저럴 오디오:</strong> Windows IME의 한글 앞글자 유실 버그를 우회하려고 초·중·종성 및 겹받침 연음 분해까지 처리하는 한글 조합기(<code>KoreanAutomata</code>)를 엔진 내부에 직접 구현하고, 외부 음원 없이 <code>AudioStreamWAV</code> 버퍼를 실시간 합성해 스탬프·경고음을 생성했습니다.</li>
-<li><strong>독립 문맥 생성 &amp; 서류 심사 UI:</strong> 영역 클램핑·Z-index 자동 정렬 드래그 서류 시스템, 운영 수칙 기반 처분(통과·삭제·차단)과 오심 경고장, 오프라인 내장 문맥 생성 엔진 및 헤드리스 검증 환경을 구축했습니다.</li>
-</ul></details>
-</div>
-<div class="tags">
-<span>Godot 4.7 (GDScript 2.0)</span><span>자체 한글 오토마타</span><span>Procedural WAV Audio</span><span>Python VLM · EasyOCR</span><span>Alpaca · ChatML SFT</span><span>llama.cpp (GGUF)</span>
-</div>
-</article>
-<article class="p-card" data-cat="app" id="p-kvm">
-<div>
-<div class="p-meta">
-<span class="badge b-app">윈도우 시스템 도구 · C#</span>
-<span>2026.10 – 2026.12 · 1인 개발</span>
-<span class="b-vis">비공개 2종</span>
-</div>
-<h3>ConnectKVM &amp; MwBLBridge <span class="sub">멀티 PC 저수준 입력·경계 브리지</span></h3>
-<p class="p-desc">다중 PC·비대칭 모니터 환경에서 기존 원격 마우스 도구가 멈추거나 경계가 꼬이는 문제를 해결하려고 직접 만든 윈도우 시스템 유틸리티 두 가지입니다.</p>
-<details><summary>구현 내용 보기</summary><ul class="p-points">
-<li><strong>ConnectKVM:</strong> 단일 <code>.exe</code> 실행만으로 UAC 자동 승격·방화벽 등록을 처리하고, Windows UIPI 보안 격리를 통과해 작업관리자·권한 확인 창까지 조작합니다. 통신 스레드와 분리한 <strong>125 FPS 커서 렌더러</strong>와 해상도(FHD/QHD/4K) 비율 정규화 추적으로 끊김을 없앴습니다.</li>
-<li><strong>MwBLBridge:</strong> Mouse without Borders가 지원하지 않는 <strong>ㄱ자 4모니터(메인 3대 + 서버 1대)</strong> 경계를 UDP 좌표 통신으로 대신 판정합니다. 전환 순간 커서 튀는 현상을 은닉하고, 감시 프로세스(Supervisor)가 워커 장애 시 커서를 되살려 자동 복구합니다.</li>
-</ul></details>
-<div aria-label="MwBLBridge ㄱ자 모니터 배치도" class="mon-box">
-<div class="mon-grid">
-<div class="mon">3번 모니터 →</div>
-<div class="mon srv">서버 PC (좌·하단 진입)</div>
-<div class="mon">1번 모니터</div>
-<div class="mon">2번 모니터 ↑ (우측 차단)</div>
-</div>
-<p class="mon-caption">지정한 두 경계(3번 우측, 2번 상단)에서만 PC 간 포인터가 매끄럽게 넘어갑니다.</p>
-</div>
-</div>
-<div class="tags">
-<span>C# (.NET)</span><span>Win32 API / UIPI</span><span>TCP · UDP Low-Latency</span><span>125 FPS Overlay</span><span>Supervisor Process</span>
-</div>
-</article>
-<article class="p-card" data-cat="app ai" id="p-agy">
-<div>
-<div class="p-meta">
-<span class="badge b-app">AI 생산성 · 오디오 DSP</span>
-<span>2026.10 · 1인 개발 (13 커밋)</span>
-<span class="b-vis">비공개 (AGYCTL)</span>
-</div>
-<h3>AGYCTL <span class="sub">AI 에이전트 다중 세션 음성·원격 제어 컴패니언</span></h3>
-<p class="p-desc">여러 AI 코딩 에이전트 창을 띄워 두고 호출어("나리야")로 음성 명령을 보내며, 여러 창에서 동시에 도착하는 답변을 겹침 없이 브리핑받는 데스크톱 위젯입니다.</p>
-<details><summary>구현 내용 보기</summary><ul class="p-points">
-<li><strong>FFT 음성 주파수 판별 말 끊기(Barge-in):</strong> 단순 볼륨이 아니라 <strong>200~3500Hz 인간 음성 대역 에너지 비중(55% 이상)과 200ms 연속 발화</strong>를 실시간 분석해, 키보드 타건·마우스 클릭 소음에는 반응하지 않고 사람이 말한다고 판정한 직후 AI 낭독을 멈춥니다.</li>
-<li><strong>다중 세션 FIFO 대기열 &amp; 출처 안내:</strong> 여러 채팅창의 응답을 순서대로 쌓아 어느 작업창의 답변인지 먼저 알려 주고, 음성 단축어(스킵·반복·클립보드 복사)로 제어합니다.</li>
-<li><strong>LAN 다중 PC 자동 탐색 &amp; 원클릭 OTA:</strong> 같은 네트워크의 원격 PC 에이전트를 1초 안에 자동 감지해 음성 명령을 보내고, 메인 PC에서 버튼 하나로 원격 코드를 즉시 동기화합니다.</li>
-</ul></details>
-</div>
-<div class="tags">
-<span>Python</span><span>PyQt (WM_NCHITTEST)</span><span>FFT Audio Analysis</span><span>STT / FIFO TTS Queue</span><span>LAN Discovery · OTA</span>
-</div>
-</article>
 <article class="p-card" data-cat="game" id="p-early" style="grid-column:1/-1">
 <div>
 <div class="p-meta">
@@ -1019,27 +1303,27 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </div>
 </article>
 </div><table class="plist" id="all-projects" role="table">
-<caption>전체 프로젝트 목록<span>커밋 수는 병합을 뺀 제 커밋입니다. 여럿이 만든 프로젝트는 빗금 뒤에 전체 커밋을 적었습니다.</span></caption>
+<caption>전체 프로젝트 목록<span>LLM⁠·AI 작업을 위에 모았습니다. 커밋 수는 병합을 뺀 제 커밋입니다. 여럿이 만든 프로젝트는 빗금 뒤에 전체 커밋을 적었습니다.</span></caption>
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">시기</th><th role="columnheader" scope="col">프로젝트</th><th role="columnheader" scope="col">형태</th><th role="columnheader" scope="col">맡은 일</th><th role="columnheader" scope="col">커밋</th></tr></thead>
 <tbody role="rowgroup">
+<tr class="ai-row" role="row"><td role="cell">2026.09 – 10</td><th role="rowheader" scope="row"><a href="#p-llm">사나리</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">로컬 LLM 비서, LLM과 음성 모델 학습, 음성 가속</td><td role="cell">비공개</td></tr>
+<tr class="ai-row" role="row"><td role="cell">2026.10 – 11</td><th role="rowheader" scope="row"><a href="#p-comic">만화 번역 도구</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">글자 인식, LLM 번역, 한글 넣기</td><td role="cell">기록 없음</td></tr>
+<tr class="ai-row" role="row"><td role="cell">2026.10 – 12</td><th role="rowheader" scope="row"><a href="#p-lq">LifeQuest</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인, 배포 중</td><td role="cell">기획부터 PC⁠·Android 앱 배포, LLM이 할 일을 다루는 MCP 서버</td><td class="num" role="cell">81</td></tr>
+<tr class="ai-row" role="row"><td role="cell">2026.05 – 11</td><th role="rowheader" scope="row"><a href="#p-pi">SmartPiot</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">스마트홈 허브, 펌웨어, LLM 음성 비서, 음악 동기화</td><td class="num" role="cell">123</td></tr>
+<tr class="ai-row" role="row"><td role="cell">2026.10</td><th role="rowheader" scope="row"><a href="#p-voice">음성 데이터 검수 도구</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">녹음 자르기, 받아쓰기, 문장 검수</td><td role="cell">기록 없음</td></tr>
+<tr class="ai-row" role="row"><td role="cell">2026.10</td><th role="rowheader" scope="row"><a href="#p-jut">JuTTag</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">로컬 LLM이 댓글을 쓰는 게임, 1.5B 모델 LoRA 학습</td><td class="num" role="cell">4</td></tr>
+<tr class="ai-row" role="row"><td role="cell">2026.10</td><th role="rowheader" scope="row"><a href="#p-agy">AGYCTL</a> <span class="ai-tag">LLM⁠·AI</span></th><td role="cell">1인</td><td role="cell">AI 코딩 에이전트를 말로 다루는 위젯</td><td class="num" role="cell">13</td></tr>
 <tr role="row"><td role="cell">2025.12 – 2026.12</td><th role="rowheader" scope="row"><a href="#p-cow">Jumping Cow</a></th><td role="cell">팀, Steam 출시</td><td role="cell">멀티플레이, 물리 장치, 셰이더, 4개 국어</td><td class="num" role="cell">209/294</td></tr>
 <tr role="row"><td role="cell">2026.12</td><th role="rowheader" scope="row"><a href="#p-cctv">LTE CCTV 관제</a></th><td role="cell">팀, 업무</td><td role="cell">출고 도구, 관제 서버, 웹 콘솔, 앱의 첫 버전</td><td role="cell">비공개</td></tr>
-<tr role="row"><td role="cell">2026.10 – 12</td><th role="rowheader" scope="row"><a href="#p-lq">LifeQuest</a></th><td role="cell">1인, 배포 중</td><td role="cell">기획부터 PC·Android 앱 배포까지</td><td class="num" role="cell">81</td></tr>
 <tr role="row"><td role="cell">2026.10 – 12</td><th role="rowheader" scope="row"><a href="#p-kvm">ConnectKVM, MwBLBridge</a></th><td role="cell">1인</td><td role="cell">여러 PC를 마우스 하나로 오가는 윈도우 도구</td><td class="num" role="cell">27</td></tr>
-<tr role="row"><td role="cell">2026.05 – 11</td><th role="rowheader" scope="row"><a href="#p-pi">SmartPiot</a></th><td role="cell">1인</td><td role="cell">스마트홈 허브, 펌웨어, 음성 서버, 음악 동기화</td><td class="num" role="cell">123</td></tr>
-<tr role="row"><td role="cell">2026.10</td><th role="rowheader" scope="row"><a href="#p-agy">AGYCTL</a></th><td role="cell">1인</td><td role="cell">AI 에이전트를 말로 다루는 위젯</td><td class="num" role="cell">13</td></tr>
-<tr role="row"><td role="cell">2026.10</td><th role="rowheader" scope="row"><a href="#p-jut">JuTTag</a></th><td role="cell">1인</td><td role="cell">게시판 심사 게임과 학습 데이터 도구</td><td class="num" role="cell">4</td></tr>
-<tr role="row"><td role="cell">2026.10</td><th role="rowheader" scope="row"><a href="#p-voice">음성 데이터 검수 도구</a></th><td role="cell">1인</td><td role="cell">녹음 자르기, 받아쓰기, 문장 검수</td><td role="cell">기록 없음</td></tr>
 <tr role="row"><td role="cell">2024.06 – 2026.10</td><th role="rowheader" scope="row"><a href="#p-mod">대화 모듈</a></th><td role="cell">1인</td><td role="cell">메모장 대본 변환, 노드 편집기</td><td class="num" role="cell">51</td></tr>
 <tr role="row"><td role="cell">2024.07 – 2026.10</td><th role="rowheader" scope="row"><a href="#p-mod">인벤토리 모듈</a></th><td role="cell">1인</td><td role="cell">같은 데이터를 네 가지 화면으로 표시</td><td class="num" role="cell">25</td></tr>
-<tr role="row"><td role="cell">2026.10 – 11</td><th role="rowheader" scope="row"><a href="ai/#comic">만화 번역 도구</a></th><td role="cell">1인</td><td role="cell">글자 인식, LLM 번역, 한글 넣기</td><td role="cell">기록 없음</td></tr>
-<tr role="row"><td role="cell">2026.09 – 10</td><th role="rowheader" scope="row"><a href="#p-llm">사나리</a></th><td role="cell">1인</td><td role="cell">로컬 LLM 비서, 파인튜닝, 음성 가속</td><td role="cell">비공개</td></tr>
 <tr role="row"><td role="cell">2026.05 – 07</td><th role="rowheader" scope="row"><a href="#p-bivela">Bivela</a></th><td role="cell">팀</td><td role="cell">이야기 편집기, 서버, 웹과 앱 화면 대부분</td><td role="cell">비공개</td></tr>
 <tr role="row"><td role="cell">2026.01 – 05</td><th role="rowheader" scope="row"><a href="#p-mod">Project-JYS</a></th><td role="cell">2인</td><td role="cell">모듈 8개 결합, 대사 편집 도구</td><td class="num" role="cell">22/29</td></tr>
 <tr role="row"><td role="cell">2024.09 – 2026.01</td><th role="rowheader" scope="row"><a href="#p-mod">저장 모듈</a></th><td role="cell">1인</td><td role="cell">저장과 불러오기</td><td class="num" role="cell">9</td></tr>
 <tr role="row"><td role="cell">2025.11 – 12</td><th role="rowheader" scope="row"><a href="#p-mod">RaisingPick</a></th><td role="cell">1인</td><td role="cell">저장 모듈을 쓴 육성 게임 시제품</td><td class="num" role="cell">6</td></tr>
 <tr role="row"><td role="cell">2025.09 – 11</td><th role="rowheader" scope="row"><a href="#p-s">Project-S</a></th><td role="cell">팀</td><td role="cell">대화, 인벤토리, 상점, 재화, 퍼즐 장치</td><td class="num" role="cell">216/3,114</td></tr>
-<tr role="row"><td role="cell">2025.11</td><th role="rowheader" scope="row">Under-the-Snow</th><td role="cell">1인</td><td role="cell">저장·인벤토리 모듈 결합 시험</td><td class="num" role="cell">1</td></tr>
+<tr role="row"><td role="cell">2025.11</td><th role="rowheader" scope="row">Under-the-Snow</th><td role="cell">1인</td><td role="cell">저장⁠·인벤토리 모듈 결합 시험</td><td class="num" role="cell">1</td></tr>
 <tr role="row"><td role="cell">2024.12 – 2025.06</td><th role="rowheader" scope="row"><a href="#p-xv">DUAT</a></th><td role="cell">팀, 졸업작품</td><td role="cell">플레이어 상태, 투척 무기, 파괴 물리</td><td class="num" role="cell">136/391</td></tr>
 <tr role="row"><td role="cell">2024.10 – 12</td><th role="rowheader" scope="row"><a href="#p-cora">CoraLray</a></th><td role="cell">팀</td><td role="cell">메뉴와 설정 화면, 보스의 보석 공격</td><td class="num" role="cell">39/235</td></tr>
 <tr role="row"><td role="cell">2024.10 – 11</td><th role="rowheader" scope="row"><a href="#p-early">팩맨</a></th><td role="cell">1인, 수업 과제</td><td role="cell">유령 AI의 상태 전환과 A* 길찾기</td><td role="cell">기록 없음</td></tr>
@@ -1060,16 +1344,19 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <section class="solving" id="solving">
 <div class="wrap">
 <h2>분야가 바뀌어도 문제를 푸는 방식은 같았습니다</h2>
-<p class="lead">겉으로 드러난 증상에 임시방편을 덧대기보다, 패킷·전압·스레드·폰트 아틀라스처럼 실제 병목이 일어나는 아래 계층까지 내려가 원인을 찾고 구조로 막았습니다.</p>
-<div class="case-list">
+<p class="lead">겉으로 드러난 증상에 임시방편을 덧대기보다, 학습 코드⁠·패킷⁠·전압⁠·스레드처럼 실제 병목이 일어나는 아래 계층까지 내려가 원인을 찾고 구조로 막았습니다.</p>
+<div class="case-list"><article class="s-case"><div><span class="domain"><span class="ai-tag">LLM⁠·AI</span> 음성 언어 모델 · 학습 코드</span><h3>목소리를 학습시키자 기계음이 나고, 손실이 아무거나 찍을 때보다 나쁘다</h3></div><dl><div><dt>원인</dt><dd>모델이 다음 소리를 예측하는 자리와 정답의 자리가 한 칸(80ms) 어긋나 있었습니다. 손실 10.71은 토큰 3,072개 중 아무거나 찍을 때의 8.03보다 나쁩니다. 모델이 아니라 정답이 틀렸다는 신호였습니다.</dd></div><div><dt>해결</dt><dd>예측을 꺼내는 위치를 <strong>한 칸 바로잡고 말이 끝났다는 표시까지</strong> 맞히게 했습니다. 학습하기 전인데도 손실이 <strong>10.71에서 2.17</strong>로 내려갔고, 다시 학습한 뒤에는 처음 듣는 음성 100개에서 <strong>1.34</strong>가 됐습니다.</dd></div></dl></article>
+<article class="s-case"><div><span class="domain"><span class="ai-tag">LLM⁠·AI</span> LLM 서버 · 실시간 대화</span><h3>답이 한 글자도 나오지 않고 끊기고, 두 번째 질문부터는 대답이 없다</h3></div><dl><div><dt>원인</dt><dd>답을 조금씩 보내는 함수가 실제로 돌기 전에 모델 서버와의 연결이 먼저 닫혔습니다. 또 스피커에서 나온 AI의 목소리가 마이크로 다시 들어가, 사용자가 끼어든 것으로 처리됐습니다.</dd></div><div><dt>해결</dt><dd>연결을 <strong>답을 보내는 함수 안에서 열고 다 보낸 뒤에</strong> 닫습니다. AI가 말하는 동안 들어온 소리는 끼어들기로 보지 않고, 재생이 끝나기를 기다리는 시간은 <strong>3초로 제한</strong>했습니다.</dd></div></dl></article>
+<article class="s-case"><div><span class="domain"><span class="ai-tag">LLM⁠·AI</span> LLM 출력 검사</span><h3>JSON만 답하라고 했는데 LLM이 형식을 어긴다</h3></div><dl><div><dt>원인</dt><dd>만화 번역에 쓴 로컬 모델은 코드 블록 표시를 붙이지 말라고 적어도 중국어 쪽에서 10번 모두 붙였습니다. 그대로 읽으면 한 쪽 번역이 통째로 버려집니다.</dd></div><div><dt>해결</dt><dd>표시를 걷어 내고 <strong>문장 수가 원문과 맞는지</strong>까지 확인해 10번 중 <strong>9번</strong>을 살렸습니다. 그래도 맞지 않으면 다른 번역기로 넘어가 빈 말풍선이 남지 않게 했습니다.</dd></div></dl></article>
+
 <article class="s-case">
 <div>
 <span class="domain">LTE 네트워크 · 미디어 세션</span>
 <h3>회선이 순간 끊기면 재접속이 막히고, 무선 정지 명령이 사라지면 카메라가 계속 돈다</h3>
 </div>
 <dl>
-<div><dt>원인</dt><dd>일반 LTE는 인바운드 접속을 막고, 순간 단절 시 서버에 이전 RTP 세션이 좀비처럼 남아 새 연결을 거부했습니다. 또한 회전(PTZ)은 정지 패킷이 유실되면 멈추지 않는 구조였습니다.</dd></div>
-<div><dt>해결</dt><dd>카메라가 먼저 붙는 <strong>GB28181 역접속</strong>으로 망 제약을 풀고, <strong>15초 무수신 세션 자동 정리</strong>와 서버 측 <strong>1.5초 회전 제한 타이머</strong>를 걸어 무선 환경에서도 스스로 복구·정지하게 만들었습니다.</dd></div>
+<div><dt>원인</dt><dd>일반 LTE는 인바운드 접속을 막고, 순간 단절 시 서버에 이전 RTP 세션이 좀비처럼 남아 새 연결을 거부했습니다. 또한 회전(PTZ)⁠은 정지 패킷이 유실되면 멈추지 않는 구조였습니다.</dd></div>
+<div><dt>해결</dt><dd>카메라가 먼저 붙는 <strong>GB28181 역접속</strong>으로 망 제약을 풀고, <strong>15초 무수신 세션 자동 정리</strong>와 서버 측 <strong>1.5초 회전 제한 타이머</strong>를 걸어 무선 환경에서도 스스로 복구⁠·정지하게 만들었습니다.</dd></div>
 </dl>
 </article>
 <article class="s-case">
@@ -1079,7 +1366,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </div>
 <dl>
 <div><dt>원인</dt><dd>모바일 터치 중복 인입에 더해, 릴레이 코일 여자 순간 100mA 돌입전류가 3.3V 전압을 떨어뜨려 MCU가 브라운아웃 리셋되며 재부팅 복원으로 두 번째 클릭음을 냈습니다. 과열과 소음은 20dBm 최대 송신 출력과 서보 PWM 타이머 지터 때문이었습니다.</dd></div>
-<div><dt>해결</dt><dd><strong>UI·허브·노드 3중 350ms 디바운스와 470µF 전원 커패시터</strong>로 채터링을 0%로 없애고, RF 출력을 <strong>11dBm으로 감쇄 + 동작 직후 서보 PWM 분리 및 GPIO 0V 강제 접지</strong>로 30.2°C·0dB 무소음을 달성했습니다.</dd></div>
+<div><dt>해결</dt><dd><strong>UI⁠·허브⁠·노드 3중 350ms 디바운스와 470µF 전원 커패시터</strong>로 채터링을 0%⁠로 없애고, RF 출력을 <strong>11dBm으로 감쇄 + 동작 직후 서보 PWM 분리 및 GPIO 0V 강제 접지</strong>로 30.2°C⁠·0dB 무소음을 달성했습니다.</dd></div>
 </dl>
 </article>
 <article class="s-case">
@@ -1099,7 +1386,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </div>
 <dl>
 <div><dt>원인</dt><dd>마이크 입력 볼륨(진폭) 임계값만으로 사용자 발화를 판정하면 책상 충격음이나 기계식 키보드 소음도 발화로 오인했습니다.</dd></div>
-<div><dt>해결</dt><dd>입력 파형을 실시간 FFT로 변환해 <strong>200~3500Hz 인간 음성 주파수 대역 에너지 비중(55% 이상)이 200ms 연속 유지</strong>될 때만 실제 발화로 인정하여, 소음 오작동 없이 <strong>판정 직후 말 끊기(Barge-in)</strong>를 구현했습니다.</dd></div>
+<div><dt>해결</dt><dd>입력 파형을 실시간 FFT로 변환해 <strong>200~3500Hz 인간 음성 주파수 대역 에너지 비중(55% 이상)⁠이 200ms 연속 유지</strong>될 때만 실제 발화로 인정하여, 소음 오작동 없이 <strong>판정 직후 말 끊기(Barge-in)</strong>⁠를 구현했습니다.</dd></div>
 </dl>
 </article>
 <article class="s-case">
@@ -1109,7 +1396,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </div>
 <dl>
 <div><dt>원인</dt><dd>TextMesh Pro의 동적 멀티 아틀라스 폰트가 빌드 직렬화 과정에서 손상된 텍스처 인덱스를 참조하며 <code>m_AtlasTextures</code> 예외를 일으켰습니다.</dd></div>
-<div><dt>해결</dt><dd>게임 내 전체 NPC·컷씬·말풍선 문자열을 전수 추출해 <strong>단일 고정 SDF 아틀라스로 재베이킹</strong>하고 한·영·일·중 Fallback 우선순위를 재설계해 4개 국어 빌드 오류를 해결했습니다.</dd></div>
+<div><dt>해결</dt><dd>게임 내 전체 NPC⁠·컷씬⁠·말풍선 문자열을 전수 추출해 <strong>단일 고정 SDF 아틀라스로 재베이킹</strong>하고 한⁠·영⁠·일⁠·중 Fallback 우선순위를 재설계해 4개 국어 빌드 오류를 해결했습니다.</dd></div>
 </dl>
 </article>
 </div>
@@ -1118,21 +1405,21 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <section class="global" id="global">
 <div class="wrap">
 <h2>국경과 직군을 넘는 기술 협업</h2>
-<p class="lead">코드를 짜는 일만큼이나, 다른 언어를 쓰는 해외 제조사 개발자·외부 협력사·비개발자 팀원이 오해 없이 바로 움직일 수 있는 근거와 도구를 만드는 일을 중요하게 여깁니다.</p>
+<p class="lead">코드를 짜는 일만큼이나, 다른 언어를 쓰는 해외 제조사 개발자⁠·외부 협력사⁠·비개발자 팀원이 오해 없이 바로 움직일 수 있는 근거와 도구를 만드는 일을 중요하게 여깁니다.</p>
 <div class="talk">
-<ul class="talk-list">
+<ul class="talk-list"><li>
+<span class="ai-tag">LLM⁠·AI</span><h3>멀티에이전트(Claude · Gemini) 분업 워크플로</h3>
+<p>복잡한 시스템 작업에서는 Claude와 Gemini를 동시에 운용하되, 공유 작업 보드(<code>.agents/BOARD.md</code>)⁠에 담당 영역과 수정 중인 파일을 실시간 기록해 충돌을 막고 교차 검수하는 개발 체계를 실전에 적용하고 있습니다.</p>
+</li>
 <li>
 <h3>중국 하드웨어 제조사와 위챗 직접 협의</h3>
-<p>LTE 카메라 펌웨어·API·보안 기본값 요청을 번역 도구를 활용해 한국어와 중국어 병기 문서로 정리해 전달하고, 합의·대기·해결 상태로 추적했습니다. 말로만 요청하지 않고 세 기종 실기 시험 화면·영상·부팅 패킷 캡처를 근거로 보내 수정 펌웨어를 받아 내고 다시 검수했습니다.</p>
+<p>LTE 카메라 펌웨어⁠·API⁠·보안 기본값 요청을 번역 도구를 활용해 한국어와 중국어 병기 문서로 정리해 전달하고, 합의⁠·대기⁠·해결 상태로 추적했습니다. 말로만 요청하지 않고 세 기종 실기 시험 화면⁠·영상⁠·부팅 패킷 캡처를 근거로 보내 수정 펌웨어를 받아 내고 다시 검수했습니다.</p>
 </li>
 <li>
-<h3>국내 협력사 연동 및 현장·기획자용 도구화</h3>
-<p>외부 안전관제 협력사와는 표준 규격에 맞춰 영상·제어 연동을 조율하고 협력사 출고 담당자가 버튼 한 번으로 세트를 준비할 수 있는 전용 출고 절차를 다듬었습니다. 게임 팀에서는 코딩을 모르는 기획자가 메모장 대본만으로 장면을 조립할 수 있는 비주얼 노벨 가이드를 만들었습니다.</p>
+<h3>국내 협력사 연동 및 현장⁠·기획자용 도구화</h3>
+<p>외부 안전관제 협력사와는 표준 규격에 맞춰 영상⁠·제어 연동을 조율하고 협력사 출고 담당자가 버튼 한 번으로 세트를 준비할 수 있는 전용 출고 절차를 다듬었습니다. 게임 팀에서는 코딩을 모르는 기획자가 메모장 대본만으로 장면을 조립할 수 있는 비주얼 노벨 가이드를 만들었습니다.</p>
 </li>
-<li>
-<h3>멀티에이전트(Claude · Gemini) 분업 워크플로</h3>
-<p>복잡한 시스템 작업에서는 Claude와 Gemini를 동시에 운용하되, 공유 작업 보드(<code>.agents/BOARD.md</code>)에 담당 영역과 수정 중인 파일을 실시간 기록해 충돌을 막고 교차 검수하는 개발 체계를 실전에 적용하고 있습니다.</p>
-</li>
+
 </ul>
 <div class="words-card">
 <table class="words">
@@ -1154,9 +1441,9 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <div class="wrap tl-grid">
 <div>
 <h2>2020 – 2026 성장 기록</h2>
-<p class="lead">게임 속 가상 세계의 동기화를 고민하던 경험이 실제 데스크톱과 하드웨어, 산업 현장의 연결 문제를 푸는 힘으로 이어졌습니다.</p>
+<p class="lead">게임 속 동기화를 고민하던 경험이 하드웨어와 산업 현장의 연결 문제로, 다시 로컬 LLM을 직접 학습시키고 연결하는 일로 이어졌습니다.</p>
 <ol class="timeline">
-<li class="tl-item"><span class="tl-year">2026 하반기</span><h3>로컬 LLM, 산업용 관제, 스마트홈</h3><p>9B 언어 모델을 내 PC에서 파인튜닝해 음성 비서 사나리를 만들었습니다. LTE CCTV 관제의 첫 버전, 집에서 쓰는 SmartPiot, Windows와 Android에 배포 중인 LifeQuest도 이때 작업했습니다.</p></li>
+<li class="tl-item now"><span class="tl-year">2026 하반기</span> <span class="ai-tag">LLM⁠·AI</span><h3>로컬 LLM과 음성 모델을 직접 학습시키고 연결하기</h3><p>9B 언어 모델과 음성 모델을 내 PC에서 학습시키고, 화면을 읽고 목소리로 답하는 비서 사나리를 만들었습니다. 만화 번역 도구를 만들고, LifeQuest에는 LLM이 할 일을 다루는 MCP 서버를 붙였습니다. LTE CCTV 관제의 첫 버전과 집에서 쓰는 SmartPiot도 이때 작업했습니다.</p></li>
 <li class="tl-item"><span class="tl-year">2025.12 – 2026 중반</span><h3>Steam에 출시한 협동 게임</h3><p>Jumping Cow의 메인 프로그래머로 네 명이 함께 하는 멀티플레이와 네 개 언어 지원을 맡았습니다. 갈라지는 이야기를 쓰는 웹소설 플랫폼 Bivela의 편집기와 서버를 개발했고, 모아 둔 모듈 8개를 합친 Project-JYS도 만들었습니다.</p></li>
 <li class="tl-item"><span class="tl-year">2024 – 2025</span><h3>팀 게임과 재사용 모듈</h3><p>언리얼로 졸업작품 DUAT와 CoraLray를, 유니티로 Project-S를 팀과 만들었습니다. 대화, 인벤토리, 저장을 매번 다시 짜는 일이 반복돼 독립 모듈로 떼어 내기 시작했습니다.</p></li>
 <li class="tl-item"><span class="tl-year">2022</span><h3>VR과 네트워크 입문</h3><p>글로벌 게임잼에서 만든 Switch OFF와 한옥이 무대인 송소고택으로 VR 공포 게임 두 편을 만들었고, 청강문화산업대학교에서 만든 VR 게임 The Bunker를 AR/VR Festa에 출품했습니다. UDP로 두 사람을 잇는 CatRun으로 실시간 동기화를 처음 다뤘습니다.</p></li>
@@ -1166,11 +1453,11 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </div>
 <div id="stack">
 <h2>기술 스택</h2>
-<p class="lead">문제를 해결하기 위해 실제로 작성하고 배포·운용해 본 기술들입니다.</p>
+<p class="lead">문제를 해결하기 위해 실제로 작성하고 배포⁠·운용해 본 기술들입니다.</p>
 <dl class="stack-dl">
-<div>
+<div class="ai-row">
 <dt>LLM · 음성 AI</dt>
-<dd>PyTorch, LoRA · QLoRA 파인튜닝, Qwen3-VL, Qwen3-TTS, CUDA Graph, llama.cpp(GGUF), VLM·OCR 데이터셋 파이프라인, GPT-SoVITS, MCP 서버</dd>
+<dd>PyTorch, LoRA · QLoRA 파인튜닝, Qwen3-VL, Qwen3-TTS, CUDA Graph, llama.cpp(GGUF), VLM⁠·OCR 데이터셋 파이프라인, GPT-SoVITS, Gemini API, Ollama, MCP 서버</dd>
 </div>
 <div>
 <dt>임베디드 · IoT</dt>
@@ -1178,7 +1465,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </div>
 <div>
 <dt>영상 · 현장 통신</dt>
-<dd>GB28181(SIP/RTP), ONVIF, RTSP, MediaMTX WebRTC(WHEP), 내장 DHCP 출고 프로비저닝, 펌웨어 정적·실기 검수</dd>
+<dd>GB28181(SIP/RTP), ONVIF, RTSP, MediaMTX WebRTC(WHEP), 내장 DHCP 출고 프로비저닝, 펌웨어 정적⁠·실기 검수</dd>
 </div>
 <div>
 <dt>서버 · 인프라</dt>
@@ -1190,11 +1477,11 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 </div>
 <div>
 <dt>게임 엔진 · 그래픽스</dt>
-<dd>Unity 6(C#, URP, Netcode for GameObjects, Steamworks.NET, XR/VR, asmdef 모듈화), Unreal Engine 5(C++, Chaos), Godot 4(GDScript 2.0, 자체 한글 오토마타·프로시저럴 오디오), HLSL / ShaderLab</dd>
+<dd>Unity 6(C#, URP, Netcode for GameObjects, Steamworks.NET, XR/VR, asmdef 모듈화), Unreal Engine 5(C++, Chaos), Godot 4(GDScript 2.0, 자체 한글 오토마타⁠·프로시저럴 오디오), HLSL / ShaderLab</dd>
 </div>
 <div>
 <dt>협업 · 일하는 방식</dt>
-<dd>위챗·메일 기반 해외 제조사 한중 기술 협의, 비개발자용 도구·문서 설계, Git/PR 관리, Claude·Gemini 공유 보드 멀티에이전트 협업</dd>
+<dd>위챗⁠·메일 기반 해외 제조사 한중 기술 협의, 비개발자용 도구⁠·문서 설계, Git/PR 관리, Claude⁠·Gemini 공유 보드 멀티에이전트 협업</dd>
 </div>
 </dl>
 </div>
@@ -1223,15 +1510,37 @@ btns.forEach(btn=>btn.addEventListener('click',()=>{
  statusEl.textContent=`${names[f]} ${shown}개 프로젝트 표시 중`;
 }));
 
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,cow=document.getElementById('cow'),pause=document.getElementById('pause'),chans=document.querySelectorAll('.channels button');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,cow=document.getElementById('cow'),pause=document.getElementById('pause'),again=document.getElementById('again'),chans=document.querySelectorAll('.channels button');
 let wants=!still;
-const sync=()=>{const on=!document.getElementById('feed-cow').hidden;pause.hidden=!on;pause.textContent=wants?'영상 멈추기':'영상 재생';if(on&&wants)cow.play().catch(()=>{wants=false;pause.textContent='영상 재생'});else cow.pause()};
+const sync=()=>{const on=!document.getElementById('feed-cow').hidden;pause.hidden=!on;again.hidden=!document.querySelector('#feed-llm:not([hidden]),#feed-comic:not([hidden])')||still;pause.textContent=wants?'영상 멈추기':'영상 재생';if(on&&wants)cow.play().catch(()=>{wants=false;pause.textContent='영상 재생'});else cow.pause()};
 pause.addEventListener('click',()=>{wants=!wants;sync()});
+// LLM 화면: 기록된 1.45초 동안 화면을 훑은 뒤 대답을 보여 준다. 만화 화면은 원본에서 번역으로 넘어간다
+const llm=document.getElementById('feed-llm'),clock=llm.querySelector('.watch b');let n=0,raf=0;
+const cut=el=>[...el.childNodes].forEach(c=>{if(c.nodeType!==3)return cut(c);const f=document.createDocumentFragment();c.textContent.split(/(?<=\s)/).forEach(w=>{const s=document.createElement('span');s.className='w';s.style.setProperty('--n',n++);s.textContent=w;f.append(s)});c.replaceWith(f)});
+cut(llm.querySelector('.a'));
+const play=async()=>{
+ if(still)return;
+ const f=document.querySelector('.feed:not([hidden])');if(f.id!=='feed-llm'&&f.id!=='feed-comic')return;
+ // 휴대폰에서 숨긴 그림은 불러오지 않으므로 보이는 그림만 기다린다. 기다리는 사이 다른 화면으로 바꿨으면 그만둔다
+ f.classList.remove('run');cancelAnimationFrame(raf);await Promise.all([...f.querySelectorAll('img')].filter(i=>i.offsetWidth).map(i=>i.decode().catch(()=>{})));
+ if(f.hidden)return;void f.offsetWidth;f.classList.add('run');if(f!==llm)return;
+ const t0=performance.now()+500,step=t=>{const v=Math.min(1.45,Math.max(0,(t-t0)/1000));clock.textContent=v.toFixed(2)+'초';if(v<1.45)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
+};
+again.addEventListener('click',play);
+if(!still)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();play()}},{threshold:.5}).observe(document.querySelector('.screen'));
 chans.forEach(b=>b.addEventListener('click',()=>{
  chans.forEach(x=>{x.setAttribute('aria-pressed',x===b);document.getElementById('feed-'+x.dataset.feed).hidden=x!==b});
- sync();
+ sync();play();
 }));
 sync();
+// 음성 100개: 손가락이나 마우스를 대면 하나씩 값을 보여 준다
+const plot=document.getElementById('plot'),V=JSON.parse(plot.dataset.v),pk=plot.querySelectorAll('.cur'),note=document.getElementById('say'),base=note.textContent;
+const over=e=>{const r=plot.getBoundingClientRect(),i=Math.max(0,Math.min(99,Math.floor((e.clientX-r.left)/r.width*100))),[b,a,yb,ya]=V[i],t=pk[1].children,at=v=>v/100*plot.clientHeight+8+'px';
+ pk.forEach(p=>{p.hidden=false;p.style.left=i+.5+'%'});t[0].textContent=b.toFixed(2);t[1].textContent=a.toFixed(2);t[0].style.top=at(yb);t[1].style.top=at(ya);note.textContent=`${i+1}번째 음성: 학습 전 ${b.toFixed(2)}, 학습 후 ${a.toFixed(2)}`};
+plot.addEventListener('pointermove',over);plot.addEventListener('pointerdown',over);plot.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){pk.forEach(p=>p.hidden=true);note.textContent=base}});
+// 만화 번역 카드: 경계 옮기기와 언어 바꾸기
+const wp=document.getElementById('wipe'),rg=wp.querySelector('input');rg.addEventListener('input',()=>wp.style.setProperty('--p',rg.value+'%'));
+document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.l;wp.querySelector('.dst').src=`img/ai-comic-${l}-2.webp`;wp.querySelector('.src').src=`img/ai-comic-${l}-1.webp`;document.querySelectorAll('#langs button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 const osd=document.querySelector('.osd'),tick=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');osd.textContent=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`};
 tick();setInterval(tick,1000);
 const zoom=document.getElementById('zoom');
