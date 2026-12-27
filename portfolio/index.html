@@ -841,7 +841,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <article class="p-card" data-cat="game" id="p-songso">
 <div>
 <div class="vis-stack">
-<figure class="clip"><video aria-label="송소고택 실행 영상. 한밤의 한옥 마당에서 구슬에 다가가 손을 대자 향로 옆 숫자가 3에서 4로 바뀌고, 등불이 걸린 나무 쪽으로 걸어가는 장면" controls="" height="720" loop="" muted="" playsinline="" poster="img/songso-hand.jpg" preload="none" src="img/songso-play.mp4" width="1280"></video><figcaption>구슬을 찾으면 향로 옆 숫자가 올라갑니다</figcaption></figure>
+<figure class="clip"><video aria-label="송소고택 실행 영상. 한밤의 한옥 마당에서 구슬 앞까지 다가가 모으자 향로 옆 숫자가 3에서 4로 바뀌고, 등불이 걸린 나무 쪽으로 걸어가는 장면" controls="" height="720" loop="" muted="" playsinline="" poster="img/songso-hand.jpg" preload="none" src="img/songso-play.mp4" width="1280"></video><figcaption>구슬을 찾으면 향로 옆 숫자가 올라갑니다</figcaption></figure>
 <div class="vis-row">
 <figure><img alt="흙벽 집 앞에서 김 무당에게로 시작하는 붓글씨 편지를 펼쳐 든 장면" height="720" loading="lazy" src="img/songso-letter.jpg" width="1280"/><figcaption>사라진 가족을 찾아 달라는 편지로 시작</figcaption></figure>
 <figure><img alt="등불이 걸린 나무와 초가집이 보이는 한밤의 마당" height="720" loading="lazy" src="img/songso-lantern.jpg" width="1280"/><figcaption>등불을 따라 돌아다니는 한밤의 한옥</figcaption></figure>
@@ -853,11 +853,11 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <span class="b-vis">팀 비공개</span>
 </div>
 <h3>송소고택 <span class="sub">무당이 되어 한밤의 한옥을 살피는 VR 공포 게임</span></h3>
-<p class="p-desc">가족이 사라졌다는 편지를 받고, 장산범 소문이 도는 고택을 돌아다니며 단서를 모으는 게임입니다. 기획과 그림은 다른 팀원이 맡았고 저는 프로그래머로 참여했습니다.</p>
+<p class="p-desc">가족이 사라졌다는 편지를 받고, 장산범 소문이 도는 고택을 돌아다니며 구슬을 모으는 게임입니다. 기획과 그림은 다른 팀원이 맡았고 저는 프로그래머로 참여했습니다.</p>
 <details><summary>구현 내용 보기</summary><ul class="p-points">
-<li><strong>손으로 집고 모으기:</strong> 오큘러스 퀘스트의 손으로 물건을 집고, 구슬을 찾으면 모은 개수가 화면에 올라갑니다.</li>
-<li><strong>시작 화면과 안내:</strong> 손으로 누르는 버튼과 처음 하는 사람을 위한 안내를 넣었습니다.</li>
-<li><strong>저장과 불러오기:</strong> 진행 상황을 파일에 저장해 이어서 할 수 있습니다.</li>
+<li><strong>버튼을 누르고 버티며 모으기:</strong> 구슬 가까이에서 버튼을 누르고 있으면 소리가 나면서 게이지가 찹니다. 끝까지 채워야 하나로 세고, 중간에 손을 떼면 처음부터 다시 채워야 합니다.</li>
+<li><strong>빛으로 알려 주는 안내:</strong> 물건을 집으면 켜지는 불이 바뀌어 다음에 할 일을 알려 줍니다. 제자리에 가져가면 불이 서서히 꺼지며 본 게임이 시작됩니다.</li>
+<li><strong>손으로 누르는 시작 화면:</strong> 허공에 뜬 버튼에 손을 대면 눌립니다. 배경 음악과 효과음 크기는 저장해 두어 다음에 켜도 그대로입니다.</li>
 </ul></details>
 </div>
 <div class="tags">
@@ -882,7 +882,7 @@ code{font-family:inherit;font-weight:700;letter-spacing:0}
 <li><strong>자르고 받아쓰기:</strong> 조용한 곳을 찾아 문장으로 나누고, 10초가 넘는 조각은 한 번 더 나눕니다. 글은 Whisper가 받아씁니다. 조용한 곳을 찾는 코드는 공개된 Slicer2 방식을 따랐습니다.</li>
 <li><strong>이상한 문장만 모아 보기:</strong> 하지 않은 말을 Whisper가 지어낸 문장, 중간에 끊긴 문장, 너무 짧거나 긴 문장을 이유와 함께 보여 줍니다. 듣고 고쳐 저장하면 다음 문장으로 넘어갑니다.</li>
 <li><strong>되돌릴 수 있는 정리:</strong> 못 쓰는 음성은 지우지 않고 휴지통 폴더로 옮깁니다. 앞뒤의 빈 소리는 버튼 하나로 잘라 냅니다.</li>
-<li><strong>감정별 데이터와 통계:</strong> 감정마다 나눈 음성을 따로 검수하고, 길이 통계를 본 뒤 학습용과 검증용으로 나눕니다.</li>
+<li><strong>감정별 데이터와 통계:</strong> 감정마다 나눈 음성을 따로 검수합니다. 문장 수와 평균 길이를 확인한 뒤 학습용과 검증용으로 나눠 내보냅니다.</li>
 </ul></details>
 </div>
 </div>
