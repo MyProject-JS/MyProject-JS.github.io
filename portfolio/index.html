@@ -1950,7 +1950,7 @@ zoom.addEventListener('click',e=>{if(e.target===zoom||e.target.tagName==='BUTTON
 // 재생 전에는 조작 막대가 표지를 가리지 않게 숨기고, 그림 전체를 재생 단추로 쓴다. 한 번 재생하면 브라우저 조작 막대로 돌아간다
 document.querySelectorAll('.clip video').forEach(v=>{
  const f=v.parentElement,b=document.createElement('button');b.type='button';b.className='play';b.setAttribute('aria-label','영상 재생: '+f.querySelector('figcaption').textContent);
- v.controls=false;v.after(b);b.addEventListener('click',()=>{f.classList.add('on');v.controls=true;v.play();v.focus({preventScroll:true})});
+ v.controls=false;v.after(b);b.addEventListener('click',()=>{f.classList.add('on');v.controls=true;v.play().catch(()=>{});v.focus({preventScroll:true})});
 });
 const grid=document.querySelector('.card-grid'),all=document.querySelector('[data-filter=all]');
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{grid.hidden=!grid.querySelector('.p-card:not([hidden])')}));
