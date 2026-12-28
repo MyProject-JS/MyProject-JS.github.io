@@ -778,12 +778,14 @@ p,li,dd,caption span{text-wrap:pretty}
 .tell .tb{grid-column:1/-1;display:flex;gap:12px 24px;align-items:center;justify-content:space-between;min-height:56px}
 .tell .tb p{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-weight:600}
 .tell .tb .num{font:400 clamp(1.8rem,2.8vw,2.4rem)/1.1 "Gasoek One",Pretendard,sans-serif}.tell .tb .num:empty{display:none}
-.tell .tb button{flex:none;height:48px;border-radius:4px;background:none;color:var(--ink)}
+.tell .tb button{flex:none;min-height:48px;height:auto;border-radius:4px;background:none;color:var(--ink)}
+.tell .tb button[hidden]{display:none}
+.tell .tb button:last-child{background:var(--ink);color:var(--sign)}.tell .tb button:last-child:hover{background:#2b363c}
 .tell .tb button:hover{background:var(--ink);color:var(--sign)}
 @media(max-width:860px){.tell{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:621px){.room{position:relative}#vox{position:absolute;top:14px;right:14px;margin:0;border-color:#6b7a82;background:#0d1113e8;color:#e3eaec}}
 @media(max-width:620px){.subt{min-height:100px}#vox{min-width:44px;min-height:44px;justify-content:center;margin:-7px -5px -7px auto;padding:0;border-color:transparent}#vox span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#vox svg{width:24px;height:24px}
-.tell{margin-inline:-8px;padding:28px 20px 22px}.tell .row{display:grid;gap:10px}.tell .row input{border-right:2px solid var(--ink);border-radius:4px}.tell .row button{border-radius:4px}.tell .tb{min-height:92px}.tell .wave path{stroke-width:4px}}
+.tell{margin-inline:-8px;padding:28px 20px 22px}.tell .row{display:grid;gap:10px}.tell .row input{border-right:2px solid var(--ink);border-radius:4px}.tell .row button{border-radius:4px}.tell .tb{min-height:92px}.tell .tb:has(button:last-child:not([hidden])){flex-wrap:wrap}.tell .tb button:last-child{flex:1 0 100%}.tell .wave path{stroke-width:4px}}
 @media(prefers-reduced-motion:reduce){.making .wave svg+svg{-webkit-mask:none;mask:none;opacity:.6}}
 
 /* ===== 그림 생성: 같은 탁자에 그림만 바꿔 올려 비교한다 ===== */
@@ -1004,14 +1006,14 @@ p,li,dd,caption span{text-wrap:pretty}
 </div>
 </div>
 <form class="tell" hidden="" id="tell">
-<div class="tx"><h3>문장을 적으면<br/>바로 목소리를 만듭니다</h3><p>녹음해 둔 소리가 아닙니다. 적은 문장을 허깅페이스의 Qwen3-TTS 공개 서버로 보내 그때마다 새로 만듭니다. 제 방의 사나리도 처음 하는 말은 PC나 허깅페이스에서 이렇게 만듭니다.</p></div>
+<div class="tx"><h3>문장을 적으면<br/>바로 목소리를 만듭니다</h3><p>녹음해 둔 소리가 아닙니다. 적은 문장을 허깅페이스의 Qwen3-TTS 공개 서버로 보내 그때마다 새로 만들고, 서버를 쓸 수 없으면 Supertonic 2 모델로 이 브라우저 안에서 만듭니다. 제 방의 사나리도 처음 하는 말은 PC나 허깅페이스에서 이렇게 만듭니다.</p></div>
 <div class="ti">
 <label for="tell-in">사나리가 읽을 문장 (80자까지)</label>
 <div class="row"><input autocomplete="off" enterkeyhint="go" id="tell-in" maxlength="80" placeholder="내일 아침 일곱 시에 깨워 드릴게요!" type="text"/><button>목소리 만들기</button></div>
 <fieldset><legend>말투</legend><label><input name="tone" type="radio" value="기본"/><span>기본</span></label><label><input checked="" name="tone" type="radio" value="기쁨"/><span>기쁨</span></label><label><input name="tone" type="radio" value="차분"/><span>차분</span></label></fieldset>
 </div>
 <div aria-hidden="true" class="wave"><svg preserveaspectratio="none"><path></path></svg><svg preserveaspectratio="none"><path></path></svg></div>
-<div class="tb"><p><b aria-hidden="true" class="num"></b><span role="status">누르면 5~15초 뒤에 들립니다. 비워 두면 예문을 읽습니다.</span></p><button hidden="" type="button">다시 듣기</button></div>
+<div class="tb"><p><b aria-hidden="true" class="num"></b><span role="status">누르면 5~15초 뒤에 들립니다. 비워 두면 예문을 읽습니다.</span></p><button hidden="" type="button">다시 듣기</button><button hidden="" type="button">내 브라우저에서 만들기</button></div>
 </form><div class="real">
 <figure class="clip"><video aria-label="7인치 화면에 방 불 켜 줘라는 말이 적히자 어두운 방이 밝아지고, 방 불 꺼 줘라고 하자 다시 어두워지는 영상" data-cue="" height="720" muted="" playsinline="" poster="img/smartpiot-split.webp" preload="none" src="img/smartpiot-demo.mp4" width="1280"></video><p aria-hidden="true" class="cue"></p><figcaption>2026년 11월 제 방에서 찍은 영상 (소리 없음)</figcaption></figure>
 <div>
@@ -2080,40 +2082,54 @@ say=act=>{if(loud&&VOX[act])play(VDIR+act+'.mp3',VOX[act])};
 vox.addEventListener('click',()=>{loud=!loud;home.classList.toggle('mute',!loud);vox.querySelector('span').textContent=loud?'소리 끄기':'소리 켜기';if(!loud)au.pause()});
 if(tell){
  tell.hidden=false;
- const box=tell.querySelector('input'),[btn,again]=tell.querySelectorAll('button'),num=tell.querySelector('.num'),msg=tell.querySelector('[role=status]'),nap=ms=>new Promise(r=>setTimeout(r,ms)),N=()=>wave.clientWidth<600?46:96;
+ const box=tell.querySelector('input'),[btn,again,own]=tell.querySelectorAll('button'),num=tell.querySelector('.num'),msg=tell.querySelector('[role=status]'),nap=ms=>new Promise(r=>setTimeout(r,ms)),N=()=>wave.clientWidth<600?46:96;
  const TONE={'기본':'친절하고 또렷한 목소리로 말해 주세요.','기쁨':'밝고 기쁜 목소리로, 활기차게 말해 주세요.','차분':'차분하고 부드러운 목소리로, 천천히 말해 주세요.'};
  // 앞에 적은 서버부터 부르고, 잠들었거나 실패하면 다음 서버가 대신 만든다. speak는 직접 만든 서버, 나머지는 Qwen 공개 서버의 부르는 법
  const srv=SPACE.map(([api,id])=>{const local=id.startsWith('http'),root=local?id:'https://'+id.toLowerCase().replace(/[/_.]/g,'-')+'.hf.space';return {root,url:`${root}/gradio_api/call/${api}`,info:local?root+'/runtime':`https://huggingface.co/api/spaces/${id}/runtime`,args:(t,k)=>api==='speak'?[t,k]:[t,'Korean','Sohee',TONE[k],'1.7B']}});
  const stage=s=>fetch(s.info).then(r=>r.ok?r.json():{}).then(r=>r.stage||'RUNNING').catch(()=>'RUNNING');  // 상태를 모르면 일단 불러 본다
  const poke=s=>fetch(s.root,{mode:'no-cors'}).catch(()=>{});  // 잠든 서버는 주소를 한 번 열면 깨어난다
- const bad=(t,x)=>Object.assign(new Error(t),{shown:true},x),FAIL='목소리를 만들지 못했습니다. 서버가 바쁘거나 하루 무료 시간을 다 쓴 것입니다. 잠시 뒤에 다시 눌러 주세요.';
+ const bad=(t,x)=>Object.assign(new Error(t),{shown:true},x),FAIL='무료 음성 서버가 바쁘거나 오늘 쓸 수 있는 시간이 끝났습니다.';
  const call=(s,text,tone,ms)=>new Promise(async(ok,no)=>{try{
   const r=await fetch(s.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:s.args(text,tone)})});
-  if(!r.ok)return no(bad(r.status===503?'기다리는 사람이 많습니다. 잠시 뒤에 다시 눌러 주세요.':FAIL));
-  const es=new EventSource(s.url+'/'+(await r.json()).event_id),end=(f,v)=>{clearTimeout(late);es.close();f(v)},late=setTimeout(()=>end(no,bad('1분 안에 만들지 못했습니다. 다시 눌러 주세요.')),ms);
-  es.addEventListener('complete',e=>{const [a,why]=JSON.parse(e.data);if(a)end(ok,a.url);else end(no,why==='limit'?bad('하루에 쓸 수 있는 무료 시간을 다 썼습니다. 하루가 지나면 다시 들을 수 있습니다.',{limit:true}):bad(FAIL))});
+  if(!r.ok)return no(bad(r.status===503?'음성 서버에 기다리는 사람이 많습니다.':FAIL));
+  const es=new EventSource(s.url+'/'+(await r.json()).event_id),end=(f,v)=>{clearTimeout(late);es.close();f(v)},late=setTimeout(()=>end(no,bad('음성 서버가 1분 안에 만들지 못했습니다.')),ms);
+  es.addEventListener('complete',e=>{const [a,why]=JSON.parse(e.data);if(a)end(ok,a.url);else end(no,why==='limit'?bad('오늘 쓸 수 있는 무료 서버 시간이 끝났습니다.',{limit:true}):bad(FAIL))});
   es.addEventListener('error',()=>end(no,bad(FAIL)));
  }catch(e){no(e)}});
  const make=async(text,tone,tellme)=>{
   const st=await Promise.all(srv.map(stage)),nod=srv.filter((s,i)=>/^(SLEEP|BUILD|APP_START)/.test(st[i]));let up=srv.filter((s,i)=>/^RUNNING/.test(st[i])),last;nod.forEach(poke);
-  for(let i=0;!up.length;i++){if(!nod.length||i>60)throw bad('지금은 음성 서버가 쉬고 있습니다. 위의 방에서 하는 대답은 그대로 들을 수 있습니다.');tellme('서버를 깨우는 중입니다. 1분쯤 걸립니다.');await nap(3000);if(i%5===4)nod.forEach(poke);const now=await Promise.all(nod.map(stage));up=nod.filter((s,k)=>/^RUNNING/.test(now[k]))}
+  for(let i=0;!up.length;i++){if(!nod.length||i>60)throw bad('지금은 음성 서버가 쉬고 있습니다.');tellme('서버를 깨우는 중입니다. 1분쯤 걸립니다.');await nap(3000);if(i%5===4)nod.forEach(poke);const now=await Promise.all(nod.map(stage));up=nod.filter((s,k)=>/^RUNNING/.test(now[k]))}
   tellme('목소리를 만드는 중입니다.');
   for(const s of up)try{const r=await fetch(await call(s,text,tone,s===up[up.length-1]?60000:30000));if(!r.ok)throw bad(FAIL);return [await r.arrayBuffer(),s]}catch(e){last=e;if(e.limit)break}
   throw last;
  };
+ // 서버를 쓸 수 없을 때는 음성 모델을 내려받아 방문자의 브라우저 안에서 만든다. 한 번 받으면 브라우저가 보관하고, 횟수 제한이 없다
+ const WORK=`import {pipeline} from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
+const M='onnx-community/Supertonic-TTS-2-ONNX',R='68d4d9420d0e0e51d14656e1ec5c9b091490b49e',V={'기본':['F3',1.05],'기쁨':['F2',1.1],'차분':['F5',.95]};let tts,dev,at=0;
+const load=async d=>{dev=d;tts=await pipeline('text-to-speech',M,{revision:R,device:d,dtype:'fp32',progress_callback:p=>{if(p.status==='progress_total'&&performance.now()-at>200){at=performance.now();postMessage({got:p.loaded})}}})};
+const run=async(t,k)=>{const a=await tts('<ko>'+t+'</ko>',{speaker_embeddings:'https://huggingface.co/'+M+'/resolve/'+R+'/voices/'+V[k][0]+'.bin',num_inference_steps:8,speed:V[k][1]});let top=0;for(const x of a.audio)if(!(Math.abs(x)<=top))top=Math.abs(x);if(!(top>.01&&top<9))throw new Error('소리 없음');return a.toBlob().arrayBuffer()};
+onmessage=async e=>{const [t,k]=e.data;try{if(!tts)await load(await navigator.gpu?.requestAdapter().catch(()=>null)?'webgpu':'wasm');postMessage({made:1});let b;try{b=await run(t,k)}catch(x){if(dev==='wasm')throw x;await load('wasm');b=await run(t,k)}postMessage({b},[b])}catch(x){postMessage({x:String(x)})}}`;
+ let hand=null,here=false;
+ const local=(text,tone,tellme)=>new Promise((ok,no)=>{
+  hand??=new Worker(URL.createObjectURL(new Blob([WORK],{type:'text/javascript'})),{type:'module'});
+  const lose=()=>{hand?.terminate();hand=null;here=false;no(bad('이 브라우저에서는 만들지 못했습니다. 인터넷 연결을 확인하거나 PC의 크롬에서 다시 눌러 주세요.'))};
+  hand.onerror=lose;hand.onmessage=({data:d})=>{if(d.got)tellme(`음성 모델을 받는 중입니다. ${Math.round(d.got/1e6)}/263MB`);else if(d.made)tellme('브라우저 안에서 만드는 중입니다.');else if(d.b){here=true;ok(d.b)}else lose()};
+  if(!here)tellme('음성 모델을 준비하는 중입니다.');hand.postMessage([text,tone]);
+ });
  const paint=v=>{const d=v.map((a,i)=>`M${i+.5} ${(50-48*a).toFixed(1)}V${(50+48*a).toFixed(1)}`).join('');wave.querySelectorAll('svg').forEach(s=>{s.setAttribute('viewBox',`0 0 ${v.length} 100`);s.firstElementChild.setAttribute('d',d)})},flat=()=>{gone(0);paint(Array(N()).fill(.01))};
  // 받은 소리를 풀어 길이, 막대가 따라 움직일 크기, 화면에 그릴 파형을 잰다
  const look=async buf=>{const d=await new OfflineAudioContext(1,1,24000).decodeAudioData(buf.slice(0)),x=d.getChannelData(0),cut=n=>{const v=Array.from({length:n},(_,k)=>{const a=k*x.length/n|0,b=Math.max(a+1,(k+1)*x.length/n|0);let s=0;for(let j=a;j<b;j++)s+=x[j]*x[j];return Math.sqrt(s/(b-a))}),top=[...v].sort((a,b)=>a-b)[n*.95|0]||1;return v.map(a=>Math.max(.01,Math.min(1,a/top)**.75))};return [d.duration,cut(Math.ceil(d.duration*25)).map(a=>Math.round(a*9)).join(''),cut(N())]};
  let made=null;const hear=()=>play(made.src,made.env,true);
  again.addEventListener('click',()=>{if(!loud)vox.click();hear()});
- tell.addEventListener('submit',async e=>{e.preventDefault();if(btn.disabled)return;
+ const start=async inside=>{if(btn.disabled)return;
   const text=(box.value.trim()||box.placeholder).slice(0,80),tone=tell.querySelector('[name=tone]:checked').value,t0=performance.now(),sec=()=>((performance.now()-t0)/1000).toFixed(1)+'초',tellme=t=>{if(msg.textContent!==t)msg.textContent=t};
-  if(!loud)vox.click();hush();btn.disabled=true;again.hidden=true;tell.classList.add('making');flat();tellme('서버에 묻는 중입니다.');const run=setInterval(()=>num.textContent=sec(),100);
-  try{const [buf,s]=await make(text,tone,tellme),[len,e2,v]=await look(buf),took=sec();clearInterval(run);
+  if(!loud)vox.click();hush();btn.disabled=true;again.hidden=own.hidden=true;tell.classList.add('making');flat();if(!inside)tellme('서버에 묻는 중입니다.');const run=setInterval(()=>num.textContent=sec(),100);
+  try{const [buf,s]=inside?[await local(text,tone,tellme),srv[0]]:await make(text,tone,tellme),[len,e2,v]=await look(buf),took=sec();clearInterval(run);
    if(made)URL.revokeObjectURL(made.src);made={src:URL.createObjectURL(new Blob([buf],{type:'audio/wav'})),env:e2};tell.classList.remove('making');paint(v);num.textContent=took;
-   const heard=await hear();again.hidden=false;tellme(`만에 ${len.toFixed(1)}초 길이의 목소리를 만들었습니다.${s===srv[0]?'':' (Qwen 공개 서버)'}${heard?'':' 다시 듣기를 누르면 들립니다.'}`);
-  }catch(x){num.textContent='';tellme(x.shown?x.message:'음성 서버에 닿지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}finally{clearInterval(run);btn.disabled=false;tell.classList.remove('making')}
- });
+   const heard=await hear();again.hidden=false;tellme(`만에 ${len.toFixed(1)}초 길이의 목소리를 만들었습니다.${inside?' (이 브라우저 안에서)':s===srv[0]?'':' (Qwen 공개 서버)'}${heard?'':' 다시 듣기를 누르면 들립니다.'}`);
+  }catch(x){num.textContent='';const t=x.shown?x.message:'음성 서버에 닿지 못했습니다.';if(inside)tellme(t);else{tellme(t+' 대신 이 브라우저 안에서 횟수 제한 없이 만들 수 있습니다. 처음 한 번 263MB를 받습니다.');own.hidden=false}}finally{clearInterval(run);btn.disabled=false;tell.classList.remove('making')}
+ };
+ tell.addEventListener('submit',e=>{e.preventDefault();start(here)});own.addEventListener('click',()=>start(true));
  flat();
  // 가까이 오면 잠든 서버를 미리 깨워 둔다
  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();srv.forEach(async s=>{if(/^SLEEP/.test(await stage(s)))poke(s)})}},{rootMargin:'1200px 0px'}).observe(tell);
