@@ -1,0 +1,945 @@
+{
+  "generatedAt": "2026-12-30",
+  "repository": "MyProject-JS/MyProject-JS.github.io",
+  "policy": "공개 저장소 안전 기준 적용 (타사 PCB 스캔, 실물 라벨·IP·시리얼, 사내 원가/단가, 보안 취약점 검증 실영상, 내부 워크스페이스명 노출 캡처 제외)",
+  "categories": [
+    {
+      "id": "01-pcb-unified-revE",
+      "title": "CCTV 통합 기판 REV E",
+      "subtitle": "전원·제어(ESP32)·앰프 단일 보드 재설계 — Blender 3D 렌더·KiCad 회로/동박·배선도",
+      "date": "2026-12-30",
+      "items": [
+        {
+          "file": "01-pcb-unified-revE/sheet.webp",
+          "title": "REV E 통합 기판 6컷 쇼케이스",
+          "desc": "전체 시스템·단자부·전원부·오디오부 Blender 3D 종합 시트",
+          "width": 1884,
+          "height": 1920,
+          "bytes": 335872
+        },
+        {
+          "file": "01-pcb-unified-revE/connected.webp",
+          "title": "전체 기기 연결 3D 구성",
+          "desc": "배터리·LTE 라우터·카메라·스피커·LCD·SOS 버튼·볼륨 모듈 연결 뷰",
+          "width": 1120,
+          "height": 761,
+          "bytes": 42158
+        },
+        {
+          "file": "01-pcb-unified-revE/basic.webp",
+          "title": "기본 구성 3D 렌더",
+          "desc": "배터리·라우터·카메라 기본 배선 연결 상태",
+          "width": 1120,
+          "height": 761,
+          "bytes": 37342
+        },
+        {
+          "file": "01-pcb-unified-revE/board.webp",
+          "title": "통합 PCB 3D 근접 뷰",
+          "desc": "TDPOWER 절연 DC-DC·ESP32·10A 퓨즈·WAGO 레버 단자 실장 상태",
+          "width": 1120,
+          "height": 761,
+          "bytes": 93570
+        },
+        {
+          "file": "01-pcb-unified-revE/power-terminals.webp",
+          "title": "전원 입력·출력 WAGO 단자부",
+          "desc": "배터리·충전기·스위치·전원 보호부 클로즈업",
+          "width": 1120,
+          "height": 761,
+          "bytes": 78134
+        },
+        {
+          "file": "01-pcb-unified-revE/control-audio-terminals.webp",
+          "title": "제어·오디오 단자부",
+          "desc": "TPA3118 앰프·스피커·볼륨·SOS·LCD 레버 단자 클로즈업",
+          "width": 1120,
+          "height": 761,
+          "bytes": 83662
+        },
+        {
+          "file": "01-pcb-unified-revE/control-meter.webp",
+          "title": "ESP32·전압계 제어부",
+          "desc": "ESP32-WROOM-32UE 모듈 및 온보드 전압계 헤더 주변부",
+          "width": 1120,
+          "height": 761,
+          "bytes": 78534
+        },
+        {
+          "file": "01-pcb-unified-revE/3d-top.webp",
+          "title": "KiCad 3D 상면 뷰",
+          "desc": "REV E 107×115mm 통합 보드 상면 실장도",
+          "width": 1768,
+          "height": 1376,
+          "bytes": 148148
+        },
+        {
+          "file": "01-pcb-unified-revE/3d-bottom.webp",
+          "title": "KiCad 3D 하면 뷰",
+          "desc": "통합 보드 하면 배선 및 마운팅 홀 배치",
+          "width": 1768,
+          "height": 1376,
+          "bytes": 89486
+        },
+        {
+          "file": "01-pcb-unified-revE/cu-f.webp",
+          "title": "앞면 동박(F.Cu) 패턴",
+          "desc": "전원부·신호부 앞면 동박 및 구리 존 라우팅",
+          "width": 1791,
+          "height": 1920,
+          "bytes": 328658
+        },
+        {
+          "file": "01-pcb-unified-revE/cu-b.webp",
+          "title": "뒷면 동박(B.Cu) 패턴",
+          "desc": "뒷면 GND 플레인 및 리턴 경로 라우팅",
+          "width": 1791,
+          "height": 1920,
+          "bytes": 150384
+        },
+        {
+          "file": "01-pcb-unified-revE/asm-f.webp",
+          "title": "앞면 조립 실크 도면",
+          "desc": "부품 참조번호(RefDes) 및 단자 표기 조립도",
+          "width": 1853,
+          "height": 1310,
+          "bytes": 92330
+        },
+        {
+          "file": "01-pcb-unified-revE/asm-b.webp",
+          "title": "뒷면 조립 실크 도면",
+          "desc": "뒷면 실크스크린 및 마운팅 표기",
+          "width": 1853,
+          "height": 1310,
+          "bytes": 34216
+        },
+        {
+          "file": "01-pcb-unified-revE/schematic.webp",
+          "title": "전원·앰프 메인 회로도",
+          "desc": "보호회로·벅 컨버터·절연 DC-DC·오디오 앰프 전체 회로도",
+          "width": 1920,
+          "height": 1356,
+          "bytes": 124666
+        },
+        {
+          "file": "01-pcb-unified-revE/sch-control.webp",
+          "title": "ESP32 제어부 회로도",
+          "desc": "ESP32·LCD·SOS·전압 분압 센싱 제어 회로도",
+          "width": 1920,
+          "height": 921,
+          "bytes": 66968
+        },
+        {
+          "file": "01-pcb-unified-revE/wiring-a4.webp",
+          "title": "REV E 전체 배선도 (A4)",
+          "desc": "기판 단자 표 기반 외부 기기 배선 가이드",
+          "width": 1357,
+          "height": 1920,
+          "bytes": 177648
+        },
+        {
+          "file": "01-pcb-unified-revE/fit-preview.webp",
+          "title": "1:1 실물 크기·홀 배치 검증도",
+          "desc": "기구 간섭 및 나사 홀 위치 검증용 도면",
+          "width": 1072,
+          "height": 1516,
+          "bytes": 77872
+        }
+      ]
+    },
+    {
+      "id": "02-pcb-modular-revD",
+      "title": "CCTV 2기판 분리 설계 REV D",
+      "subtitle": "메인 전원 기판 + 분리형 앰프 모듈 설계 및 인터랙티브 3D 뷰어",
+      "date": "2026-12-30",
+      "items": [
+        {
+          "file": "02-pcb-modular-revD/connected.webp",
+          "title": "REV D 전체 연결 3D 렌더",
+          "desc": "메인 전원 보드 + 앰프 모듈 분리 구성 전체 배선",
+          "width": 1920,
+          "height": 1305,
+          "bytes": 117804
+        },
+        {
+          "file": "02-pcb-modular-revD/basic.webp",
+          "title": "REV D 기본 구성 3D 렌더",
+          "desc": "앰프 미장착 기본 전원·라우터·카메라 구성",
+          "width": 1920,
+          "height": 1305,
+          "bytes": 86744
+        },
+        {
+          "file": "02-pcb-modular-revD/amp-module.webp",
+          "title": "분리형 오디오 앰프 모듈 근접 뷰",
+          "desc": "스피커·볼륨·카메라 오디오 연결 앰프 보드",
+          "width": 1920,
+          "height": 1305,
+          "bytes": 136282
+        },
+        {
+          "file": "02-pcb-modular-revD/lever-terminals.webp",
+          "title": "WAGO 레버 단자 클로즈업",
+          "desc": "현장 무공구 결선용 WAGO 레버 터미널 배치",
+          "width": 1920,
+          "height": 1305,
+          "bytes": 180276
+        },
+        {
+          "file": "02-pcb-modular-revD/output-terminals.webp",
+          "title": "출력 단자부 클로즈업",
+          "desc": "카메라 12V·라우터 9V·보조 출력 단자 디테일",
+          "width": 1920,
+          "height": 1305,
+          "bytes": 127172
+        },
+        {
+          "file": "02-pcb-modular-revD/viewer-ui.webp",
+          "title": "인터랙티브 웹 3D 배선 뷰어",
+          "desc": "브라우저에서 구성별 배선과 부품 목록을 확인하는 전용 뷰어",
+          "width": 1600,
+          "height": 950,
+          "bytes": 117450
+        },
+        {
+          "file": "02-pcb-modular-revD/separated.webp",
+          "title": "메인·앰프 기판 분리 배치 비교",
+          "desc": "2기판 분리 구조 및 보드 간 연결 하네스",
+          "width": 1120,
+          "height": 761,
+          "bytes": 59662
+        },
+        {
+          "file": "02-pcb-modular-revD/plug-terminals.webp",
+          "title": "플러그형 단자 비교 렌더",
+          "desc": "커넥터 타입 선정용 3D 비교 시안 (플러그형)",
+          "width": 1120,
+          "height": 761,
+          "bytes": 84364
+        },
+        {
+          "file": "02-pcb-modular-revD/screw-terminals.webp",
+          "title": "스크류형 단자 비교 렌더",
+          "desc": "커넥터 타입 선정용 3D 비교 시안 (스크류형)",
+          "width": 1120,
+          "height": 761,
+          "bytes": 67748
+        },
+        {
+          "file": "02-pcb-modular-revD/main-3d-top.webp",
+          "title": "메인 전원 기판 3D 상면",
+          "desc": "REV D 메인 보드 KiCad 3D 상면",
+          "width": 1768,
+          "height": 1376,
+          "bytes": 85462
+        },
+        {
+          "file": "02-pcb-modular-revD/main-3d-bottom.webp",
+          "title": "메인 전원 기판 3D 하면",
+          "desc": "REV D 메인 보드 KiCad 3D 하면",
+          "width": 1768,
+          "height": 1376,
+          "bytes": 50918
+        },
+        {
+          "file": "02-pcb-modular-revD/main-schematic.webp",
+          "title": "메인 전원 기판 회로도",
+          "desc": "입력 보호·전압 변환·출력 분배 회로",
+          "width": 1920,
+          "height": 1358,
+          "bytes": 170522
+        },
+        {
+          "file": "02-pcb-modular-revD/main-cu-f.webp",
+          "title": "메인 기판 앞면 동박",
+          "desc": "대전류 전원 라인 폭 설계 및 동박 패턴",
+          "width": 1920,
+          "height": 1106,
+          "bytes": 184676
+        },
+        {
+          "file": "02-pcb-modular-revD/amp-3d-top.webp",
+          "title": "앰프 모듈 기판 3D 상면",
+          "desc": "REV D 분리형 오디오 앰프 보드 3D 상면",
+          "width": 1768,
+          "height": 1376,
+          "bytes": 74938
+        },
+        {
+          "file": "02-pcb-modular-revD/amp-schematic.webp",
+          "title": "앰프 모듈 회로도",
+          "desc": "오디오 절연 트랜스·앰프 IC·필터 회로",
+          "width": 1920,
+          "height": 1358,
+          "bytes": 127438
+        },
+        {
+          "file": "02-pcb-modular-revD/amp-cu-f.webp",
+          "title": "앰프 모듈 앞면 동박",
+          "desc": "아날로그/파워 그라운드 분리 패턴",
+          "width": 1920,
+          "height": 1502,
+          "bytes": 149888
+        },
+        {
+          "file": "02-pcb-modular-revD/wiring-a4.webp",
+          "title": "REV D 전체 배선도 (A4)",
+          "desc": "2기판 기준 단자별 외부 결선 도면",
+          "width": 1357,
+          "height": 1920,
+          "bytes": 152050
+        },
+        {
+          "file": "02-pcb-modular-revD/fit-preview.webp",
+          "title": "REV D 1:1 크기 검증도",
+          "desc": "기구 배치 및 홀 간격 검증",
+          "width": 1072,
+          "height": 1516,
+          "bytes": 80076
+        }
+      ]
+    },
+    {
+      "id": "03-hw-cad-3dprint",
+      "title": "하드웨어 CAD · 모듈 기판 · 3D 프린팅",
+      "subtitle": "RB-M1·RB-WING1 외함 설계, 공통 센서 기판, 실물 3D 출력 및 프린터 베드 모니터링",
+      "date": "2026-12-29",
+      "items": [
+        {
+          "file": "03-hw-cad-3dprint/rb-m1-views.webp",
+          "title": "RB-M1 3면 외관 렌더",
+          "desc": "정면·측면·후면 안테나 및 센서 모듈 구성",
+          "width": 1920,
+          "height": 896,
+          "bytes": 25276
+        },
+        {
+          "file": "03-hw-cad-3dprint/rb-m1-exploded.webp",
+          "title": "RB-M1 분해도 (Exploded View)",
+          "desc": "외함·내부 프레임·기판·센서 모듈 조립 구조",
+          "width": 1400,
+          "height": 1400,
+          "bytes": 51356
+        },
+        {
+          "file": "03-hw-cad-3dprint/rb-m1-one.webp",
+          "title": "RB-M1 일체형 마운트 외함",
+          "desc": "상단 장착형 단일 외함 3D 렌더",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 40794
+        },
+        {
+          "file": "03-hw-cad-3dprint/rb-m1-stand.webp",
+          "title": "RB-M1 스탠드형 거치 렌더",
+          "desc": "거치형 각도 조절 및 헤드 배치",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 46928
+        },
+        {
+          "file": "03-hw-cad-3dprint/rb-m1-inside.webp",
+          "title": "RB-M1 내부 배선 단면도",
+          "desc": "기둥 내부 케이블 라우팅 및 보드 수납 구조",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 24598
+        },
+        {
+          "file": "03-hw-cad-3dprint/rb-m1-concepts-row.webp",
+          "title": "RB-M1 외함 컨셉 비교",
+          "desc": "초기 하우징 형태별 4방향 비교 시안",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 31640
+        },
+        {
+          "file": "03-hw-cad-3dprint/rb-m1-concepts-heads.webp",
+          "title": "센서 헤드 형상 시안 비교",
+          "desc": "가·나·다 3종 헤드 크기·배치 검토",
+          "width": 1920,
+          "height": 1056,
+          "bytes": 45472
+        },
+        {
+          "file": "03-hw-cad-3dprint/rb-m1-concepts-joints.webp",
+          "title": "관절·브라켓 결합 구조 검토",
+          "desc": "하부·측면 결합부 및 회전 관절 시안",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 37826
+        },
+        {
+          "file": "03-hw-cad-3dprint/module-board-iso.webp",
+          "title": "공통 센서 모듈 PCB 3D (등각)",
+          "desc": "공통 규격 센서 모듈 기판 3D 렌더",
+          "width": 1920,
+          "height": 1434,
+          "bytes": 194044
+        },
+        {
+          "file": "03-hw-cad-3dprint/module-board-top.webp",
+          "title": "공통 센서 모듈 PCB 상면",
+          "desc": "커넥터·IC 배치 상면도",
+          "width": 1920,
+          "height": 1434,
+          "bytes": 161118
+        },
+        {
+          "file": "03-hw-cad-3dprint/module-board-bottom.webp",
+          "title": "공통 센서 모듈 PCB 하면",
+          "desc": "하면 실장 및 마운팅 홀",
+          "width": 1920,
+          "height": 1434,
+          "bytes": 116536
+        },
+        {
+          "file": "03-hw-cad-3dprint/m1-main-board.webp",
+          "title": "RB-M1 메인 보드 3D 상면",
+          "desc": "M1 본체 수납용 메인 제어 기판",
+          "width": 1511,
+          "height": 1920,
+          "bytes": 153220
+        },
+        {
+          "file": "03-hw-cad-3dprint/m1-hub-board.webp",
+          "title": "RB-M1 허브 보드 3D 상면",
+          "desc": "센서 모듈 분배용 허브 기판",
+          "width": 1511,
+          "height": 1920,
+          "bytes": 145378
+        },
+        {
+          "file": "03-hw-cad-3dprint/rb-wing1-overview.webp",
+          "title": "RB-WING1 카메라 호환 박스",
+          "desc": "PTZ 카메라 결합용 양측 배터리·통신 박스 CAD",
+          "width": 1920,
+          "height": 720,
+          "bytes": 29524
+        },
+        {
+          "file": "03-hw-cad-3dprint/print-m1-explode.webp",
+          "title": "M1 실물 모형 3D 출력 조립도",
+          "desc": "실물 크기 조립 목업 분해 배치도",
+          "width": 1200,
+          "height": 900,
+          "bytes": 24280
+        },
+        {
+          "file": "03-hw-cad-3dprint/print-m1-plates.webp",
+          "title": "3D 프린터 2판 최적화 배치",
+          "desc": "8판 출력을 2판으로 단축한 슬라이서 베드 배치",
+          "width": 1536,
+          "height": 768,
+          "bytes": 27180
+        },
+        {
+          "file": "03-hw-cad-3dprint/print-m1-asm-iso.webp",
+          "title": "M1 조립 모형 3D 프리뷰",
+          "desc": "출력 파트 조립 완료 형상",
+          "width": 1000,
+          "height": 800,
+          "bytes": 22200
+        },
+        {
+          "file": "03-hw-cad-3dprint/print-m1-cmp.webp",
+          "title": "모형 설계 개선 전후 비교",
+          "desc": "조립 공차·회전 핀·헤드 형상 비교 뷰",
+          "width": 1800,
+          "height": 1600,
+          "bytes": 72138
+        },
+        {
+          "file": "03-hw-cad-3dprint/print-m1-two.webp",
+          "title": "M1 다각도 조립 점검 뷰",
+          "desc": "등각·상면·정면·분해 4분할 점검도",
+          "width": 1800,
+          "height": 1400,
+          "bytes": 50980
+        },
+        {
+          "file": "03-hw-cad-3dprint/printer-bed-1442.webp",
+          "title": "3D 프린터 출력 초반 베드 촬영",
+          "desc": "에이전트 자동 모니터링 중 촬영한 첫 레이어·베이스 출력 상태",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 142514
+        },
+        {
+          "file": "03-hw-cad-3dprint/printer-bed-1521.webp",
+          "title": "3D 프린터 출력 중반 베드 촬영",
+          "desc": "M1 헤드·센서 하우징 적층 진행 실시간 카메라 캡처",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 156952
+        },
+        {
+          "file": "03-hw-cad-3dprint/printer-bed-done.webp",
+          "title": "3D 프린터 출력 완료 베드 촬영",
+          "desc": "출력 완료 후 자동 감시 스크립트가 저장한 최종 베드 상태",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 116178
+        }
+      ]
+    },
+    {
+      "id": "04-lte-cctv-platform",
+      "title": "LTE CCTV 통합 관제 · 출고 · 하드웨어 분해",
+      "subtitle": "관제 웹·모바일 앱·관리자 진단 콘솔·출고 도구(데모 데이터) 및 카메라·라우터 내부 분해",
+      "date": "2026-12-30",
+      "items": [
+        {
+          "file": "04-lte-cctv-platform/console-desktop-grid.webp",
+          "title": "데스크톱 4분할 실시간 관제 화면",
+          "desc": "WebRTC 기반 다채널 실시간 스트리밍 모니터링",
+          "width": 1280,
+          "height": 920,
+          "bytes": 75600
+        },
+        {
+          "file": "04-lte-cctv-platform/app-mobile-focus.webp",
+          "title": "모바일 앱 실시간 영상·PTZ 제어",
+          "desc": "휴대폰 원격 영상 시청 및 8방향 회전·줌 제어",
+          "width": 490,
+          "height": 940,
+          "bytes": 38660
+        },
+        {
+          "file": "04-lte-cctv-platform/factory-tool-screen.webp",
+          "title": "출고 자동화 도구 실행 화면",
+          "desc": "LAN 연결 카메라 자동 탐색·프로비저닝 5단계 실행",
+          "width": 1120,
+          "height": 860,
+          "bytes": 70308
+        },
+        {
+          "file": "04-lte-cctv-platform/web-grid.webp",
+          "title": "통합 웹 관제 다중 그리드",
+          "desc": "신규 통합 콘솔 다중 카메라 레이아웃",
+          "width": 1920,
+          "height": 1200,
+          "bytes": 34152
+        },
+        {
+          "file": "04-lte-cctv-platform/user-home.webp",
+          "title": "사용자 모바일 홈 화면",
+          "desc": "연결 상태 요약·빠른 영상 보기·카메라 목록",
+          "width": 824,
+          "height": 1720,
+          "bytes": 38268
+        },
+        {
+          "file": "04-lte-cctv-platform/user-focus.webp",
+          "title": "사용자 카메라 제어 패널",
+          "desc": "단일 카메라 집중 뷰 및 PTZ·프리셋 조작",
+          "width": 824,
+          "height": 1720,
+          "bytes": 27292
+        },
+        {
+          "file": "04-lte-cctv-platform/user-claim-modal.webp",
+          "title": "QR·코드 기기 등록 모달",
+          "desc": "현장 사용자가 기기 ID와 등록 코드로 카메라를 계정에 연결",
+          "width": 824,
+          "height": 1720,
+          "bytes": 36076
+        },
+        {
+          "file": "04-lte-cctv-platform/user-claim-link.webp",
+          "title": "기기 등록 링크 진입 화면",
+          "desc": "QR 스캔 직후 표시되는 전용 기기 연결 안내",
+          "width": 824,
+          "height": 1720,
+          "bytes": 52268
+        },
+        {
+          "file": "04-lte-cctv-platform/user-claim-confirm.webp",
+          "title": "기기 등록 완료 확인",
+          "desc": "계정 귀속 완료 및 즉시 영상 시청 전환",
+          "width": 824,
+          "height": 1720,
+          "bytes": 31282
+        },
+        {
+          "file": "04-lte-cctv-platform/user-share.webp",
+          "title": "카메라 권한 공유 화면",
+          "desc": "현장 작업자별 보기·제어 권한 위임",
+          "width": 824,
+          "height": 1720,
+          "bytes": 30236
+        },
+        {
+          "file": "04-lte-cctv-platform/user-transfer.webp",
+          "title": "기기 소유권 이전 화면",
+          "desc": "현장 담당자 변경 시 기기 소유권 안전 이전",
+          "width": 824,
+          "height": 1720,
+          "bytes": 39402
+        },
+        {
+          "file": "04-lte-cctv-platform/user-login.webp",
+          "title": "관제 플랫폼 로그인",
+          "desc": "Google 로그인 연동 사용자 인증 화면",
+          "width": 824,
+          "height": 1720,
+          "bytes": 40290
+        },
+        {
+          "file": "04-lte-cctv-platform/user-signup.webp",
+          "title": "신규 계정 가입 화면",
+          "desc": "데모 계정 기준 가입·권한 안내",
+          "width": 824,
+          "height": 1720,
+          "bytes": 50212
+        },
+        {
+          "file": "04-lte-cctv-platform/admin-sites.webp",
+          "title": "관리자 현장별 관리 목록",
+          "desc": "현장 단위 카메라 그룹·연결 상태 관리",
+          "width": 1920,
+          "height": 1708,
+          "bytes": 124680
+        },
+        {
+          "file": "04-lte-cctv-platform/admin-devices.webp",
+          "title": "관리자 전체 장비 목록",
+          "desc": "기기별 온라인 상태·모델·담당자 일괄 조회",
+          "width": 1920,
+          "height": 1058,
+          "bytes": 54998
+        },
+        {
+          "file": "04-lte-cctv-platform/admin-add.webp",
+          "title": "신규 카메라 등록 마법사",
+          "desc": "카메라 기종 및 연동 방식 선택 화면",
+          "width": 1920,
+          "height": 617,
+          "bytes": 34524
+        },
+        {
+          "file": "04-lte-cctv-platform/admin-register.webp",
+          "title": "카메라 네트워크·계정 등록",
+          "desc": "연결 프로토콜별 상세 등록 폼",
+          "width": 1868,
+          "height": 672,
+          "bytes": 32804
+        },
+        {
+          "file": "04-lte-cctv-platform/admin-register-gb.webp",
+          "title": "GB28181 업링크 등록 설정",
+          "desc": "고정 IP 없이 카메라가 서버로 접속하는 GB28181 설정",
+          "width": 1868,
+          "height": 770,
+          "bytes": 64170
+        },
+        {
+          "file": "04-lte-cctv-platform/admin-apply.webp",
+          "title": "카메라 설정 원격 적용 가이드",
+          "desc": "프로토콜별 권장 설정 및 자동 적용 점검",
+          "width": 1492,
+          "height": 1195,
+          "bytes": 119616
+        },
+        {
+          "file": "04-lte-cctv-platform/admin-diagnose.webp",
+          "title": "원격 연결 자동 진단",
+          "desc": "연결 실패 시 원인별 자동 체크리스트 진단",
+          "width": 1492,
+          "height": 1295,
+          "bytes": 106206
+        },
+        {
+          "file": "04-lte-cctv-platform/admin-diagnose-detail.webp",
+          "title": "진단 상세 로그·스트림 정보",
+          "desc": "해상도·코덱·RTSP/SIP 상태 정밀 리포트",
+          "width": 1492,
+          "height": 1153,
+          "bytes": 117126
+        },
+        {
+          "file": "04-lte-cctv-platform/hw-teardown-ptz.webp",
+          "title": "PTZ 카메라 내부 분해",
+          "desc": "회전 구동부·기판·배선 구조 파악을 위한 실물 분해",
+          "width": 479,
+          "height": 640,
+          "bytes": 44864
+        },
+        {
+          "file": "04-lte-cctv-platform/hw-teardown-zoom.webp",
+          "title": "광학 줌 모듈·배선 분해",
+          "desc": "렌즈 줌 모듈과 제어 보드 인터커넥트 확인",
+          "width": 687,
+          "height": 515,
+          "bytes": 50296
+        },
+        {
+          "file": "04-lte-cctv-platform/hw-teardown-soc.webp",
+          "title": "카메라 메인 SoC 기판 분해",
+          "desc": "방열판·메인 프로세서·전원부 실물 분석",
+          "width": 478,
+          "height": 639,
+          "bytes": 58622
+        },
+        {
+          "file": "04-lte-cctv-platform/hw-tc700-pcb-front.webp",
+          "title": "LTE 라우터(TC-700) 기판 앞면",
+          "desc": "LTE 모뎀 모듈·이더넷 포트·안테나 커넥터 구조",
+          "width": 582,
+          "height": 777,
+          "bytes": 45526
+        },
+        {
+          "file": "04-lte-cctv-platform/hw-tc700-pcb-back.webp",
+          "title": "LTE 라우터(TC-700) 기판 뒷면",
+          "desc": "USIM 슬롯·전원 패턴 뒷면 구조",
+          "width": 581,
+          "height": 434,
+          "bytes": 40954
+        }
+      ]
+    },
+    {
+      "id": "05-groupware-ui",
+      "title": "사내 업무·재무·전자결재 웹 UI (데모)",
+      "subtitle": "근태·업무일지·결재·견적·거래장부·자료함을 통합한 사내 웹앱 화면 (모두 더미 데이터 기준)",
+      "date": "2026-12-29",
+      "items": [
+        {
+          "file": "05-groupware-ui/home-working.webp",
+          "title": "모바일 홈 — 근무 중 상태",
+          "desc": "출퇴근 체크·금일 일정·결재/공지 대시보드",
+          "width": 1518,
+          "height": 1920,
+          "bytes": 72898
+        },
+        {
+          "file": "05-groupware-ui/board.webp",
+          "title": "사내 문의·업무 보드",
+          "desc": "공지 및 문의 접수 현황 보드",
+          "width": 1920,
+          "height": 1267,
+          "bytes": 103682
+        },
+        {
+          "file": "05-groupware-ui/worklog.webp",
+          "title": "일일 업무일지 작성",
+          "desc": "일자별 업무 기록 및 작성 화면",
+          "width": 1920,
+          "height": 1756,
+          "bytes": 67382
+        },
+        {
+          "file": "05-groupware-ui/worklog-all.webp",
+          "title": "전체 팀 업무일지 모아보기",
+          "desc": "팀원별 업무일지 통합 조회",
+          "width": 1920,
+          "height": 1531,
+          "bytes": 69012
+        },
+        {
+          "file": "05-groupware-ui/schedule.webp",
+          "title": "팀 공유 캘린더",
+          "desc": "월간 일정·외근·휴가 통합 달력",
+          "width": 1861,
+          "height": 1920,
+          "bytes": 74180
+        },
+        {
+          "file": "05-groupware-ui/team.webp",
+          "title": "팀 근태 현황판",
+          "desc": "팀원별 출근·외근·휴가 실시간 상태",
+          "width": 1920,
+          "height": 1570,
+          "bytes": 100932
+        },
+        {
+          "file": "05-groupware-ui/records.webp",
+          "title": "개인 근태 기록표",
+          "desc": "월별 출퇴근 시간 및 근무 합계",
+          "width": 1920,
+          "height": 1253,
+          "bytes": 70224
+        },
+        {
+          "file": "05-groupware-ui/approvals.webp",
+          "title": "전자결재 대기함",
+          "desc": "결재 요청 건 목록 및 빠른 승인 UI",
+          "width": 1920,
+          "height": 1082,
+          "bytes": 59884
+        },
+        {
+          "file": "05-groupware-ui/leave.webp",
+          "title": "휴가 신청 화면",
+          "desc": "연차·반차 선택 및 결재 상신 폼",
+          "width": 1886,
+          "height": 1725,
+          "bytes": 80186
+        },
+        {
+          "file": "05-groupware-ui/fieldwork.webp",
+          "title": "외근·출장 신청 화면",
+          "desc": "현장 외근 일정 및 사유 입력",
+          "width": 1886,
+          "height": 1807,
+          "bytes": 59466
+        },
+        {
+          "file": "05-groupware-ui/finance-home.webp",
+          "title": "재무·견적 요약 홈",
+          "desc": "견적 합계·매출·미수금 요약 대시보드",
+          "width": 1920,
+          "height": 1432,
+          "bytes": 75148
+        },
+        {
+          "file": "05-groupware-ui/finance-quote.webp",
+          "title": "견적서 작성·인쇄 뷰",
+          "desc": "현장명·품목·옵션 금액이 자동 집계되는 견적서",
+          "width": 1920,
+          "height": 1105,
+          "bytes": 99446
+        },
+        {
+          "file": "05-groupware-ui/finance-trade.webp",
+          "title": "거래명세·매출 내역",
+          "desc": "거래처별 매출·세금계산서 관리 화면",
+          "width": 1920,
+          "height": 1857,
+          "bytes": 72518
+        },
+        {
+          "file": "05-groupware-ui/quotes.webp",
+          "title": "견적 목록·검색",
+          "desc": "상태별 견적서 검색 및 버전 관리",
+          "width": 1920,
+          "height": 772,
+          "bytes": 53420
+        },
+        {
+          "file": "05-groupware-ui/files.webp",
+          "title": "사내 자료함·문서 탐색",
+          "desc": "카테고리별 문서 보관 및 빠른 열람",
+          "width": 1920,
+          "height": 1168,
+          "bytes": 63618
+        }
+      ]
+    },
+    {
+      "id": "06-personal-tools-showcase",
+      "title": "에이전트 제작 프로젝트 쇼케이스 & 멀티 PC 도구",
+      "subtitle": "개인 프로젝트 시각 자료(LifeQuest·SmartPiot·AGYCTL·게임 등) 및 MwBLBridge 화면",
+      "date": "2026-12-24",
+      "items": [
+        {
+          "file": "06-personal-tools-showcase/mwbl-layout-1.webp",
+          "title": "MwBLBridge 모니터 배치 설정 (1)",
+          "desc": "멀티 PC 커서 경계 이동용 모니터 배치 GUI",
+          "width": 776,
+          "height": 599,
+          "bytes": 23406
+        },
+        {
+          "file": "06-personal-tools-showcase/mwbl-layout-2.webp",
+          "title": "MwBLBridge 모니터 배치 설정 (2)",
+          "desc": "서버·클라이언트 화면 좌표 매핑 상태",
+          "width": 776,
+          "height": 599,
+          "bytes": 24934
+        },
+        {
+          "file": "06-personal-tools-showcase/smartpiot-dash.webp",
+          "title": "SmartPiot 대시보드 쇼케이스",
+          "desc": "라즈베리 파이·ESP32 스마트홈 제어 UI 정리본",
+          "width": 900,
+          "height": 580,
+          "bytes": 30628
+        },
+        {
+          "file": "06-personal-tools-showcase/smartpiot-pinout.webp",
+          "title": "SmartPiot 하드웨어 핀아웃 도표",
+          "desc": "GPIO·IR·릴레이 연결 회로 구조도",
+          "width": 900,
+          "height": 560,
+          "bytes": 41530
+        },
+        {
+          "file": "06-personal-tools-showcase/lifequest-ui.webp",
+          "title": "LifeQuest RPG 할일 앱 쇼케이스",
+          "desc": "퀘스트·펫·동기화 UI 통합 프리뷰",
+          "width": 960,
+          "height": 560,
+          "bytes": 28384
+        },
+        {
+          "file": "06-personal-tools-showcase/agyctl-ui.webp",
+          "title": "AGYCTL 음성 에이전트 위젯",
+          "desc": "멀티 코딩 에이전트 음성 제어 컨트롤러",
+          "width": 960,
+          "height": 560,
+          "bytes": 26562
+        },
+        {
+          "file": "06-personal-tools-showcase/kvm-bridge.webp",
+          "title": "ConnectKVM & MwBLBridge 구조",
+          "desc": "저수준 입력 훅·경계 브리지 아키텍처",
+          "width": 960,
+          "height": 560,
+          "bytes": 28870
+        },
+        {
+          "file": "06-personal-tools-showcase/jumping-cow.webp",
+          "title": "Jumping Cow 협동 게임 쇼케이스",
+          "desc": "Steam 1~4인 협동 액션 게임 아트·인게임",
+          "width": 960,
+          "height": 560,
+          "bytes": 67524
+        },
+        {
+          "file": "06-personal-tools-showcase/bivela-ui.webp",
+          "title": "Bivela 인터랙티브 웹소설 플랫폼",
+          "desc": "분기형 스토리 에디터·서비스 UI",
+          "width": 960,
+          "height": 560,
+          "bytes": 84780
+        },
+        {
+          "file": "06-personal-tools-showcase/juttag-ui.webp",
+          "title": "JuTTag 로컬 LLM 심사 게임",
+          "desc": "로컬 LLM 댓글 생성·게시판 심사 플레이",
+          "width": 960,
+          "height": 560,
+          "bytes": 60948
+        },
+        {
+          "file": "06-personal-tools-showcase/unity-modules.webp",
+          "title": "Unity 공용 게임 모듈 아키텍처",
+          "desc": "인벤토리·대화·2D 맵·턴제 전투 모듈",
+          "width": 960,
+          "height": 560,
+          "bytes": 117282
+        },
+        {
+          "file": "06-personal-tools-showcase/univ-vr.webp",
+          "title": "VR 인터랙션 프로젝트 모음",
+          "desc": "VR 벙커·카드키·키패드 상호작용 시연",
+          "width": 960,
+          "height": 560,
+          "bytes": 43160
+        },
+        {
+          "file": "06-personal-tools-showcase/xviking-cpp.webp",
+          "title": "XViking C++ 전투 시스템 구조",
+          "desc": "Unreal C++ 도끼 투척·회수·파괴 모듈 도표",
+          "width": 960,
+          "height": 560,
+          "bytes": 37116
+        }
+      ]
+    }
+  ],
+  "totalFiles": 111,
+  "totalBytes": 9004802
+}
