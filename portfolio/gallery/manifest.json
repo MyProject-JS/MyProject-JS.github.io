@@ -1,8 +1,96 @@
 {
   "generatedAt": "2026-12-30",
   "repository": "MyProject-JS/MyProject-JS.github.io",
-  "policy": "공개 저장소 안전 기준 적용 (타사 PCB 스캔, 실물 라벨·IP·시리얼, 사내 원가/단가, 보안 취약점 검증 실영상, 내부 워크스페이스명 노출 캡처 제외)",
+  "policy": "공개 저장소 안전 기준 적용: 직접 촬영한 실물 하드웨어·분해·재설계 전 사진과 에이전트 생성 렌더·데모 화면만 수록 (타사 PCB 스캔, 실물 IP·MAC·QR 라벨, 명함·거래처 메일, 사내 원가/단가, 보안 취약점 실영상, 내부 워크스페이스명 캡처 제외)",
   "categories": [
+    {
+      "id": "00-before-box-photos",
+      "title": "직접 촬영한 실물 사진 — 재설계 전 기존 박스",
+      "subtitle": "통합 PCB(REV D/E) 재설계의 출발점이 된 기존 수배선 CCTV 박스 내부·하네스 실물 사진 (Before)",
+      "date": "2026-12-30",
+      "items": [
+        {
+          "file": "00-before-box-photos/before-01.webp",
+          "title": "기존 수배선 박스 내부 (1) — 전원·앰프 모듈",
+          "desc": "PCB 재설계 전 직접 촬영한 기존 외함 내부 수배선 및 단자 연결",
+          "width": 384,
+          "height": 512,
+          "bytes": 34598
+        },
+        {
+          "file": "00-before-box-photos/before-02.webp",
+          "title": "기존 수배선 박스 내부 (2) — 외부 커넥터부",
+          "desc": "외함 측벽 커넥터 및 전원 분배 점퍼 배선 실물",
+          "width": 384,
+          "height": 512,
+          "bytes": 43684
+        },
+        {
+          "file": "00-before-box-photos/before-03.webp",
+          "title": "기존 외함 측면 스위치·볼륨 노브",
+          "desc": "외부 조작부(버튼·볼륨 다이얼) 가공 및 결선 상태",
+          "width": 384,
+          "height": 512,
+          "bytes": 24282
+        },
+        {
+          "file": "00-before-box-photos/before-04.webp",
+          "title": "기존 외함 DC 잭·케이블 인입부",
+          "desc": "외부 전원 잭 장착 및 케이스 홀 구조",
+          "width": 512,
+          "height": 384,
+          "bytes": 23022
+        },
+        {
+          "file": "00-before-box-photos/before-05.webp",
+          "title": "기존 수배선 박스 내부 (3) — 전체 배선 현황",
+          "desc": "다수 리드선과 모듈이 혼재된 재설계 전 전체 내부",
+          "width": 384,
+          "height": 512,
+          "bytes": 37546
+        },
+        {
+          "file": "00-before-box-photos/before-06.webp",
+          "title": "기존 수배선 박스 전체 외관",
+          "desc": "작업대 위 기존 박스 전체 크기와 내부 구성",
+          "width": 384,
+          "height": 512,
+          "bytes": 41792
+        },
+        {
+          "file": "00-before-box-photos/before-07.webp",
+          "title": "기존 외장 케이블·어댑터 배선 (1)",
+          "desc": "외부 연결 케이블 및 분기 하네스 실물",
+          "width": 384,
+          "height": 512,
+          "bytes": 43444
+        },
+        {
+          "file": "00-before-box-photos/before-08.webp",
+          "title": "기존 전원 변환 모듈·인라인 배선",
+          "desc": "기존 사용 전원 모듈 실물 확인 사진",
+          "width": 384,
+          "height": 512,
+          "bytes": 27604
+        },
+        {
+          "file": "00-before-box-photos/before-09.webp",
+          "title": "기존 DC 플러그 단자 규격 확인",
+          "desc": "전원 잭·단자 규격 실측을 위한 근접 촬영",
+          "width": 384,
+          "height": 512,
+          "bytes": 33236
+        },
+        {
+          "file": "00-before-box-photos/before-10.webp",
+          "title": "기존 분배 모듈·하네스 전체",
+          "desc": "재설계 분석용 기존 배선 부품 일괄 촬영",
+          "width": 384,
+          "height": 512,
+          "bytes": 41812
+        }
+      ]
+    },
     {
       "id": "01-pcb-unified-revE",
       "title": "CCTV 통합 기판 REV E",
@@ -305,6 +393,14 @@
       "subtitle": "RB-M1·RB-WING1 외함 설계, 공통 센서 기판, 실물 3D 출력 및 프린터 베드 모니터링",
       "date": "2026-12-29",
       "items": [
+        {
+          "file": "03-hw-cad-3dprint/m1-studio-4views.webp",
+          "title": "RB-M1 최종 제품 4면 스튜디오 렌더",
+          "desc": "센서 모듈 개폐·후면 포트까지 표현한 RB-M1 완성형 4컷 렌더",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 41588
+        },
         {
           "file": "03-hw-cad-3dprint/rb-m1-views.webp",
           "title": "RB-M1 3면 외관 렌더",
@@ -940,6 +1036,6 @@
       ]
     }
   ],
-  "totalFiles": 111,
-  "totalBytes": 9004802
+  "totalFiles": 122,
+  "totalBytes": 9397410
 }

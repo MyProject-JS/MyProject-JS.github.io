@@ -1,19 +1,37 @@
-# 에이전트 작업 시각 자료 아카이브 (Portfolio Visual Gallery)
+# 에이전트 협업 · 실물 하드웨어 시각 자료실 (Portfolio Visual Gallery)
 
 - **웹 갤러리:** https://myproject-js.github.io/portfolio/gallery/
-- **정리 기준일:** 2026-12-30 · 총 **111장** (8.6 MB, WebP 최적화)
-- **공개 안전 필터링:** 공개(Public) 저장소 기준에 맞춰 타사 PCB 스캔, 실제 IP·MAC·QR 등록 라벨, 사내 원가·공급사 단가 화면, 보안 취약점 실영상, 내부 워크스페이스 목록 노출 캡처는 제외하고 데모 데이터·자체 설계 렌더·개인 프로젝트 자료만 수록했습니다.
+- **정리 기준일:** 2026-12-30 · 총 **122장** (9.0 MB, WebP 최적화)
+- **공개 안전 기준:** 공개 저장소 안전 기준 적용: 직접 촬영한 실물 하드웨어·분해·재설계 전 사진과 에이전트 생성 렌더·데모 화면만 수록 (타사 PCB 스캔, 실물 IP·MAC·QR 라벨, 명함·거래처 메일, 사내 원가/단가, 보안 취약점 실영상, 내부 워크스페이스명 캡처 제외)
 
 ## 카테고리 요약
 
 | 폴더 | 주제 | 수량 | 기준일 |
 |---|---|---:|---|
+| [`00-before-box-photos/`](./00-before-box-photos/) | 직접 촬영한 실물 사진 — 재설계 전 기존 박스 — 통합 PCB(REV D/E) 재설계의 출발점이 된 기존 수배선 CCTV 박스 내부·하네스 실물 사진 (Before) | 10 | 2026-12-30 |
 | [`01-pcb-unified-revE/`](./01-pcb-unified-revE/) | CCTV 통합 기판 REV E — 전원·제어(ESP32)·앰프 단일 보드 재설계 — Blender 3D 렌더·KiCad 회로/동박·배선도 | 17 | 2026-12-30 |
 | [`02-pcb-modular-revD/`](./02-pcb-modular-revD/) | CCTV 2기판 분리 설계 REV D — 메인 전원 기판 + 분리형 앰프 모듈 설계 및 인터랙티브 3D 뷰어 | 18 | 2026-12-30 |
-| [`03-hw-cad-3dprint/`](./03-hw-cad-3dprint/) | 하드웨어 CAD · 모듈 기판 · 3D 프린팅 — RB-M1·RB-WING1 외함 설계, 공통 센서 기판, 실물 3D 출력 및 프린터 베드 모니터링 | 22 | 2026-12-29 |
+| [`03-hw-cad-3dprint/`](./03-hw-cad-3dprint/) | 하드웨어 CAD · 모듈 기판 · 3D 프린팅 — RB-M1·RB-WING1 외함 설계, 공통 센서 기판, 실물 3D 출력 및 프린터 베드 모니터링 | 23 | 2026-12-29 |
 | [`04-lte-cctv-platform/`](./04-lte-cctv-platform/) | LTE CCTV 통합 관제 · 출고 · 하드웨어 분해 — 관제 웹·모바일 앱·관리자 진단 콘솔·출고 도구(데모 데이터) 및 카메라·라우터 내부 분해 | 26 | 2026-12-30 |
 | [`05-groupware-ui/`](./05-groupware-ui/) | 사내 업무·재무·전자결재 웹 UI (데모) — 근태·업무일지·결재·견적·거래장부·자료함을 통합한 사내 웹앱 화면 (모두 더미 데이터 기준) | 15 | 2026-12-29 |
 | [`06-personal-tools-showcase/`](./06-personal-tools-showcase/) | 에이전트 제작 프로젝트 쇼케이스 & 멀티 PC 도구 — 개인 프로젝트 시각 자료(LifeQuest·SmartPiot·AGYCTL·게임 등) 및 MwBLBridge 화면 | 13 | 2026-12-24 |
+
+## 직접 촬영한 실물 사진 — 재설계 전 기존 박스 (`00-before-box-photos`)
+
+통합 PCB(REV D/E) 재설계의 출발점이 된 기존 수배선 CCTV 박스 내부·하네스 실물 사진 (Before)
+
+| 파일 | 제목 | 설명 | 해상도 |
+|---|---|---|---|
+| [`before-01.webp`](./00-before-box-photos/before-01.webp) | 기존 수배선 박스 내부 (1) — 전원·앰프 모듈 | PCB 재설계 전 직접 촬영한 기존 외함 내부 수배선 및 단자 연결 | 384×512 |
+| [`before-02.webp`](./00-before-box-photos/before-02.webp) | 기존 수배선 박스 내부 (2) — 외부 커넥터부 | 외함 측벽 커넥터 및 전원 분배 점퍼 배선 실물 | 384×512 |
+| [`before-03.webp`](./00-before-box-photos/before-03.webp) | 기존 외함 측면 스위치·볼륨 노브 | 외부 조작부(버튼·볼륨 다이얼) 가공 및 결선 상태 | 384×512 |
+| [`before-04.webp`](./00-before-box-photos/before-04.webp) | 기존 외함 DC 잭·케이블 인입부 | 외부 전원 잭 장착 및 케이스 홀 구조 | 512×384 |
+| [`before-05.webp`](./00-before-box-photos/before-05.webp) | 기존 수배선 박스 내부 (3) — 전체 배선 현황 | 다수 리드선과 모듈이 혼재된 재설계 전 전체 내부 | 384×512 |
+| [`before-06.webp`](./00-before-box-photos/before-06.webp) | 기존 수배선 박스 전체 외관 | 작업대 위 기존 박스 전체 크기와 내부 구성 | 384×512 |
+| [`before-07.webp`](./00-before-box-photos/before-07.webp) | 기존 외장 케이블·어댑터 배선 (1) | 외부 연결 케이블 및 분기 하네스 실물 | 384×512 |
+| [`before-08.webp`](./00-before-box-photos/before-08.webp) | 기존 전원 변환 모듈·인라인 배선 | 기존 사용 전원 모듈 실물 확인 사진 | 384×512 |
+| [`before-09.webp`](./00-before-box-photos/before-09.webp) | 기존 DC 플러그 단자 규격 확인 | 전원 잭·단자 규격 실측을 위한 근접 촬영 | 384×512 |
+| [`before-10.webp`](./00-before-box-photos/before-10.webp) | 기존 분배 모듈·하네스 전체 | 재설계 분석용 기존 배선 부품 일괄 촬영 | 384×512 |
 
 ## CCTV 통합 기판 REV E (`01-pcb-unified-revE`)
 
@@ -70,6 +88,7 @@ RB-M1·RB-WING1 외함 설계, 공통 센서 기판, 실물 3D 출력 및 프린
 
 | 파일 | 제목 | 설명 | 해상도 |
 |---|---|---|---|
+| [`m1-studio-4views.webp`](./03-hw-cad-3dprint/m1-studio-4views.webp) | RB-M1 최종 제품 4면 스튜디오 렌더 | 센서 모듈 개폐·후면 포트까지 표현한 RB-M1 완성형 4컷 렌더 | 1600×1200 |
 | [`rb-m1-views.webp`](./03-hw-cad-3dprint/rb-m1-views.webp) | RB-M1 3면 외관 렌더 | 정면·측면·후면 안테나 및 센서 모듈 구성 | 1920×896 |
 | [`rb-m1-exploded.webp`](./03-hw-cad-3dprint/rb-m1-exploded.webp) | RB-M1 분해도 (Exploded View) | 외함·내부 프레임·기판·센서 모듈 조립 구조 | 1400×1400 |
 | [`rb-m1-one.webp`](./03-hw-cad-3dprint/rb-m1-one.webp) | RB-M1 일체형 마운트 외함 | 상단 장착형 단일 외함 3D 렌더 | 1600×1200 |
