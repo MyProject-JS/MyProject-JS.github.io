@@ -1,7 +1,7 @@
 # 에이전트 협업 · 실물 하드웨어 시각 자료실 (Portfolio Visual Gallery)
 
 - **웹 갤러리:** https://myproject-js.github.io/portfolio/gallery/
-- **정리 기준일:** 2026-12-30 · 총 **122장** (9.0 MB, WebP 최적화)
+- **정리 기준일:** 2027-01-03 · 총 **147장** (10.8 MB, WebP 최적화)
 - **공개 안전 기준:** 공개 저장소 안전 기준 적용: 직접 촬영한 실물 하드웨어·분해·재설계 전 사진과 에이전트 생성 렌더·데모 화면만 수록 (타사 PCB 스캔, 실물 IP·MAC·QR 라벨, 명함·거래처 메일, 사내 원가/단가, 보안 취약점 실영상, 내부 워크스페이스명 캡처 제외)
 
 ## 카테고리 요약
@@ -15,6 +15,7 @@
 | [`04-lte-cctv-platform/`](./04-lte-cctv-platform/) | LTE CCTV 통합 관제 · 출고 · 하드웨어 분해 — 관제 웹·모바일 앱·관리자 진단 콘솔·출고 도구(데모 데이터) 및 카메라·라우터 내부 분해 | 26 | 2026-12-30 |
 | [`05-groupware-ui/`](./05-groupware-ui/) | 사내 업무·재무·전자결재 웹 UI (데모) — 근태·업무일지·결재·견적·거래장부·자료함을 통합한 사내 웹앱 화면 (모두 더미 데이터 기준) | 15 | 2026-12-29 |
 | [`06-personal-tools-showcase/`](./06-personal-tools-showcase/) | 에이전트 제작 프로젝트 쇼케이스 & 멀티 PC 도구 — 개인 프로젝트 시각 자료(LifeQuest·SmartPiot·AGYCTL·게임 등) 및 MwBLBridge 화면 | 13 | 2026-12-24 |
+| [`07-registration-tool/`](./07-registration-tool/) | 카메라 등록 프로그램 — 사무실 PC에서 카메라와 라우터를 설정하고 고객용 QR까지 만드는 프로그램과 앱 기능·안내서 (모두 예시 데이터, 회전 확인 장면만 실물) | 25 | 2026-12-31 |
 
 ## 직접 촬영한 실물 사진 — 재설계 전 기존 박스 (`00-before-box-photos`)
 
@@ -186,3 +187,35 @@ RB-M1·RB-WING1 외함 설계, 공통 센서 기판, 실물 3D 출력 및 프린
 | [`unity-modules.webp`](./06-personal-tools-showcase/unity-modules.webp) | Unity 공용 게임 모듈 아키텍처 | 인벤토리·대화·2D 맵·턴제 전투 모듈 | 960×560 |
 | [`univ-vr.webp`](./06-personal-tools-showcase/univ-vr.webp) | VR 인터랙션 프로젝트 모음 | VR 벙커·카드키·키패드 상호작용 시연 | 960×560 |
 | [`xviking-cpp.webp`](./06-personal-tools-showcase/xviking-cpp.webp) | XViking C++ 전투 시스템 구조 | Unreal C++ 도끼 투척·회수·파괴 모듈 도표 | 960×560 |
+
+## 카메라 등록 프로그램 (`07-registration-tool`)
+
+사무실 PC에서 카메라와 라우터를 설정하고 고객용 QR까지 만드는 프로그램과 앱 기능·안내서 (모두 예시 데이터, 회전 확인 장면만 실물)
+
+| 파일 | 제목 | 설명 | 해상도 |
+|---|---|---|---|
+| [`before-empty.webp`](./07-registration-tool/before-empty.webp) | 개편 전 첫 화면 | 기술 정보와 시작 버튼이 한 화면에 펼쳐져 있던 12월 28일 초기 화면 | 1600×1147 |
+| [`before-done.webp`](./07-registration-tool/before-done.webp) | 개편 전 결과 화면 | 진행 단계와 결과, QR이 아래로 길게 이어지던 초기 화면 | 1306×1920 |
+| [`empty.webp`](./07-registration-tool/empty.webp) | 개편 후 첫 화면 | 기술 정보를 접고 시작 버튼과 안내를 아래 막대로 옮긴 화면 | 1600×1147 |
+| [`ready.webp`](./07-registration-tool/ready.webp) | 카메라와 라우터를 알아본 상태 | 랜선으로 꽂은 장비의 기종과 준비 상태를 보여 주는 화면 | 1600×1333 |
+| [`running.webp`](./07-registration-tool/running.webp) | 등록 진행 화면 | 접속 확인부터 서버 접속 프로그램 설치까지 단계별 상태 표시 | 1600×1333 |
+| [`done.webp`](./07-registration-tool/done.webp) | 등록 결과와 고객용 QR 카드 | 검사를 통과한 뒤 인쇄할 수 있는 QR 카드와 다음 할 일 | 1600×1400 |
+| [`sets-ready.webp`](./07-registration-tool/sets-ready.webp) | 여러 세트 인식 | 랜카드마다 카메라와 라우터를 한 세트로 묶어 보여 주는 화면 | 1600×1280 |
+| [`sets-done.webp`](./07-registration-tool/sets-done.webp) | 여러 세트 등록 결과 | 세트마다 짝 라우터를 남기고 QR을 모아 인쇄하는 화면 | 1600×1280 |
+| [`ask-router.webp`](./07-registration-tool/ask-router.webp) | 라우터 로그인 안내 | 새 라우터와 비밀번호를 바꾼 라우터에 넣을 값을 나눠 안내 | 1600×1333 |
+| [`registered.webp`](./07-registration-tool/registered.webp) | 이미 등록한 카메라 인식 | 다시 꽂으면 저장된 등록 결과와 QR 카드를 바로 표시 | 1600×1400 |
+| [`edit-info.webp`](./07-registration-tool/edit-info.webp) | 등록 정보 수정 | 카메라에 접속하지 않고 납품처, 이름, 고객 이메일을 고치는 창 | 1600×1400 |
+| [`static-options.webp`](./07-registration-tool/static-options.webp) | 고정 IP 등록 설정 | 외부 녹화기가 접속할 수 있게 주소와 허용 범위를 넣는 화면 | 1600×1533 |
+| [`dahua.webp`](./07-registration-tool/dahua.webp) | 타사 카메라 인식 | 로그인하기 전에도 기종 이름과 필요한 조치를 알려 주는 화면 | 1600×1147 |
+| [`history.webp`](./07-registration-tool/history.webp) | 최근 등록 기록 | 지난 등록 결과를 다시 보고 QR을 골라 인쇄하는 목록 | 1600×1600 |
+| [`find-card.webp`](./07-registration-tool/find-card.webp) | 라벨 바코드로 QR 찾기 | 카메라 라벨의 MAC을 찍어 그 카메라의 QR 카드를 찾은 화면 | 1600×874 |
+| [`find-match.webp`](./07-registration-tool/find-match.webp) | 카메라와 카드의 짝 확인 | 카드 QR을 이어서 찍어 짝이 맞는 것을 확인한 화면 | 1600×450 |
+| [`find-mismatch.webp`](./07-registration-tool/find-mismatch.webp) | 다른 카메라의 카드 경고 | 짝이 맞지 않을 때 맞는 카드를 다시 인쇄하게 안내 | 1600×938 |
+| [`a4-sheet.webp`](./07-registration-tool/a4-sheet.webp) | QR 카드 A4 모아 찍기 | 잘라 쓰는 작은 카드 8개를 A4 한 장에 배치한 인쇄면 | 1191×1685 |
+| [`app-preset.webp`](./07-registration-tool/app-preset.webp) | 앱의 저장한 방향 표시 | 카메라 방향이 저장된 번호를 파란색으로 구분한 앱 화면 | 824×1560 |
+| [`app-share.webp`](./07-registration-tool/app-share.webp) | 앱의 함께 보기 | 다른 사용자를 추가하고 권한을 고르는 순서 (안내서용 번호 표시) | 824×1720 |
+| [`app-remove.webp`](./07-registration-tool/app-remove.webp) | 앱의 기기 등록 해제 | 등록을 해제하는 순서 (안내서용 번호 표시) | 824×1720 |
+| [`app-nvr.webp`](./07-registration-tool/app-nvr.webp) | 앱의 NVR 연결 정보 | 녹화기에 넣을 값을 항목마다 복사하고 비밀번호는 누를 때만 표시 (예시 값) | 824×1720 |
+| [`app-password.webp`](./07-registration-tool/app-password.webp) | 앱의 카메라 비밀번호 변경 | 소유자가 앱에서 카메라 비밀번호를 바꾸는 화면 | 824×1610 |
+| [`guide-pages.webp`](./07-registration-tool/guide-pages.webp) | 고정 IP용 앱 안내서 2~3쪽 | 카메라 조작, 함께 보기, 등록 해제, NVR 연결을 3쪽으로 간추린 안내서의 일부 | 1598×1050 |
+| [`live-pan.webp`](./07-registration-tool/live-pan.webp) | 실물 카메라 좌우 회전 확인 | LTE로 서버에 접속한 실물 카메라에서 회전 전후로 받은 영상 장면 | 1272×350 |

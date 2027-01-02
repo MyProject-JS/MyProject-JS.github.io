@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2027-01-03",
   "repository": "MyProject-JS/MyProject-JS.github.io",
   "policy": "공개 저장소 안전 기준 적용: 직접 촬영한 실물 하드웨어·분해·재설계 전 사진과 에이전트 생성 렌더·데모 화면만 수록 (타사 PCB 스캔, 실물 IP·MAC·QR 라벨, 명함·거래처 메일, 사내 원가/단가, 보안 취약점 실영상, 내부 워크스페이스명 캡처 제외)",
   "categories": [
@@ -1034,8 +1034,216 @@
           "bytes": 37116
         }
       ]
+    },
+    {
+      "id": "07-registration-tool",
+      "title": "카메라 등록 프로그램",
+      "subtitle": "사무실 PC에서 카메라와 라우터를 설정하고 고객용 QR까지 만드는 프로그램과 앱 기능·안내서 (모두 예시 데이터, 회전 확인 장면만 실물)",
+      "date": "2026-12-31",
+      "items": [
+        {
+          "file": "07-registration-tool/before-empty.webp",
+          "title": "개편 전 첫 화면",
+          "desc": "기술 정보와 시작 버튼이 한 화면에 펼쳐져 있던 12월 28일 초기 화면",
+          "width": 1600,
+          "height": 1147,
+          "bytes": 75528
+        },
+        {
+          "file": "07-registration-tool/before-done.webp",
+          "title": "개편 전 결과 화면",
+          "desc": "진행 단계와 결과, QR이 아래로 길게 이어지던 초기 화면",
+          "width": 1306,
+          "height": 1920,
+          "bytes": 124924
+        },
+        {
+          "file": "07-registration-tool/empty.webp",
+          "title": "개편 후 첫 화면",
+          "desc": "기술 정보를 접고 시작 버튼과 안내를 아래 막대로 옮긴 화면",
+          "width": 1600,
+          "height": 1147,
+          "bytes": 53700
+        },
+        {
+          "file": "07-registration-tool/ready.webp",
+          "title": "카메라와 라우터를 알아본 상태",
+          "desc": "랜선으로 꽂은 장비의 기종과 준비 상태를 보여 주는 화면",
+          "width": 1600,
+          "height": 1333,
+          "bytes": 62006
+        },
+        {
+          "file": "07-registration-tool/running.webp",
+          "title": "등록 진행 화면",
+          "desc": "접속 확인부터 서버 접속 프로그램 설치까지 단계별 상태 표시",
+          "width": 1600,
+          "height": 1333,
+          "bytes": 58622
+        },
+        {
+          "file": "07-registration-tool/done.webp",
+          "title": "등록 결과와 고객용 QR 카드",
+          "desc": "검사를 통과한 뒤 인쇄할 수 있는 QR 카드와 다음 할 일",
+          "width": 1600,
+          "height": 1400,
+          "bytes": 90944
+        },
+        {
+          "file": "07-registration-tool/sets-ready.webp",
+          "title": "여러 세트 인식",
+          "desc": "랜카드마다 카메라와 라우터를 한 세트로 묶어 보여 주는 화면",
+          "width": 1600,
+          "height": 1280,
+          "bytes": 72218
+        },
+        {
+          "file": "07-registration-tool/sets-done.webp",
+          "title": "여러 세트 등록 결과",
+          "desc": "세트마다 짝 라우터를 남기고 QR을 모아 인쇄하는 화면",
+          "width": 1600,
+          "height": 1280,
+          "bytes": 73194
+        },
+        {
+          "file": "07-registration-tool/ask-router.webp",
+          "title": "라우터 로그인 안내",
+          "desc": "새 라우터와 비밀번호를 바꾼 라우터에 넣을 값을 나눠 안내",
+          "width": 1600,
+          "height": 1333,
+          "bytes": 64078
+        },
+        {
+          "file": "07-registration-tool/registered.webp",
+          "title": "이미 등록한 카메라 인식",
+          "desc": "다시 꽂으면 저장된 등록 결과와 QR 카드를 바로 표시",
+          "width": 1600,
+          "height": 1400,
+          "bytes": 104218
+        },
+        {
+          "file": "07-registration-tool/edit-info.webp",
+          "title": "등록 정보 수정",
+          "desc": "카메라에 접속하지 않고 납품처, 이름, 고객 이메일을 고치는 창",
+          "width": 1600,
+          "height": 1400,
+          "bytes": 76366
+        },
+        {
+          "file": "07-registration-tool/static-options.webp",
+          "title": "고정 IP 등록 설정",
+          "desc": "외부 녹화기가 접속할 수 있게 주소와 허용 범위를 넣는 화면",
+          "width": 1600,
+          "height": 1533,
+          "bytes": 97978
+        },
+        {
+          "file": "07-registration-tool/dahua.webp",
+          "title": "타사 카메라 인식",
+          "desc": "로그인하기 전에도 기종 이름과 필요한 조치를 알려 주는 화면",
+          "width": 1600,
+          "height": 1147,
+          "bytes": 70144
+        },
+        {
+          "file": "07-registration-tool/history.webp",
+          "title": "최근 등록 기록",
+          "desc": "지난 등록 결과를 다시 보고 QR을 골라 인쇄하는 목록",
+          "width": 1600,
+          "height": 1600,
+          "bytes": 93928
+        },
+        {
+          "file": "07-registration-tool/find-card.webp",
+          "title": "라벨 바코드로 QR 찾기",
+          "desc": "카메라 라벨의 MAC을 찍어 그 카메라의 QR 카드를 찾은 화면",
+          "width": 1600,
+          "height": 874,
+          "bytes": 67006
+        },
+        {
+          "file": "07-registration-tool/find-match.webp",
+          "title": "카메라와 카드의 짝 확인",
+          "desc": "카드 QR을 이어서 찍어 짝이 맞는 것을 확인한 화면",
+          "width": 1600,
+          "height": 450,
+          "bytes": 24972
+        },
+        {
+          "file": "07-registration-tool/find-mismatch.webp",
+          "title": "다른 카메라의 카드 경고",
+          "desc": "짝이 맞지 않을 때 맞는 카드를 다시 인쇄하게 안내",
+          "width": 1600,
+          "height": 938,
+          "bytes": 66360
+        },
+        {
+          "file": "07-registration-tool/a4-sheet.webp",
+          "title": "QR 카드 A4 모아 찍기",
+          "desc": "잘라 쓰는 작은 카드 8개를 A4 한 장에 배치한 인쇄면",
+          "width": 1191,
+          "height": 1685,
+          "bytes": 190674
+        },
+        {
+          "file": "07-registration-tool/app-preset.webp",
+          "title": "앱의 저장한 방향 표시",
+          "desc": "카메라 방향이 저장된 번호를 파란색으로 구분한 앱 화면",
+          "width": 824,
+          "height": 1560,
+          "bytes": 28266
+        },
+        {
+          "file": "07-registration-tool/app-share.webp",
+          "title": "앱의 함께 보기",
+          "desc": "다른 사용자를 추가하고 권한을 고르는 순서 (안내서용 번호 표시)",
+          "width": 824,
+          "height": 1720,
+          "bytes": 47490
+        },
+        {
+          "file": "07-registration-tool/app-remove.webp",
+          "title": "앱의 기기 등록 해제",
+          "desc": "등록을 해제하는 순서 (안내서용 번호 표시)",
+          "width": 824,
+          "height": 1720,
+          "bytes": 42260
+        },
+        {
+          "file": "07-registration-tool/app-nvr.webp",
+          "title": "앱의 NVR 연결 정보",
+          "desc": "녹화기에 넣을 값을 항목마다 복사하고 비밀번호는 누를 때만 표시 (예시 값)",
+          "width": 824,
+          "height": 1720,
+          "bytes": 55860
+        },
+        {
+          "file": "07-registration-tool/app-password.webp",
+          "title": "앱의 카메라 비밀번호 변경",
+          "desc": "소유자가 앱에서 카메라 비밀번호를 바꾸는 화면",
+          "width": 824,
+          "height": 1610,
+          "bytes": 52848
+        },
+        {
+          "file": "07-registration-tool/guide-pages.webp",
+          "title": "고정 IP용 앱 안내서 2~3쪽",
+          "desc": "카메라 조작, 함께 보기, 등록 해제, NVR 연결을 3쪽으로 간추린 안내서의 일부",
+          "width": 1598,
+          "height": 1050,
+          "bytes": 162278
+        },
+        {
+          "file": "07-registration-tool/live-pan.webp",
+          "title": "실물 카메라 좌우 회전 확인",
+          "desc": "LTE로 서버에 접속한 실물 카메라에서 회전 전후로 받은 영상 장면",
+          "width": 1272,
+          "height": 350,
+          "bytes": 108412
+        }
+      ]
     }
   ],
-  "totalFiles": 122,
-  "totalBytes": 9397410
+  "totalFiles": 147,
+  "totalBytes": 11361684
 }
