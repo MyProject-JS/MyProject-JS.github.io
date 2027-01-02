@@ -389,130 +389,10 @@
     },
     {
       "id": "03-hw-cad-3dprint",
-      "title": "하드웨어 CAD · 모듈 기판 · 3D 프린팅",
-      "subtitle": "RB-M1·RB-WING1 외함과 센서 기판(제품 설계는 동료 담당), 직접 준비한 실물 크기 모형과 3D 출력",
+      "title": "3D 프린팅 · 실물 크기 모형",
+      "subtitle": "동료가 설계한 이동형 카메라의 실물 크기 출력 모형 준비와 3D 프린터 출력 과정",
       "date": "2026-12-29",
       "items": [
-        {
-          "file": "03-hw-cad-3dprint/m1-studio-4views.webp",
-          "title": "RB-M1 최종 제품 4면 스튜디오 렌더",
-          "desc": "센서 모듈 개폐·후면 포트까지 표현한 RB-M1 완성형 4컷 렌더",
-          "width": 1600,
-          "height": 1200,
-          "bytes": 41588
-        },
-        {
-          "file": "03-hw-cad-3dprint/rb-m1-views.webp",
-          "title": "RB-M1 3면 외관 렌더",
-          "desc": "정면·측면·후면 안테나 및 센서 모듈 구성",
-          "width": 1920,
-          "height": 896,
-          "bytes": 25276
-        },
-        {
-          "file": "03-hw-cad-3dprint/rb-m1-exploded.webp",
-          "title": "RB-M1 분해도 (Exploded View)",
-          "desc": "외함·내부 프레임·기판·센서 모듈 조립 구조",
-          "width": 1400,
-          "height": 1400,
-          "bytes": 51356
-        },
-        {
-          "file": "03-hw-cad-3dprint/rb-m1-one.webp",
-          "title": "RB-M1 일체형 마운트 외함",
-          "desc": "상단 장착형 단일 외함 3D 렌더",
-          "width": 1600,
-          "height": 1200,
-          "bytes": 40794
-        },
-        {
-          "file": "03-hw-cad-3dprint/rb-m1-stand.webp",
-          "title": "RB-M1 스탠드형 거치 렌더",
-          "desc": "거치형 각도 조절 및 헤드 배치",
-          "width": 1600,
-          "height": 1200,
-          "bytes": 46928
-        },
-        {
-          "file": "03-hw-cad-3dprint/rb-m1-inside.webp",
-          "title": "RB-M1 내부 배선 단면도",
-          "desc": "기둥 내부 케이블 라우팅 및 보드 수납 구조",
-          "width": 1600,
-          "height": 1200,
-          "bytes": 24598
-        },
-        {
-          "file": "03-hw-cad-3dprint/rb-m1-concepts-row.webp",
-          "title": "RB-M1 외함 컨셉 비교",
-          "desc": "초기 하우징 형태별 4방향 비교 시안",
-          "width": 1600,
-          "height": 1200,
-          "bytes": 31640
-        },
-        {
-          "file": "03-hw-cad-3dprint/rb-m1-concepts-heads.webp",
-          "title": "센서 헤드 형상 시안 비교",
-          "desc": "가·나·다 3종 헤드 크기·배치 검토",
-          "width": 1920,
-          "height": 1056,
-          "bytes": 45472
-        },
-        {
-          "file": "03-hw-cad-3dprint/rb-m1-concepts-joints.webp",
-          "title": "관절·브라켓 결합 구조 검토",
-          "desc": "하부·측면 결합부 및 회전 관절 시안",
-          "width": 1600,
-          "height": 1200,
-          "bytes": 37826
-        },
-        {
-          "file": "03-hw-cad-3dprint/module-board-iso.webp",
-          "title": "공통 센서 모듈 PCB 3D (등각)",
-          "desc": "공통 규격 센서 모듈 기판 3D 렌더",
-          "width": 1920,
-          "height": 1434,
-          "bytes": 194044
-        },
-        {
-          "file": "03-hw-cad-3dprint/module-board-top.webp",
-          "title": "공통 센서 모듈 PCB 상면",
-          "desc": "커넥터·IC 배치 상면도",
-          "width": 1920,
-          "height": 1434,
-          "bytes": 161118
-        },
-        {
-          "file": "03-hw-cad-3dprint/module-board-bottom.webp",
-          "title": "공통 센서 모듈 PCB 하면",
-          "desc": "하면 실장 및 마운팅 홀",
-          "width": 1920,
-          "height": 1434,
-          "bytes": 116536
-        },
-        {
-          "file": "03-hw-cad-3dprint/m1-main-board.webp",
-          "title": "RB-M1 메인 보드 3D 상면",
-          "desc": "M1 본체 수납용 메인 제어 기판",
-          "width": 1511,
-          "height": 1920,
-          "bytes": 153220
-        },
-        {
-          "file": "03-hw-cad-3dprint/m1-hub-board.webp",
-          "title": "RB-M1 허브 보드 3D 상면",
-          "desc": "센서 모듈 분배용 허브 기판",
-          "width": 1511,
-          "height": 1920,
-          "bytes": 145378
-        },
-        {
-          "file": "03-hw-cad-3dprint/rb-wing1-overview.webp",
-          "title": "RB-WING1 카메라 호환 박스",
-          "desc": "PTZ 카메라 결합용 양측 배터리·통신 박스 CAD",
-          "width": 1920,
-          "height": 720,
-          "bytes": 29524
-        },
         {
           "file": "03-hw-cad-3dprint/print-m1-explode.webp",
           "title": "M1 실물 모형 3D 출력 조립도",
@@ -1244,6 +1124,6 @@
       ]
     }
   ],
-  "totalFiles": 147,
-  "totalBytes": 11361684
+  "totalFiles": 132,
+  "totalBytes": 10216386
 }
